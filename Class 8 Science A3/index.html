@@ -1,0 +1,1043 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amardeep Public Sr. Sec. School - Class 8 Basic Electricity</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#0f2042',
+                            900: '#0a162e',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            accent: '#d4af37',
+                        },
+                        oxred: {
+                            DEFAULT: '#dc2626',
+                            dark: '#991b1b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Electron Flow Particle Animation */
+        @keyframes electronFlow {
+            0% { stroke-dashoffset: 80; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        .wire-electrons {
+            stroke-dasharray: 6, 10;
+            animation: electronFlow 0.8s linear infinite;
+        }
+
+        /* Bulb Glow Dynamic Animation */
+        .bulb-glow {
+            transition: opacity 0.3s ease, fill 0.3s ease;
+        }
+
+        /* Atomic Orbit Animation */
+        @keyframes orbitCW {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes orbitCCW {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-360deg); }
+        }
+
+        .orbit-1 { animation: orbitCW 4s linear infinite; transform-origin: center; }
+        .orbit-2 { animation: orbitCCW 6s linear infinite; transform-origin: center; }
+        .orbit-3 { animation: orbitCW 8s linear infinite; transform-origin: center; }
+
+        /* Custom Scrollbars */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Top School Branding Bar -->
+    <div class="bg-navy-900 border-b border-gold-500/30 text-gold-400 py-1.5 px-4 text-xs font-semibold">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-graduation-cap text-gold-500"></i>
+                <span class="tracking-wide uppercase text-[11px] font-bold">Amardeep Public Senior Secondary School</span>
+                <span class="text-slate-400 hidden sm:inline">• Class 8 General Science Department</span>
+            </div>
+            <div class="flex items-center space-x-3 text-[11px] text-slate-300">
+                <span class="bg-gold-500/20 text-gold-300 px-2 py-0.5 rounded border border-gold-500/40 font-bold">
+                    <i class="fa-solid fa-bolt mr-1 text-gold-400"></i>Physics Lab Simulator
+                </span>
+                <span class="hidden md:inline text-slate-400"><i class="fa-solid fa-award text-gold-400 mr-1"></i>Empowering Future Scientists</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header & Navigation -->
+    <header class="bg-navy-800 text-white shadow-lg sticky top-0 z-50 border-b-2 border-gold-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap justify-between items-center">
+            
+            <div class="flex items-center space-x-3.5">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-oxred to-navy-900 border-2 border-gold-500 flex items-center justify-center text-gold-400 text-xl shadow-md">
+                    <i class="fa-solid fa-plug"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-black tracking-tight leading-none text-white">
+                        Amardeep Public Sr. Sec. School
+                    </h1>
+                    <p class="text-xs text-gold-400 font-medium mt-0.5">Basic Electricity & Circuit Explorer (Class 8 Science)</p>
+                </div>
+            </div>
+
+            <!-- Nav Tabs -->
+            <nav class="flex space-x-1 sm:space-x-2 mt-3 sm:mt-0 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+                <button onclick="switchTab('sim')" id="tab-sim" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white/10 text-white shadow-sm hover:bg-white/20">
+                    <i class="fa-solid fa-bolt mr-1.5 text-gold-400"></i>Virtual Circuit
+                </button>
+                <button onclick="switchTab('conductors')" id="tab-conductors" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
+                    <i class="fa-solid fa-vial-circle-check mr-1.5 text-sky-400"></i>Conductors & Insulators
+                </button>
+                <button onclick="switchTab('symbols')" id="tab-symbols" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
+                    <i class="fa-solid fa-microchip mr-1.5 text-emerald-400"></i>Symbols & Concepts
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
+                    <i class="fa-solid fa-clipboard-check mr-1.5 text-purple-400"></i>Quiz & Challenge
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- TAB 1: SIMPLIFIED VIRTUAL CIRCUIT BUILDER -->
+        <section id="sec-sim" class="tab-content block space-y-6">
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-navy-800/10 text-navy-800 text-xs font-bold mb-1 border border-navy-800/20">
+                        <i class="fa-solid fa-flask text-gold-500"></i> Class 8 Practical Activity
+                    </div>
+                    <h2 class="text-2xl font-bold text-navy-800">Simple Electric Circuit Builder</h2>
+                    <p class="text-sm text-slate-600 mt-0.5">Toggle the switch ON/OFF and add electric cells to see how current flows and lights up the bulb!</p>
+                </div>
+
+                <div class="flex items-center gap-3">
+                    <button onclick="resetCircuit()" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 border border-slate-300 transition">
+                        <i class="fa-solid fa-rotate-right mr-1.5"></i>Reset Circuit
+                    </button>
+                </div>
+            </div>
+
+            <!-- Simulator Main Layout Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Circuit Canvas (Interactive SVG Diagram) -->
+                <div class="lg:col-span-8 bg-slate-900 rounded-2xl p-6 shadow-lg border border-slate-800 flex flex-col items-center justify-between min-h-[460px] relative overflow-hidden">
+                    <div class="absolute top-4 left-4 bg-slate-800/90 backdrop-blur-md px-3.5 py-2 rounded-xl border border-slate-700 text-xs text-slate-300 font-mono space-y-1 z-10">
+                        <div class="flex items-center gap-2">
+                            <span id="sim-status-dot" class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                            <span>Circuit State: <strong id="sim-status-badge" class="text-rose-400">OPEN (Incomplete)</strong></span>
+                        </div>
+                        <div>Current Status: <span id="sim-flow-lbl" class="text-slate-400 font-bold">No Current Flow</span></div>
+                    </div>
+
+                    <!-- SVG Circuit Canvas -->
+                    <div class="w-full max-w-lg my-auto relative pt-8">
+                        <svg viewBox="0 0 500 350" class="w-full h-auto select-none">
+                            <defs>
+                                <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#fef08a" stop-opacity="1" />
+                                    <stop offset="60%" stop-color="#eab308" stop-opacity="0.6" />
+                                    <stop offset="100%" stop-color="#ca8a04" stop-opacity="0" />
+                                </radialGradient>
+                            </defs>
+
+                            <!-- Base Connecting Copper Wires Loop -->
+                            <rect x="70" y="60" width="360" height="230" rx="20" fill="none" stroke="#475569" stroke-width="8" />
+
+                            <!-- Animated Electron Flow Path (Negative to Positive: Counter-Clockwise) -->
+                            <rect id="svg-wire-electrons" x="70" y="60" width="360" height="230" rx="20" fill="none" 
+                                  stroke="#38bdf8" stroke-width="5" class="wire-electrons hidden opacity-90" />
+
+                            <!-- Conventional Current Indicator Arrow (Positive to Negative) -->
+                            <g id="svg-conv-arrow" class="hidden">
+                                <path d="M 250 50 L 265 60 L 250 70 Z" fill="#ef4444"/>
+                                <text x="250" y="42" fill="#ef4444" font-size="10" font-weight="bold" text-anchor="middle">Conventional Current (＋ to －)</text>
+                            </g>
+
+                            <!-- TOP COMPONENT: DYNAMIC BATTERY (1, 2, or 3 CELLS) -->
+                            <g id="svg-battery-group" transform="translate(180, 35)">
+                                <!-- Drawn dynamically by JS based on cell count -->
+                            </g>
+
+                            <!-- RIGHT COMPONENT: LIGHT BULB -->
+                            <g transform="translate(410, 140)">
+                                <!-- Dynamic Glow Outer Circle -->
+                                <circle id="svg-bulb-glow-circle" cx="20" cy="35" r="50" fill="url(#bulbGlow)" opacity="0" class="transition-opacity duration-300"/>
+                                
+                                <!-- Bulb Socket & Glass -->
+                                <rect x="10" y="50" width="20" height="20" fill="#64748b" rx="2"/>
+                                <path d="M 5 50 C 5 20 35 20 35 50 Z" fill="#334155" stroke="#94a3b8" stroke-width="2" id="svg-bulb-glass"/>
+                                <!-- Filament -->
+                                <path d="M 12 50 L 17 35 L 23 35 L 28 50" fill="none" stroke="#f59e0b" stroke-width="2" id="svg-filament"/>
+                                <text x="55" y="38" fill="#cbd5e1" font-size="11" font-weight="bold" id="svg-bulb-lbl">Electric Bulb</text>
+                            </g>
+
+                            <!-- BOTTOM COMPONENT: CONNECTING WIRE LABEL -->
+                            <g transform="translate(250, 305)">
+                                <text x="0" y="0" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">Connecting Copper Wire</text>
+                            </g>
+
+                            <!-- LEFT COMPONENT: INTERACTIVE SWITCH -->
+                            <g transform="translate(40, 130)" class="cursor-pointer" onclick="toggleSwitch()">
+                                <circle cx="30" cy="20" r="6" fill="#e2e8f0"/>
+                                <circle cx="30" cy="80" r="6" fill="#e2e8f0"/>
+                                <!-- Switch Lever -->
+                                <line id="svg-switch-lever" x1="30" y1="80" x2="10" y2="25" stroke="#f43f5e" stroke-width="5" stroke-linecap="round" class="transition-all duration-300"/>
+                                <text x="-25" y="55" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">Switch</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Canvas Bottom Controls -->
+                    <div class="w-full flex justify-center mt-2">
+                        <button onclick="toggleSwitch()" id="btn-toggle-switch" class="px-6 py-2.5 rounded-xl bg-oxred hover:bg-red-700 text-white font-extrabold text-sm shadow-lg transition flex items-center gap-2">
+                            <i class="fa-solid fa-power-off"></i> Toggle Switch (Currently OFF)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Side Panel Controls & Explanations -->
+                <div class="lg:col-span-4 space-y-4">
+                    
+                    <!-- Cell Selector Box -->
+                    <div class="bg-white rounded-2xl p-5 shadow-sm border border-slate-200 space-y-4">
+                        <h3 class="text-base font-bold text-navy-800 border-b border-slate-100 pb-2.5 flex items-center gap-2">
+                            <i class="fa-solid fa-battery-full text-gold-500"></i> Power Source (Cell / Battery)
+                        </h3>
+
+                        <p class="text-xs text-slate-600">Select the number of electric cells connected in series:</p>
+
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="setCells(1)" id="btn-cell-1" class="cell-btn p-3 rounded-xl border border-gold-500 bg-amber-50 text-navy-800 font-bold text-xs text-center transition">
+                                <div class="text-lg mb-1"><i class="fa-solid fa-battery-quarter text-gold-600"></i></div>
+                                1 Cell
+                                <div class="text-[10px] text-slate-500 font-normal mt-0.5">1.5 Volts</div>
+                            </button>
+
+                            <button onclick="setCells(2)" id="btn-cell-2" class="cell-btn p-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 font-bold text-xs text-center hover:bg-slate-100 transition">
+                                <div class="text-lg mb-1"><i class="fa-solid fa-battery-half text-gold-600"></i></div>
+                                2 Cells
+                                <div class="text-[10px] text-slate-500 font-normal mt-0.5">3.0 Volts</div>
+                            </button>
+
+                            <button onclick="setCells(3)" id="btn-cell-3" class="cell-btn p-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 font-bold text-xs text-center hover:bg-slate-100 transition">
+                                <div class="text-lg mb-1"><i class="fa-solid fa-battery-full text-gold-600"></i></div>
+                                3 Cells
+                                <div class="text-[10px] text-slate-500 font-normal mt-0.5">4.5 Volts</div>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Simplified Multimeter Readings -->
+                    <div class="bg-navy-900 rounded-2xl p-5 shadow-md border border-navy-800 text-white space-y-3">
+                        <h4 class="text-xs font-extrabold uppercase tracking-wider text-gold-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-gauge-high"></i> Simple Multimeter Display
+                        </h4>
+
+                        <div class="grid grid-cols-2 gap-3 pt-1 text-center">
+                            <div class="bg-navy-800 p-3 rounded-xl border border-slate-700">
+                                <div class="text-[10px] text-slate-400 font-bold uppercase">Voltage ($V$)</div>
+                                <div id="meter-v" class="text-lg font-extrabold font-mono text-sky-400 mt-1">1.5 V</div>
+                            </div>
+
+                            <div class="bg-navy-800 p-3 rounded-xl border border-slate-700">
+                                <div class="text-[10px] text-slate-400 font-bold uppercase">Electric Current</div>
+                                <div id="meter-status" class="text-sm font-extrabold font-mono text-rose-400 mt-1">NO FLOW</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Explanation Box -->
+                    <div id="sim-explanation-box" class="bg-amber-50 rounded-2xl p-4 border border-amber-200 text-xs text-slate-700 space-y-1.5">
+                        <div class="font-bold text-navy-800 flex items-center gap-1.5">
+                            <i class="fa-solid fa-circle-info text-amber-600"></i> <span id="exp-title">Open Circuit (Incomplete)</span>
+                        </div>
+                        <p id="exp-desc" class="text-slate-600 leading-relaxed">
+                            The switch is OPEN. There is a gap in the circuit, so electric current cannot flow and the bulb remains dark.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TAB 2: WHAT IS CURRENT & CONDUCTORS VS INSULATORS LAB -->
+        <section id="sec-conductors" class="tab-content hidden space-y-6">
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-navy-800">Electric Current & Conductors vs. Insulators</h2>
+                <p class="text-sm text-slate-600 mt-1">Discover what electric current is at the atomic level, and test different materials in our interactive circuit gap!</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- Atomic View Card -->
+                <div class="lg:col-span-5 bg-slate-900 rounded-2xl p-6 text-white border border-slate-800 flex flex-col items-center justify-between min-h-[420px]">
+                    <div class="w-full flex justify-between items-center text-xs text-slate-400 font-mono">
+                        <span>Atomic View: Copper Wire</span>
+                        <span class="text-emerald-400 font-bold">Free Electrons</span>
+                    </div>
+
+                    <!-- SVG Atomic Model -->
+                    <div class="w-60 h-60 relative my-auto flex items-center justify-center">
+                        <svg viewBox="0 0 200 200" class="w-full h-full">
+                            <circle cx="100" cy="100" r="40" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 3" />
+                            <circle cx="100" cy="100" r="65" fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 3" />
+                            <circle cx="100" cy="100" r="88" fill="none" stroke="#38bdf8" stroke-width="2" />
+
+                            <circle cx="100" cy="100" r="22" fill="#dc2626" />
+                            <text x="100" y="104" fill="#ffffff" font-size="11" font-weight="extrabold" text-anchor="middle">+ Nucleus</text>
+
+                            <g class="orbit-1">
+                                <circle cx="100" cy="60" r="5" fill="#fbbf24" />
+                                <circle cx="100" cy="140" r="5" fill="#fbbf24" />
+                            </g>
+
+                            <g class="orbit-2">
+                                <circle cx="35" cy="100" r="5" fill="#fbbf24" />
+                                <circle cx="165" cy="100" r="5" fill="#fbbf24" />
+                            </g>
+
+                            <g class="orbit-3">
+                                <circle cx="100" cy="12" r="6" fill="#38bdf8" />
+                                <text x="100" y="5" fill="#38bdf8" font-size="10" font-weight="extrabold" text-anchor="middle">e-</text>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <div class="text-center text-xs text-slate-300 max-w-sm">
+                        Metals contain loosely bound <strong>free electrons</strong> that move from atom to atom, producing an electric current when a cell is connected.
+                    </div>
+                </div>
+
+                <!-- Interactive Conductors vs Insulators Tester -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-4">
+                    <h3 class="text-lg font-bold text-navy-800 border-b border-slate-100 pb-2 flex items-center justify-between">
+                        <span>Circuit Gap Testing Lab</span>
+                        <span class="text-xs font-bold text-amber-600 bg-amber-50 px-2.5 py-1 rounded-full border border-amber-200">Interactive Activity</span>
+                    </h3>
+
+                    <p class="text-xs text-slate-600">Select a material to insert into the gap between the wires to test if the bulb lights up:</p>
+
+                    <!-- Materials Testing Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                        <button onclick="testItem('copper')" class="p-3 bg-slate-50 hover:bg-amber-50 rounded-xl border border-slate-200 text-left transition font-semibold text-xs text-slate-700 flex items-center gap-2">
+                            <i class="fa-solid fa-wire font-bold text-amber-600"></i> Copper Wire
+                        </button>
+                        <button onclick="testItem('plastic')" class="p-3 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 text-left transition font-semibold text-xs text-slate-700 flex items-center gap-2">
+                            <i class="fa-solid fa-ruler text-blue-500"></i> Plastic Ruler
+                        </button>
+                        <button onclick="testItem('key')" class="p-3 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 text-left transition font-semibold text-xs text-slate-700 flex items-center gap-2">
+                            <i class="fa-solid fa-key text-slate-600"></i> Metal Key
+                        </button>
+                        <button onclick="testItem('eraser')" class="p-3 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 text-left transition font-semibold text-xs text-slate-700 flex items-center gap-2">
+                            <i class="fa-solid fa-eraser text-slate-500"></i> Rubber Eraser
+                        </button>
+                        <button onclick="testItem('pencil')" class="p-3 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 text-left transition font-semibold text-xs text-slate-700 flex items-center gap-2">
+                            <i class="fa-solid fa-pencil text-amber-700"></i> Wooden Pencil
+                        </button>
+                        <button onclick="testItem('foil')" class="p-3 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 text-left transition font-semibold text-xs text-slate-700 flex items-center gap-2">
+                            <i class="fa-solid fa-sheet-plastic text-slate-400"></i> Aluminium Foil
+                        </button>
+                        <button onclick="testItem('glass')" class="p-3 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 text-left transition font-semibold text-xs text-slate-700 flex items-center gap-2">
+                            <i class="fa-solid fa-[#0284c7] fa-vial text-sky-500"></i> Glass Rod
+                        </button>
+                    </div>
+
+                    <!-- Result Box -->
+                    <div id="test-result-box" class="p-4 rounded-xl bg-slate-50 border border-slate-200 transition-all">
+                        <div class="flex items-center justify-between mb-1">
+                            <span class="text-xs font-bold text-slate-500 uppercase">Test Result:</span>
+                            <span id="test-result-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-200 text-slate-700">Select an item</span>
+                        </div>
+                        <div id="test-result-title" class="text-base font-bold text-navy-800">Click any material above</div>
+                        <p id="test-result-desc" class="text-xs text-slate-600 mt-1">Conductors allow electric current to pass through and light up the bulb. Insulators block current flow.</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TAB 3: CIRCUIT SYMBOLS & KEY CONCEPTS -->
+        <section id="sec-symbols" class="tab-content hidden space-y-6">
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-navy-800">Standard Circuit Symbols & Class 8 Concepts</h2>
+                <p class="text-sm text-slate-600 mt-1">Learn standard circuit symbols used to draw schematic circuit diagrams.</p>
+            </div>
+
+            <!-- Grade 8 Symbols Grid -->
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3">
+                
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 text-center space-y-2 hover:border-gold-500 transition">
+                    <div class="w-12 h-12 mx-auto bg-slate-100 rounded-xl flex items-center justify-center font-mono font-bold text-lg text-slate-700">| ❙</div>
+                    <div class="text-xs font-bold text-navy-800">Electric Cell</div>
+                    <p class="text-[10px] text-slate-500">Single cell (+ / -)</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 text-center space-y-2 hover:border-gold-500 transition">
+                    <div class="w-12 h-12 mx-auto bg-slate-100 rounded-xl flex items-center justify-center font-mono font-bold text-xs text-slate-700">| ❙ | ❙</div>
+                    <div class="text-xs font-bold text-navy-800">Battery</div>
+                    <p class="text-[10px] text-slate-500">Two or more cells</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 text-center space-y-2 hover:border-gold-500 transition">
+                    <div class="w-12 h-12 mx-auto bg-slate-100 rounded-xl flex items-center justify-center font-mono font-extrabold text-sm text-slate-700">──/ ──</div>
+                    <div class="text-xs font-bold text-navy-800">Switch (Open)</div>
+                    <p class="text-[10px] text-slate-500">Circuit OFF</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 text-center space-y-2 hover:border-gold-500 transition">
+                    <div class="w-12 h-12 mx-auto bg-slate-100 rounded-xl flex items-center justify-center font-mono font-extrabold text-sm text-slate-700">──•──</div>
+                    <div class="text-xs font-bold text-navy-800">Switch (Closed)</div>
+                    <p class="text-[10px] text-slate-500">Circuit ON</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 text-center space-y-2 hover:border-gold-500 transition">
+                    <div class="w-12 h-12 mx-auto bg-slate-100 rounded-xl flex items-center justify-center text-amber-500 text-xl">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <div class="text-xs font-bold text-navy-800">Electric Bulb</div>
+                    <p class="text-[10px] text-slate-500">Produces light</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 text-center space-y-2 hover:border-gold-500 transition">
+                    <div class="w-12 h-12 mx-auto bg-slate-100 rounded-xl flex items-center justify-center font-mono font-bold text-sm text-slate-600">──────</div>
+                    <div class="text-xs font-bold text-navy-800">Connecting Wire</div>
+                    <p class="text-[10px] text-slate-500">Copper conductor</p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 text-center space-y-2 hover:border-gold-500 transition">
+                    <div class="w-12 h-12 mx-auto bg-slate-100 rounded-xl flex items-center justify-center text-rose-500 text-xl">
+                        <i class="fa-solid fa-bell"></i>
+                    </div>
+                    <div class="text-xs font-bold text-navy-800">Electric Bell</div>
+                    <p class="text-[10px] text-slate-500">Produces sound</p>
+                </div>
+
+            </div>
+
+            <!-- Concept Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-blue-100 text-blue-800 flex items-center justify-center text-lg font-bold">
+                        <i class="fa-solid fa-circle-notch"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-navy-800">Complete vs. Incomplete Circuit</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        A circuit is <strong>closed (complete)</strong> when there are no gaps from the positive terminal of the battery through the bulb and switch back to the negative terminal. An <strong>open (incomplete)</strong> circuit has a gap, stopping current flow.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-800 flex items-center justify-center text-lg font-bold">
+                        <i class="fa-solid fa-battery-three-quarters"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-navy-800">Electric Cells & Batteries</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        An <strong>electric cell</strong> produces electricity from chemical energy. Connecting the positive terminal ($+$) of one cell to the negative terminal ($-$) of another creates a <strong>battery</strong>, increasing the total voltage.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center text-lg font-bold">
+                        <i class="fa-solid fa-bolt"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-navy-800">Conductors vs. Insulators</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        <strong>Conductors</strong> (like copper, iron, and aluminium) allow electric current to pass easily. <strong>Insulators</strong> (like rubber, plastic, wood, and glass) do not allow electric current to flow through them.
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-3">
+                    <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-800 flex items-center justify-center text-lg font-bold">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-base font-bold text-navy-800">Safety Precautions with Electricity</h3>
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        Never touch electrical switches or appliances with wet hands. Mains electricity ($220\text{V}$) is extremely dangerous—always conduct classroom experiments using low-voltage dry cells ($1.5\text{V}$).
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TAB 4: CLASS 8 QUIZ & TROUBLESHOOTING PUZZLE -->
+        <section id="sec-quiz" class="tab-content hidden space-y-6">
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-navy-800">Class 8 Assessment & Mini-Game</h2>
+                        <p class="text-sm text-slate-600 mt-1">Test your electricity knowledge or solve the circuit troubleshooting puzzle!</p>
+                    </div>
+
+                    <div class="flex space-x-2">
+                        <button onclick="switchQuizMode('mcq')" id="btn-qmode-mcq" class="px-4 py-2 text-xs font-bold rounded-xl bg-navy-800 text-white shadow-sm transition">Class 8 Quiz</button>
+                        <button onclick="switchQuizMode('puzzle')" id="btn-qmode-puzzle" class="px-4 py-2 text-xs font-bold rounded-xl text-slate-600 hover:bg-slate-100 transition">Fix the Circuit</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODE 1: CLASS 8 MCQ QUIZ (5 QUESTIONS) -->
+            <div id="quiz-mcq-container" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                    <span id="mcq-progress" class="text-xs font-bold text-slate-500">Question 1 of 5</span>
+                    <span id="mcq-score" class="text-xs font-bold text-navy-800">Score: 0</span>
+                </div>
+
+                <div id="mcq-box" class="space-y-4">
+                    <h3 id="mcq-question" class="text-lg font-bold text-navy-800">Loading question...</h3>
+                    <div id="mcq-options" class="space-y-2.5"></div>
+                </div>
+
+                <div class="pt-4 flex justify-end border-t border-slate-100">
+                    <button onclick="nextQuestion()" id="btn-next-q" disabled class="px-6 py-2.5 bg-slate-300 text-slate-500 font-bold text-xs rounded-xl cursor-not-allowed transition">
+                        Next Question
+                    </button>
+                </div>
+            </div>
+
+            <!-- MODE 2: FIX THE BROKEN CIRCUIT PUZZLE -->
+            <div id="quiz-puzzle-container" class="hidden bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                <div class="border-b border-slate-100 pb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
+                    <div>
+                        <span class="px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-bold uppercase">Circuit Debugger Challenge</span>
+                        <h3 id="puzzle-title" class="text-lg font-bold text-navy-800 mt-2">Scenario 1: The Switch is Closed, but the Bulb stays dark!</h3>
+                    </div>
+                    <button onclick="nextPuzzleScenario()" class="text-xs font-bold text-navy-800 hover:text-gold-600"><i class="fa-solid fa-rotate mr-1"></i>Next Scenario</button>
+                </div>
+
+                <div class="p-4 bg-slate-900 rounded-xl text-white flex items-center justify-center min-h-[120px]">
+                    <div id="puzzle-visual" class="text-center space-y-2">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <div id="puzzle-options" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <div id="puzzle-feedback" class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold"></div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-navy-900 border-t-2 border-gold-500 py-6 mt-auto text-slate-300 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3 text-center sm:text-left">
+                <div class="w-8 h-8 rounded-full bg-navy-800 border border-gold-500/50 flex items-center justify-center text-gold-400 font-bold">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-white">Amardeep Public Senior Secondary School</p>
+                    <p class="text-[11px] text-slate-400">Class 8 Physics Learning Resource • Department of Science</p>
+                </div>
+            </div>
+            <div class="text-center sm:text-right text-[11px] text-slate-400 space-y-0.5">
+                <p>© Amardeep Public Senior Secondary School. All rights reserved.</p>
+                <p>Designed for General Science Physics Curriculum</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        /* ==========================================================================
+           STATE & CIRCUIT LOGIC
+           ========================================================================== */
+        let isSwitchClosed = false;
+        let numCells = 1;
+
+        function setCells(count) {
+            numCells = count;
+            document.querySelectorAll('.cell-btn').forEach((btn, idx) => {
+                if (idx + 1 === count) {
+                    btn.className = "cell-btn p-3 rounded-xl border border-gold-500 bg-amber-50 text-navy-800 font-bold text-xs text-center transition";
+                } else {
+                    btn.className = "cell-btn p-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 font-bold text-xs text-center hover:bg-slate-100 transition";
+                }
+            });
+            updateCircuitParams();
+        }
+
+        function toggleSwitch() {
+            isSwitchClosed = !isSwitchClosed;
+            updateCircuitParams();
+        }
+
+        function updateCircuitParams() {
+            const totalVoltage = (numCells * 1.5).toFixed(1);
+
+            // Render SVG Battery based on cell count
+            const battGroup = document.getElementById('svg-battery-group');
+            if (battGroup) {
+                let cellSvgs = '';
+                for (let i = 0; i < numCells; i++) {
+                    const xOffset = i * 45;
+                    cellSvgs += `
+                        <g transform="translate(${xOffset}, 0)">
+                            <rect x="0" y="0" width="35" height="35" rx="4" fill="#1e293b" stroke="#e2e8f0" stroke-width="2"/>
+                            <rect x="3" y="4" width="14" height="27" fill="#dc2626" rx="2"/>
+                            <rect x="18" y="4" width="14" height="27" fill="#3b82f6" rx="2"/>
+                            <text x="10" y="22" fill="#ffffff" font-size="12" font-weight="extrabold" text-anchor="middle">+</text>
+                            <text x="25" y="22" fill="#ffffff" font-size="14" font-weight="extrabold" text-anchor="middle">-</text>
+                        </g>
+                    `;
+                }
+                const totalWidth = numCells * 45;
+                const labelX = totalWidth / 2;
+                cellSvgs += `<text x="${labelX}" y="-10" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">${numCells === 1 ? 'Electric Cell' : 'Battery (' + numCells + ' Cells)'} — ${totalVoltage}V</text>`;
+                battGroup.innerHTML = cellSvgs;
+            }
+
+            // Digital Meter Readout
+            const mV = document.getElementById('meter-v');
+            const mStatus = document.getElementById('meter-status');
+            if (mV) mV.innerText = totalVoltage + ' V';
+            if (mStatus) {
+                mStatus.innerText = isSwitchClosed ? 'FLOWING' : 'NO FLOW';
+                mStatus.className = isSwitchClosed ? 'text-sm font-extrabold font-mono text-emerald-400 mt-1' : 'text-sm font-extrabold font-mono text-rose-400 mt-1';
+            }
+
+            // Status Badge & Flow Label
+            const badge = document.getElementById('sim-status-badge');
+            const dot = document.getElementById('sim-status-dot');
+            const flowLbl = document.getElementById('sim-flow-lbl');
+            const btnSwitch = document.getElementById('btn-toggle-switch');
+
+            if (badge && dot && flowLbl) {
+                if (isSwitchClosed) {
+                    badge.innerText = 'CLOSED (Complete)';
+                    badge.className = 'text-emerald-400 font-bold';
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse';
+                    flowLbl.innerText = `Current Flowing (${totalVoltage}V)`;
+                    flowLbl.className = 'text-emerald-400 font-bold';
+                } else {
+                    badge.innerText = 'OPEN (Incomplete)';
+                    badge.className = 'text-rose-400 font-bold';
+                    dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500';
+                    flowLbl.innerText = 'No Current Flow';
+                    flowLbl.className = 'text-slate-400 font-bold';
+                }
+            }
+
+            if (btnSwitch) {
+                btnSwitch.innerHTML = isSwitchClosed 
+                    ? '<i class="fa-solid fa-power-off"></i> Open Switch (Turn OFF)'
+                    : '<i class="fa-solid fa-power-off"></i> Close Switch (Turn ON)';
+                btnSwitch.className = isSwitchClosed
+                    ? 'px-6 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg transition flex items-center gap-2'
+                    : 'px-6 py-2.5 rounded-xl bg-oxred hover:bg-red-700 text-white font-extrabold text-sm shadow-lg transition flex items-center gap-2';
+            }
+
+            // Switch Lever SVG Animation
+            const lever = document.getElementById('svg-switch-lever');
+            if (lever) {
+                if (isSwitchClosed) {
+                    lever.setAttribute('x2', '30');
+                    lever.setAttribute('y2', '20');
+                    lever.setAttribute('stroke', '#10b981');
+                } else {
+                    lever.setAttribute('x2', '10');
+                    lever.setAttribute('y2', '25');
+                    lever.setAttribute('stroke', '#f43f5e');
+                }
+            }
+
+            // Electron Flow & Conventional Arrow
+            const wireElectrons = document.getElementById('svg-wire-electrons');
+            const convArrow = document.getElementById('svg-conv-arrow');
+
+            if (wireElectrons && convArrow) {
+                if (isSwitchClosed) {
+                    wireElectrons.classList.remove('hidden');
+                    convArrow.classList.remove('hidden');
+                    const speedSec = Math.max(0.3, 1.2 / numCells);
+                    wireElectrons.style.animationDuration = `${speedSec}s`;
+                } else {
+                    wireElectrons.classList.add('hidden');
+                    convArrow.classList.add('hidden');
+                }
+            }
+
+            // Bulb Glow Effect
+            const bulbGlowCircle = document.getElementById('svg-bulb-glow-circle');
+            const bulbGlass = document.getElementById('svg-bulb-glass');
+            const filament = document.getElementById('svg-filament');
+
+            if (bulbGlowCircle && bulbGlass && filament) {
+                if (isSwitchClosed) {
+                    const brightnessRatio = numCells / 3;
+                    bulbGlowCircle.style.opacity = brightnessRatio;
+                    bulbGlass.style.fill = '#fef08a';
+                    filament.style.stroke = '#ef4444';
+                } else {
+                    bulbGlowCircle.style.opacity = 0;
+                    bulbGlass.style.fill = '#334155';
+                    filament.style.stroke = '#f59e0b';
+                }
+            }
+
+            // Explanation Box Update
+            const expTitle = document.getElementById('exp-title');
+            const expDesc = document.getElementById('exp-desc');
+            const expBox = document.getElementById('sim-explanation-box');
+
+            if (expTitle && expDesc && expBox) {
+                if (isSwitchClosed) {
+                    expBox.className = "bg-emerald-50 rounded-2xl p-4 border border-emerald-200 text-xs text-slate-700 space-y-1.5";
+                    expTitle.innerText = `Closed Circuit (${numCells} Cell${numCells > 1 ? 's' : ''} connected)`;
+                    expDesc.innerHTML = `The switch is <strong>CLOSED</strong>. The circuit forms a continuous loop from the battery's positive terminal to its negative terminal. Electric current flows and lights up the bulb! (${totalVoltage}V)`;
+                } else {
+                    expBox.className = "bg-amber-50 rounded-2xl p-4 border border-amber-200 text-xs text-slate-700 space-y-1.5";
+                    expTitle.innerText = "Open Circuit (Incomplete)";
+                    expDesc.innerText = "The switch is OPEN. There is a gap in the circuit path, so electric current cannot flow and the bulb remains dark.";
+                }
+            }
+        }
+
+        function resetCircuit() {
+            isSwitchClosed = false;
+            setCells(1);
+        }
+
+        /* ==========================================================================
+           TAB SWITCHING & CONDUCTORS LAB
+           ========================================================================== */
+        function switchTab(tabId) {
+            const tabs = ['sim', 'conductors', 'symbols', 'quiz'];
+            tabs.forEach(t => {
+                const sec = document.getElementById(`sec-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (sec) {
+                    if (t === tabId) {
+                        sec.classList.remove('hidden');
+                        sec.classList.add('block');
+                    } else {
+                        sec.classList.add('hidden');
+                        sec.classList.remove('block');
+                    }
+                }
+                if (btn) {
+                    if (t === tabId) {
+                        btn.className = "tab-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white/10 text-white shadow-sm hover:bg-white/20";
+                    } else {
+                        btn.className = "tab-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10";
+                    }
+                }
+            });
+        }
+
+        const testItemsData = {
+            'copper': { title: 'Copper Wire', isConductor: true, desc: 'Copper is a metal with free electrons. Inserting copper wire closes the circuit gap and lights up the bulb!' },
+            'plastic': { title: 'Plastic Ruler', isConductor: false, desc: 'Plastic is an insulator. Electrons cannot pass through it, so the circuit remains open and the bulb stays dark.' },
+            'key': { title: 'Metal Key', isConductor: true, desc: 'The metal key is an excellent electrical conductor. Current flows through it, lighting up the bulb brightly!' },
+            'eraser': { title: 'Rubber Eraser', isConductor: false, desc: 'Rubber is a strong insulator that blocks current. The circuit remains incomplete.' },
+            'pencil': { title: 'Wooden Pencil Body', isConductor: false, desc: 'Dry wood does not allow electric current to pass through. It acts as an insulator.' },
+            'foil': { title: 'Aluminium Foil', isConductor: true, desc: 'Aluminium is a metallic conductor. It allows free electron flow across the wire gap, lighting the bulb.' },
+            'glass': { title: 'Glass Rod', isConductor: false, desc: 'Glass is an insulator. It prevents charge movement and keeps the bulb off.' }
+        };
+
+        function testItem(key) {
+            const item = testItemsData[key];
+            const box = document.getElementById('test-result-box');
+            const badge = document.getElementById('test-result-badge');
+            const title = document.getElementById('test-result-title');
+            const desc = document.getElementById('test-result-desc');
+
+            if (box && badge && title && desc && item) {
+                title.innerText = item.title;
+                desc.innerText = item.desc;
+
+                if (item.isConductor) {
+                    box.className = "p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-950 transition-all";
+                    badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-200 text-emerald-800";
+                    badge.innerText = "CONDUCTOR — Bulb Lights Up! 💡";
+                } else {
+                    box.className = "p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-950 transition-all";
+                    badge.className = "px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-200 text-rose-800";
+                    badge.innerText = "INSULATOR — Bulb Off ❌";
+                }
+            }
+        }
+
+        /* ==========================================================================
+           TAB 4: CLASS 8 MCQ QUIZ & TROUBLESHOOTING GAME
+           ========================================================================== */
+        const mcqQuestions = [
+            {
+                q: "Which terminal of an electric cell does the longer thin line represent in a circuit symbol?",
+                options: ["Negative terminal (-)", "Positive terminal (+)", "Neutral terminal", "Ground terminal"],
+                correct: 1
+            },
+            {
+                q: "A combination of two or more electric cells connected positive-to-negative is called a:",
+                options: ["Switch", "Resistor", "Battery", "Insulator"],
+                correct: 2
+            },
+            {
+                q: "Why does an electric bulb NOT light up in an open circuit?",
+                options: [
+                    "The cell runs out of power instantly",
+                    "There is a gap in the circuit preventing current flow",
+                    "The switch generates too much heat",
+                    "The wire repels the electrons"
+                ],
+                correct: 1
+            },
+            {
+                q: "Which of the following materials is a GOOD conductor of electricity?",
+                options: ["Rubber eraser", "Plastic spoon", "Iron nail", "Wooden stick"],
+                correct: 2
+            },
+            {
+                q: "Why are electrical wires wrapped in plastic coating?",
+                options: [
+                    "To make them look colorful",
+                    "Because plastic is an insulator that prevents electric shocks",
+                    "To increase current flow",
+                    "To make wires bend easier"
+                ],
+                correct: 1
+            }
+        ];
+
+        let mcqIdx = 0;
+        let mcqScore = 0;
+
+        function switchQuizMode(mode) {
+            const mcqBox = document.getElementById('quiz-mcq-container');
+            const puzzleBox = document.getElementById('quiz-puzzle-container');
+            const btnMcq = document.getElementById('btn-qmode-mcq');
+            const btnPuzzle = document.getElementById('btn-qmode-puzzle');
+
+            if (mode === 'mcq') {
+                if (mcqBox) mcqBox.classList.remove('hidden');
+                if (puzzleBox) puzzleBox.classList.add('hidden');
+                if (btnMcq) btnMcq.className = "px-4 py-2 text-xs font-bold rounded-xl bg-navy-800 text-white shadow-sm transition";
+                if (btnPuzzle) btnPuzzle.className = "px-4 py-2 text-xs font-bold rounded-xl text-slate-600 hover:bg-slate-100 transition";
+                renderMcq();
+            } else {
+                if (mcqBox) mcqBox.classList.add('hidden');
+                if (puzzleBox) puzzleBox.classList.remove('hidden');
+                if (btnPuzzle) btnPuzzle.className = "px-4 py-2 text-xs font-bold rounded-xl bg-navy-800 text-white shadow-sm transition";
+                if (btnMcq) btnMcq.className = "px-4 py-2 text-xs font-bold rounded-xl text-slate-600 hover:bg-slate-100 transition";
+                renderPuzzleScenario();
+            }
+        }
+
+        function renderMcq() {
+            if (mcqIdx >= mcqQuestions.length) {
+                const box = document.getElementById('mcq-box');
+                if (box) {
+                    box.innerHTML = `
+                        <div class="text-center py-6 space-y-3">
+                            <div class="w-16 h-16 mx-auto bg-amber-100 text-amber-600 rounded-full flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-navy-800">Class 8 Quiz Completed!</h3>
+                            <p class="text-sm text-slate-600">Your Score: <strong class="text-navy-800">${mcqScore} / ${mcqQuestions.length}</strong></p>
+                            <button onclick="resetMcq()" class="mt-2 px-4 py-2 bg-navy-800 text-white text-xs font-bold rounded-xl shadow-md hover:bg-navy-900 transition">Retake Quiz</button>
+                        </div>
+                    `;
+                }
+                const nextBtn = document.getElementById('btn-next-q');
+                if (nextBtn) nextBtn.style.display = 'none';
+                return;
+            }
+
+            const qData = mcqQuestions[mcqIdx];
+            const progEl = document.getElementById('mcq-progress');
+            const scoreEl = document.getElementById('mcq-score');
+            const qEl = document.getElementById('mcq-question');
+
+            if (progEl) progEl.innerText = `Question ${mcqIdx + 1} of ${mcqQuestions.length}`;
+            if (scoreEl) scoreEl.innerText = `Score: ${mcqScore}`;
+            if (qEl) qEl.innerText = qData.q;
+
+            const optsBox = document.getElementById('mcq-options');
+            if (optsBox) {
+                optsBox.innerHTML = '';
+                qData.options.forEach((optText, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition text-sm text-slate-700 font-medium flex items-center justify-between";
+                    btn.innerHTML = `<span>${optText}</span><i class="fa-regular fa-circle text-slate-300"></i>`;
+                    btn.onclick = () => selectMcqOpt(i, btn);
+                    optsBox.appendChild(btn);
+                });
+            }
+
+            const nextBtn = document.getElementById('btn-next-q');
+            if (nextBtn) {
+                nextBtn.style.display = 'inline-block';
+                nextBtn.disabled = true;
+                nextBtn.className = "px-6 py-2.5 bg-slate-300 text-slate-500 font-bold text-xs rounded-xl cursor-not-allowed transition";
+            }
+        }
+
+        function selectMcqOpt(idx, btnEl) {
+            const qData = mcqQuestions[mcqIdx];
+            const optsBox = document.getElementById('mcq-options');
+            if (!optsBox) return;
+            const children = optsBox.children;
+
+            for (let b of children) {
+                b.onclick = null;
+                b.classList.add('cursor-default');
+            }
+
+            if (idx === qData.correct) {
+                mcqScore++;
+                btnEl.className = "w-full text-left p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 font-semibold flex items-center justify-between";
+                btnEl.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600";
+            } else {
+                btnEl.className = "w-full text-left p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 font-semibold flex items-center justify-between";
+                btnEl.querySelector('i').className = "fa-solid fa-circle-xmark text-rose-600";
+                if (children[qData.correct]) {
+                    children[qData.correct].className = "w-full text-left p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 font-semibold flex items-center justify-between";
+                    children[qData.correct].querySelector('i').className = "fa-solid fa-circle-check text-emerald-600";
+                }
+            }
+
+            const nextBtn = document.getElementById('btn-next-q');
+            if (nextBtn) {
+                nextBtn.disabled = false;
+                nextBtn.className = "px-6 py-2.5 bg-navy-800 hover:bg-navy-900 text-white font-bold text-xs rounded-xl shadow-md transition cursor-pointer";
+            }
+        }
+
+        function nextQuestion() {
+            if (mcqIdx < mcqQuestions.length) {
+                mcqIdx++;
+                renderMcq();
+            }
+        }
+
+        function resetMcq() {
+            mcqIdx = 0;
+            mcqScore = 0;
+            const box = document.getElementById('mcq-box');
+            if (box) {
+                box.innerHTML = `
+                    <h3 id="mcq-question" class="text-lg font-bold text-navy-800"></h3>
+                    <div id="mcq-options" class="space-y-2.5"></div>
+                `;
+            }
+            renderMcq();
+        }
+
+        /* Puzzle Scenarios Data */
+        const puzzleScenarios = [
+            {
+                title: "Scenario 1: Plastic Ruler in Circuit Gap",
+                visual: "<div class='text-amber-400 font-mono text-sm'><i class='fa-solid fa-ruler mr-2 text-blue-400'></i>Plastic Ruler inserted between two wire terminals!</div><div class='text-xs text-slate-400 mt-1'>Bulb Status: OFF</div>",
+                options: [
+                    { label: "Option A: Replace plastic ruler with a metal copper wire", correct: true, reason: "Correct! Replacing the insulator (plastic) with a conductor (copper) completes the circuit." },
+                    { label: "Option B: Add another cell to increase voltage", correct: false, reason: "Incorrect. Voltage cannot overcome the plastic insulator gap!" },
+                    { label: "Option C: Flip the bulb upside down", correct: false, reason: "Incorrect. Bulb orientation does not affect current flow." }
+                ]
+            },
+            {
+                title: "Scenario 2: Reversed Cell Polarity (+ to +)",
+                visual: "<div class='text-amber-400 font-mono text-sm'><i class='fa-solid fa-battery-half mr-2 text-red-500'></i>Two cells connected (+ to +) instead of (+ to -)</div><div class='text-xs text-slate-400 mt-1'>Bulb Status: OFF</div>",
+                options: [
+                    { label: "Option A: Turn one cell around so (+ Terminal) connects to (- Terminal)", correct: true, reason: "Correct! Electric cells in a battery must be connected positive-to-negative in series." },
+                    { label: "Option B: Open the switch", correct: false, reason: "Incorrect. Opening the switch leaves the circuit incomplete." },
+                    { label: "Option C: Use a wooden pencil as a wire", correct: false, reason: "Incorrect. Wood is an insulator and will block electricity." }
+                ]
+            }
+        ];
+
+        let currentPuzzleIdx = 0;
+
+        function renderPuzzleScenario() {
+            const sc = puzzleScenarios[currentPuzzleIdx];
+            const title = document.getElementById('puzzle-title');
+            const visual = document.getElementById('puzzle-visual');
+            const opts = document.getElementById('puzzle-options');
+            const feedback = document.getElementById('puzzle-feedback');
+
+            if (title) title.innerText = sc.title;
+            if (visual) visual.innerHTML = sc.visual;
+            if (feedback) {
+                feedback.className = "p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm font-semibold";
+                feedback.innerText = "Select an option above to test your fix.";
+            }
+
+            if (opts) {
+                opts.innerHTML = '';
+                sc.options.forEach((opt) => {
+                    const btn = document.createElement('button');
+                    btn.className = "p-4 bg-slate-50 hover:bg-amber-50 border border-slate-200 hover:border-amber-300 rounded-xl text-left transition space-y-1";
+                    btn.innerHTML = `<div class="font-bold text-xs text-navy-800">${opt.label}</div>`;
+                    btn.onclick = () => {
+                        if (opt.correct) {
+                            feedback.className = "p-4 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-semibold";
+                            feedback.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600 mr-2"></i>${opt.reason}`;
+                        } else {
+                            feedback.className = "p-4 rounded-xl bg-rose-50 border border-rose-300 text-rose-900 text-sm font-semibold";
+                            feedback.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600 mr-2"></i>${opt.reason}`;
+                        }
+                    };
+                    opts.appendChild(btn);
+                });
+            }
+        }
+
+        function nextPuzzleScenario() {
+            currentPuzzleIdx = (currentPuzzleIdx + 1) % puzzleScenarios.length;
+            renderPuzzleScenario();
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updateCircuitParams();
+            renderMcq();
+        });
+    </script>
+</body>
+</html>
