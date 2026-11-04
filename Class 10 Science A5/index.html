@@ -1,0 +1,1268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Heart & Circulation Interactive Guide</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            800: '#1d3557',
+                            900: '#0f172a',
+                        },
+                        oxred: {
+                            DEFAULT: '#ff4d6d',
+                            dark: '#d62828',
+                        },
+                        deoxblue: {
+                            DEFAULT: '#48cae4',
+                            dark: '#0077b6',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Pulse & Heartbeat Animations */
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            14% { transform: scale(1.04); }
+            28% { transform: scale(1); }
+            42% { transform: scale(1.04); }
+            70% { transform: scale(1); }
+        }
+        
+        .animate-heartbeat {
+            animation: heartbeat 1.6s infinite ease-in-out;
+            transform-origin: center;
+        }
+
+        /* Flow Particles Animation */
+        @keyframes flowPath {
+            0% { stroke-dashoffset: 100; }
+            100% { stroke-dashoffset: 0; }
+        }
+
+        .flow-line {
+            stroke-dasharray: 8, 8;
+            animation: flowPath 1.2s linear infinite;
+        }
+
+        .flow-reverse {
+            animation: flowPath 1.2s linear infinite reverse;
+        }
+
+        /* Chamber Glow Effect */
+        .chamber-highlight {
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Card Flip Style */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- Header / Navbar -->
+    <header class="bg-navy-800 text-white shadow-md sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-oxred text-xl">
+                    <i class="fa-solid fa-heart-pulse animate-pulse"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight leading-tight">CardioExplorer</h1>
+                    <p class="text-xs text-slate-300 font-medium">Anatomy & Circulation Interactive Module</p>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <nav class="flex space-x-1 sm:space-x-2 mt-3 sm:mt-0 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
+                <button onclick="switchTab('explorer')" id="tab-explorer" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white/10 text-white shadow-sm hover:bg-white/20">
+                    <i class="fa-solid fa-heart-pulse mr-1.5"></i>Heart Explorer
+                </button>
+                <button onclick="switchTab('walkthrough')" id="tab-walkthrough" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
+                    <i class="fa-solid fa-route mr-1.5"></i>Step Simulator
+                </button>
+                <button onclick="switchTab('concepts')" id="tab-concepts" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
+                    <i class="fa-solid fa-layer-group mr-1.5"></i>Key Concepts
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
+                    <i class="fa-solid fa-clipboard-check mr-1.5"></i>Knowledge Check
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- TAB 1: HEART EXPLORER & DIAGRAM -->
+        <section id="sec-explorer" class="tab-content block space-y-6">
+            <!-- Top Intro & Control Panel -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+                <div>
+                    <h2 class="text-2xl font-bold text-navy-800">Interactive Anatomical Heart Explorer</h2>
+                    <p class="text-sm text-slate-600 mt-1">Explore the detailed anatomy including the Aorta, Vena Cava, Pulmonary vessels, chambers, and valves.</p>
+                </div>
+                <!-- Toggle Flow & View Controls -->
+                <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+                    <!-- View Mode Toggle -->
+                    <div class="flex bg-slate-200 rounded-lg p-0.5">
+                        <button onclick="setViewMode('realistic')" id="btn-view-realistic" class="px-2.5 py-1 text-xs font-bold rounded-md bg-white shadow-xs text-navy-800 transition">Anatomical</button>
+                        <button onclick="setViewMode('schematic')" id="btn-view-schematic" class="px-2.5 py-1 text-xs font-bold rounded-md text-slate-600 hover:text-slate-900 transition">Schematic</button>
+                    </div>
+                    <div class="h-4 w-[1px] bg-slate-300 mx-1"></div>
+                    <button onclick="setFlowMode('all')" id="btn-flow-all" class="flow-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-white shadow-sm text-slate-800 transition">All Flow</button>
+                    <button onclick="setFlowMode('left')" id="btn-flow-left" class="flow-btn px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-oxred"></span> Left (O₂)
+                    </button>
+                    <button onclick="setFlowMode('right')" id="btn-flow-right" class="flow-btn px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition flex items-center gap-1">
+                        <span class="w-2.5 h-2.5 rounded-full bg-deoxblue"></span> Right (CO₂)
+                    </button>
+                    <button onclick="toggleHeartbeat()" id="btn-beat-toggle" class="px-3 py-1.5 text-xs font-bold rounded-lg text-red-600 hover:bg-red-50 border border-red-200 transition">
+                        <i class="fa-solid fa-heart mr-1"></i>Pause Beat
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Diagram + Information Split View -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- SVG Heart Visualizer Container -->
+                <div class="lg:col-span-7 bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col items-center justify-center relative min-h-[520px]">
+                    
+                    <!-- Color Key / Legend Overlay -->
+                    <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm p-3 rounded-xl border border-slate-200 text-xs shadow-xs space-y-1.5 z-10">
+                        <div class="font-bold text-slate-700 mb-1">Circulation Types:</div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-oxred shadow-xs"></span>
+                            <span class="text-slate-600 font-medium">Oxygenated (Aorta & Left Side)</span>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <span class="w-3 h-3 rounded-full bg-deoxblue shadow-xs"></span>
+                            <span class="text-slate-600 font-medium">Deoxygenated (Vena Cava & Right Side)</span>
+                        </div>
+                    </div>
+
+                    <!-- Heart Graphic SVG (Realistic Anatomical + Schematic Modes) -->
+                    <div id="heart-wrapper" class="w-full max-w-lg my-auto transition-transform duration-300 animate-heartbeat">
+                        <svg viewBox="0 0 600 600" class="w-full h-auto drop-shadow-lg select-none">
+                            <defs>
+                                <linearGradient id="grad-aorta" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#ff4d6d" />
+                                    <stop offset="100%" stop-color="#b91c1c" />
+                                </linearGradient>
+                                <linearGradient id="grad-venacava" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#48cae4" />
+                                    <stop offset="100%" stop-color="#0369a1" />
+                                </linearGradient>
+                                <linearGradient id="grad-pulmonary" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#38bdf8" />
+                                    <stop offset="100%" stop-color="#0284c7" />
+                                </linearGradient>
+                                <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                                    <feGaussianBlur stdDeviation="4" result="blur" />
+                                    <feComposite in="SourceGraphic" in2="blur" operator="over" />
+                                </filter>
+                            </defs>
+
+                            <!-- REALISTIC ANATOMICAL VIEW GROUP -->
+                            <g id="view-realistic">
+                                <!-- Background Shadow & Myocardium Wall -->
+                                <path d="M 170 230 C 140 320 200 490 300 530 C 400 490 480 340 450 230 C 430 180 370 170 300 200 C 240 170 180 180 170 230 Z" 
+                                      fill="#e2e8f0" stroke="#94a3b8" stroke-width="8" stroke-linejoin="round"/>
+
+                                <!-- 1. SUPERIOR & INFERIOR VENA CAVA -->
+                                <g id="svg-vc" onclick="selectPart('vc')" class="cursor-pointer group">
+                                    <!-- Superior Vena Cava (Top Left) -->
+                                    <path d="M 190 70 L 190 220 L 235 220 L 235 70 Z" fill="url(#grad-venacava)" stroke="#0284c7" stroke-width="2" class="group-hover:filter group-hover:brightness-110 transition"/>
+                                    <!-- Inferior Vena Cava (Bottom Left) -->
+                                    <path d="M 205 400 L 205 480 L 245 480 L 245 385 Z" fill="url(#grad-venacava)" stroke="#0284c7" stroke-width="2" class="group-hover:filter group-hover:brightness-110 transition"/>
+                                    <text x="175" y="110" class="fill-navy-800 text-[11px] font-extrabold pointer-events-none">Superior Vena Cava</text>
+                                    <text x="155" y="460" class="fill-navy-800 text-[11px] font-extrabold pointer-events-none">Inferior Vena Cava</text>
+                                </g>
+
+                                <!-- 2. AORTA (Aortic Arch & Descending Aorta) -->
+                                <g id="svg-aorta" onclick="selectPart('aorta')" class="cursor-pointer group">
+                                    <!-- Behind/Arch Structure -->
+                                    <path d="M 320 230 C 310 110 240 60 300 50 C 370 40 430 90 410 210 L 440 290 L 415 300 L 385 210 C 395 120 355 80 310 85 C 275 90 280 130 290 230 Z" 
+                                          fill="url(#grad-aorta)" stroke="#991b1b" stroke-width="3" class="group-hover:brightness-125 transition drop-shadow-md"/>
+                                    <!-- 3 Brachiocephalic Branch Arteries of Aorta -->
+                                    <path d="M 315 65 L 310 25 L 325 25 L 330 60 Z" fill="#ff4d6d" stroke="#991b1b" stroke-width="1.5"/>
+                                    <path d="M 345 53 L 348 20 L 363 20 L 358 52 Z" fill="#ff4d6d" stroke="#991b1b" stroke-width="1.5"/>
+                                    <path d="M 375 60 L 385 25 L 400 28 L 388 65 Z" fill="#ff4d6d" stroke="#991b1b" stroke-width="1.5"/>
+                                    <!-- Label -->
+                                    <rect x="345" y="85" width="85" height="22" rx="6" fill="#ffffff" opacity="0.9" stroke="#b91c1c" stroke-width="1"/>
+                                    <text x="387" y="100" text-anchor="middle" class="fill-red-700 text-xs font-black pointer-events-none">★ AORTA</text>
+                                </g>
+
+                                <!-- 3. PULMONARY TRUNK & ARTERIES -->
+                                <g id="svg-pa" onclick="selectPart('pa')" class="cursor-pointer group">
+                                    <!-- Main Pulmonary Trunk crossing over Aorta root -->
+                                    <path d="M 270 240 C 270 170 290 140 230 130 L 230 105 L 375 115 L 360 140 C 310 145 315 170 310 240 Z" 
+                                          fill="url(#grad-pulmonary)" stroke="#0369a1" stroke-width="2" class="group-hover:brightness-110 transition"/>
+                                    <text x="220" y="125" text-anchor="end" class="fill-navy-800 text-[10px] font-bold pointer-events-none">Pulmonary Artery</text>
+                                </g>
+
+                                <!-- 4. PULMONARY VEINS -->
+                                <g id="svg-pv" onclick="selectPart('pv')" class="cursor-pointer group">
+                                    <!-- Left Pulmonary Veins (entering Left Atrium) -->
+                                    <path d="M 420 190 L 470 185 L 470 215 L 420 210 Z" fill="#ff4d6d" stroke="#b91c1c" stroke-width="1.5" class="group-hover:brightness-110"/>
+                                    <text x="475" y="202" class="fill-navy-800 text-[10px] font-bold pointer-events-none">Pulmonary Veins</text>
+                                </g>
+
+                                <!-- 5. RIGHT ATRIUM -->
+                                <g id="svg-ra" onclick="selectPart('ra')" class="cursor-pointer group">
+                                    <path d="M 175 220 C 170 160 250 160 260 230 C 265 280 210 290 180 270 Z" 
+                                          class="transition-all duration-200 fill-[#48cae4]/60 group-hover:fill-[#48cae4]/90 stroke-[#0077b6] stroke-2"/>
+                                    <text x="215" y="225" text-anchor="middle" class="fill-navy-800 text-xs font-bold pointer-events-none">Right Atrium</text>
+                                    <text x="215" y="238" text-anchor="middle" class="fill-slate-600 text-[9px] pointer-events-none">(Thin Wall)</text>
+                                </g>
+
+                                <!-- 6. LEFT ATRIUM -->
+                                <g id="svg-la" onclick="selectPart('la')" class="cursor-pointer group">
+                                    <path d="M 425 220 C 430 160 350 160 340 230 C 335 280 390 290 420 270 Z" 
+                                          class="transition-all duration-200 fill-[#ff4d6d]/60 group-hover:fill-[#ff4d6d]/90 stroke-[#c9184a] stroke-2"/>
+                                    <text x="380" y="225" text-anchor="middle" class="fill-navy-800 text-xs font-bold pointer-events-none">Left Atrium</text>
+                                    <text x="380" y="238" text-anchor="middle" class="fill-slate-600 text-[9px] pointer-events-none">(Thin Wall)</text>
+                                </g>
+
+                                <!-- 7. RIGHT VENTRICLE -->
+                                <g id="svg-rv" onclick="selectPart('rv')" class="cursor-pointer group">
+                                    <path d="M 185 280 L 290 280 L 290 480 C 240 450 195 360 185 280 Z" 
+                                          class="transition-all duration-200 fill-[#48cae4]/70 group-hover:fill-[#48cae4]/95 stroke-[#0077b6] stroke-2"/>
+                                    <text x="235" y="360" text-anchor="middle" class="fill-navy-800 text-xs font-bold pointer-events-none">Right Ventricle</text>
+                                    <text x="235" y="375" text-anchor="middle" class="fill-slate-700 text-[9px] pointer-events-none">(Muscular Wall)</text>
+                                </g>
+
+                                <!-- 8. LEFT VENTRICLE (Thick Wall Myocardium) -->
+                                <g id="svg-lv" onclick="selectPart('lv')" class="cursor-pointer group">
+                                    <path d="M 415 280 L 310 280 L 310 510 C 370 480 410 380 415 280 Z" 
+                                          class="transition-all duration-200 fill-[#ff4d6d]/75 group-hover:fill-[#ff4d6d]/100 stroke-[#b91c1c] stroke-3"/>
+                                    <text x="360" y="360" text-anchor="middle" class="fill-navy-800 text-xs font-bold pointer-events-none">Left Ventricle</text>
+                                    <text x="360" y="375" text-anchor="middle" class="fill-slate-900 text-[9px] font-black pointer-events-none">(Thickest Myocardium)</text>
+                                </g>
+
+                                <!-- 9. CENTRAL SEPTUM -->
+                                <path id="svg-septum" onclick="selectPart('septum')" d="M 292 275 L 308 275 L 308 515 L 292 485 Z" 
+                                      fill="#cbd5e1" stroke="#64748b" stroke-width="2" class="cursor-pointer hover:fill-amber-300 transition"/>
+
+                                <!-- 10. VALVES -->
+                                <!-- Tricuspid Valve -->
+                                <g id="svg-valve-tri" onclick="selectPart('v-tri')" class="cursor-pointer group">
+                                    <line x1="185" y1="275" x2="285" y2="275" stroke="#0077b6" stroke-width="5" stroke-dasharray="6 3"/>
+                                    <circle cx="235" cy="275" r="7" fill="#ffffff" stroke="#0077b6" stroke-width="2"/>
+                                    <text x="235" y="278" text-anchor="middle" class="text-[8px] font-bold fill-slate-700 pointer-events-none">V</text>
+                                </g>
+                                <!-- Bicuspid / Mitral Valve -->
+                                <g id="svg-valve-bi" onclick="selectPart('v-bi')" class="cursor-pointer group">
+                                    <line x1="315" y1="275" x2="415" y2="275" stroke="#c9184a" stroke-width="5" stroke-dasharray="6 3"/>
+                                    <circle cx="365" cy="275" r="7" fill="#ffffff" stroke="#c9184a" stroke-width="2"/>
+                                    <text x="365" y="278" text-anchor="middle" class="text-[8px] font-bold fill-slate-700 pointer-events-none">V</text>
+                                </g>
+                            </g>
+
+                            <!-- SCHEMATIC VIEW GROUP (Hidden by default) -->
+                            <g id="view-schematic" class="hidden">
+                                <rect x="120" y="120" width="160" height="140" rx="16" fill="#48cae4" opacity="0.3" stroke="#0077b6" stroke-width="3"/>
+                                <text x="200" y="190" text-anchor="middle" class="font-bold fill-navy-800">Right Atrium</text>
+                                
+                                <rect x="120" y="300" width="160" height="180" rx="16" fill="#48cae4" opacity="0.6" stroke="#0077b6" stroke-width="4"/>
+                                <text x="200" y="390" text-anchor="middle" class="font-bold fill-navy-800">Right Ventricle</text>
+                                
+                                <rect x="320" y="120" width="160" height="140" rx="16" fill="#ff4d6d" opacity="0.3" stroke="#c9184a" stroke-width="3"/>
+                                <text x="400" y="190" text-anchor="middle" class="font-bold fill-navy-800">Left Atrium</text>
+                                
+                                <rect x="320" y="300" width="160" height="180" rx="16" fill="#ff4d6d" opacity="0.6" stroke="#c9184a" stroke-width="6"/>
+                                <text x="400" y="390" text-anchor="middle" class="font-bold fill-navy-800">Left Ventricle</text>
+                                
+                                <line x1="300" y1="100" x2="300" y2="500" stroke="#64748b" stroke-width="8"/>
+                                <text x="300" y="85" text-anchor="middle" class="font-bold fill-slate-600 text-xs">SEPTUM</text>
+
+                                <!-- Schematic Aorta & Vena Cava Pipes -->
+                                <path d="M 400 300 L 400 60 L 520 60 L 520 520" fill="none" stroke="#b91c1c" stroke-width="8" stroke-dasharray="8 4"/>
+                                <text x="460" y="45" text-anchor="middle" class="fill-red-700 font-extrabold text-xs">AORTA → BODY</text>
+
+                                <path d="M 80 520 L 80 60 L 200 60 L 200 120" fill="none" stroke="#0284c7" stroke-width="8" stroke-dasharray="8 4"/>
+                                <text x="140" y="45" text-anchor="middle" class="fill-blue-700 font-extrabold text-xs">VENA CAVA ← BODY</text>
+                            </g>
+
+                            <!-- DYNAMIC ANIMATED BLOOD FLOW LINES -->
+                            <!-- Deoxygenated Right Flow (Vena Cava -> RA -> RV -> Pulmonary Artery) -->
+                            <g id="flow-right-group">
+                                <path d="M 212 80 L 212 210 Q 212 275 235 320 Q 235 440 275 220 L 275 120 L 230 115" 
+                                      fill="none" stroke="#0284c7" stroke-width="5" class="flow-line opacity-90"/>
+                            </g>
+
+                            <!-- Oxygenated Left Flow (Pulmonary Vein -> LA -> LV -> AORTA ARCH & BRANCHES) -->
+                            <g id="flow-left-group">
+                                <path d="M 450 195 L 380 200 Q 380 275 360 340 Q 360 470 340 210 Q 330 100 370 70 Q 420 80 425 280" 
+                                      fill="none" stroke="#ff4d6d" stroke-width="5" class="flow-line opacity-90"/>
+                                <!-- Branch flow up top 3 aortic vessels -->
+                                <path d="M 320 50 L 320 25 M 350 45 L 350 20 M 380 50 L 390 25" 
+                                      fill="none" stroke="#ff4d6d" stroke-width="3" class="flow-line opacity-90"/>
+                            </g>
+                        </svg>
+                    </div>
+
+                    <!-- Interactive Guide Tip -->
+                    <div class="mt-4 text-center text-xs text-slate-500">
+                        <i class="fa-solid fa-hand-pointer mr-1 text-slate-400"></i> Click any part (Aorta, Vena Cava, Chambers, Valves) to inspect detailed function.
+                    </div>
+                </div>
+
+                <!-- Info Card Side Panel -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div id="info-panel" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 min-h-[520px] flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
+                                <span id="info-badge" class="px-2.5 py-1 text-xs font-extrabold uppercase rounded-full bg-red-100 text-red-700">Major Vessel</span>
+                                <span id="info-side" class="text-xs text-slate-500 font-semibold"><i class="fa-solid fa-heart mr-1 text-oxred"></i>Systemic Highway</span>
+                            </div>
+                            
+                            <h3 id="info-title" class="text-xl font-bold text-navy-800">Aorta</h3>
+                            <p id="info-subtitle" class="text-xs font-semibold text-slate-500 mb-4">Largest Artery in the Human Body</p>
+
+                            <div id="info-body" class="space-y-3 text-sm text-slate-600 leading-relaxed">
+                                <p class="bg-red-50/70 p-3.5 rounded-xl border border-red-100 text-slate-700">
+                                    <i class="fa-solid fa-circle-info text-oxred mr-2"></i>
+                                    <strong>The Aorta:</strong> The main high-pressure artery leaving the left ventricle. It arches upward (Aortic Arch) with three major branch arteries supplying oxygenated blood to the head and arms before curving down (Descending Aorta) to feed the abdomen and lower extremities.
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Highlights Quick Links -->
+                        <div class="pt-4 border-t border-slate-100">
+                            <div class="text-xs font-bold text-slate-500 mb-2">Quick Select Anatomical Parts:</div>
+                            <div class="flex flex-wrap gap-1.5">
+                                <button onclick="selectPart('aorta')" class="px-2.5 py-1 text-xs bg-red-100 text-red-800 hover:bg-red-200 rounded-lg font-bold transition">★ Aorta</button>
+                                <button onclick="selectPart('vc')" class="px-2.5 py-1 text-xs bg-blue-100 text-blue-800 hover:bg-blue-200 rounded-lg font-bold transition">Vena Cava</button>
+                                <button onclick="selectPart('pa')" class="px-2.5 py-1 text-xs bg-sky-100 text-sky-800 hover:bg-sky-200 rounded-lg font-bold transition">Pulmonary Artery</button>
+                                <button onclick="selectPart('la')" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-red-100 hover:text-red-700 rounded-lg text-slate-700 font-medium transition">Left Atrium</button>
+                                <button onclick="selectPart('lv')" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-red-100 hover:text-red-700 rounded-lg text-slate-700 font-medium transition">Left Ventricle</button>
+                                <button onclick="selectPart('ra')" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-blue-100 hover:text-blue-700 rounded-lg text-slate-700 font-medium transition">Right Atrium</button>
+                                <button onclick="selectPart('rv')" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-blue-100 hover:text-blue-700 rounded-lg text-slate-700 font-medium transition">Right Ventricle</button>
+                                <button onclick="selectPart('v-tri')" class="px-2.5 py-1 text-xs bg-slate-100 hover:bg-purple-100 hover:text-purple-700 rounded-lg text-slate-700 font-medium transition">Valves</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB 2: STEP-BY-STEP CIRCULATION WALKTHROUGH -->
+        <section id="sec-walkthrough" class="tab-content hidden space-y-6">
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <!-- Circuit Selector Header -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 border-b border-slate-100">
+                    <div>
+                        <h2 class="text-2xl font-bold text-navy-800">Step-by-Step Blood Circulation</h2>
+                        <p class="text-sm text-slate-600 mt-1">Select a circulatory pathway and step through each mechanical action of the heart.</p>
+                    </div>
+
+                    <div class="flex items-center space-x-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
+                        <button onclick="switchCircuit('left')" id="btn-circ-left" class="px-4 py-2 text-xs font-bold rounded-lg bg-oxred text-white shadow-sm transition">
+                            Left Side (Oxygenated Circuit)
+                        </button>
+                        <button onclick="switchCircuit('right')" id="btn-circ-right" class="px-4 py-2 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">
+                            Right Side (Deoxygenated Circuit)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive Walkthrough Content Grid -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6 items-center">
+                    
+                    <!-- Left Column: Visual Dynamic Indicator Box -->
+                    <div class="lg:col-span-5 bg-slate-900 text-white rounded-2xl p-6 relative overflow-hidden flex flex-col justify-between min-h-[380px]">
+                        <div class="absolute -right-10 -bottom-10 w-48 h-48 bg-white/5 rounded-full blur-2xl pointer-events-none"></div>
+
+                        <!-- Circuit Header Badge -->
+                        <div class="flex items-center justify-between">
+                            <span id="wt-circuit-badge" class="px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-oxred text-white">Left Side Pathway</span>
+                            <span id="wt-step-count" class="text-xs font-mono text-slate-400">Step 1 of 3</span>
+                        </div>
+
+                        <!-- Animated Status Node -->
+                        <div class="my-6 text-center space-y-3">
+                            <div id="wt-node-icon" class="w-20 h-20 mx-auto rounded-full bg-oxred/20 border-2 border-oxred flex items-center justify-center text-3xl text-oxred transition-all duration-300">
+                                <i class="fa-solid fa-lungs"></i>
+                            </div>
+                            <h4 id="wt-node-title" class="text-lg font-bold text-white">Lungs → Left Atrium</h4>
+                            <p id="wt-node-status" class="text-xs text-slate-300">Blood Type: <span class="text-oxred font-bold">Oxygen-Rich (O₂)</span></p>
+                        </div>
+
+                        <!-- Step Progress Indicator Bars -->
+                        <div class="grid grid-cols-3 gap-2 pt-4 border-t border-slate-800">
+                            <div id="p-bar-1" class="h-1.5 rounded-full bg-oxred"></div>
+                            <div id="p-bar-2" class="h-1.5 rounded-full bg-slate-700"></div>
+                            <div id="p-bar-3" class="h-1.5 rounded-full bg-slate-700"></div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Explanatory Step Controls -->
+                    <div class="lg:col-span-7 space-y-6">
+                        <div class="bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                            <div class="flex items-center gap-3 text-navy-800 font-bold mb-2">
+                                <span id="wt-step-num" class="w-7 h-7 rounded-full bg-navy-800 text-white flex items-center justify-center text-sm">1</span>
+                                <h3 id="wt-step-heading" class="text-lg">Oxygenated Blood Enters Left Atrium</h3>
+                            </div>
+
+                            <p id="wt-step-desc" class="text-slate-600 text-sm leading-relaxed mt-3">
+                                Oxygen-rich blood coming directly from the lungs enters the upper-left chamber (left atrium) while the chamber is relaxed (diastole), allowing it to fill completely.
+                            </p>
+
+                            <!-- Mechanical Action Highlight Box -->
+                            <div class="mt-4 p-3.5 bg-white rounded-xl border border-slate-200 flex items-start gap-3">
+                                <i class="fa-solid fa-gears text-slate-400 mt-1"></i>
+                                <div>
+                                    <div class="text-xs font-bold text-slate-700 uppercase">Mechanical State:</div>
+                                    <div id="wt-mech-state" class="text-xs text-slate-600 mt-0.5">Left Atrium: <strong>Relaxing & Filling</strong></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stepper Navigation Controls -->
+                        <div class="flex items-center justify-between pt-2">
+                            <button onclick="prevStep()" id="btn-prev-step" disabled class="px-5 py-2.5 rounded-xl border border-slate-300 text-slate-400 font-bold text-xs disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-100 transition flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-left"></i> Previous Step
+                            </button>
+
+                            <button onclick="nextStep()" id="btn-next-step" class="px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-bold text-xs shadow-md transition flex items-center gap-2">
+                                Next Step <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- TAB 3: KEY CONCEPT CARDS -->
+        <section id="sec-concepts" class="tab-content hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <h2 class="text-2xl font-bold text-navy-800">Core Heart Physiology Concepts</h2>
+                <p class="text-sm text-slate-600 mt-1">Explore structural characteristics essential to maintaining cardiac efficiency and single-direction blood flow.</p>
+            </div>
+
+            <!-- 2x2 Grid of Interactive Flip/Expand Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                
+                <!-- Card 1: Size & Composition -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-red-100 text-oxred flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fa-solid fa-hand-fist"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-800">Size & Composition</h3>
+                        <p class="text-xs text-slate-500 font-medium mb-3">Muscular Structure</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            The human heart is a hollow, muscular organ roughly the size of a closed fist. Built almost entirely of specialized cardiac muscle (myocardium), it contracts rhythmically without stopping throughout a lifetime.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs text-slate-500 font-semibold">
+                        <i class="fa-solid fa-circle-check text-green-500 mr-1.5"></i> Durable cardiac muscle tissue
+                    </div>
+                </div>
+
+                <!-- Card 2: Complete Chamber Separation -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-blue-100 text-deoxblue-dark flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fa-solid fa-border-all"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-800">Chamber Separation</h3>
+                        <p class="text-xs text-slate-500 font-medium mb-3">Septum Integrity</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Divided into 4 distinct chambers by a central wall called the <strong>Septum</strong>. This complete division guarantees that oxygen-rich blood from the lungs never mixes with carbon dioxide-rich blood returning from the body.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs text-slate-500 font-semibold">
+                        <i class="fa-solid fa-circle-check text-green-500 mr-1.5"></i> Prevents O₂ and CO₂ contamination
+                    </div>
+                </div>
+
+                <!-- Card 3: Chamber Design & Wall Thickness -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fa-solid fa-ruler-vertical"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-800">Chamber Design & Walls</h3>
+                        <p class="text-xs text-slate-500 font-medium mb-3">Atria vs. Ventricles</p>
+                        <ul class="text-sm text-slate-600 space-y-2 leading-relaxed">
+                            <li><strong class="text-slate-800">Atria (Upper):</strong> Thin-walled receiving chambers; require minimal muscle as blood only flows down into ventricles.</li>
+                            <li><strong class="text-slate-800">Ventricles (Lower):</strong> Much thicker muscular walls because they must pump blood long distances out to the lungs or systemic body organs.</li>
+                        </ul>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs text-slate-500 font-semibold">
+                        <i class="fa-solid fa-circle-check text-green-500 mr-1.5"></i> Left ventricle wall is thickest
+                    </div>
+                </div>
+
+                <!-- Card 4: Built-in One-Way Valves -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 hover:shadow-md transition-all flex flex-col justify-between">
+                    <div>
+                        <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-700 flex items-center justify-center text-xl font-bold mb-4">
+                            <i class="fa-solid fa-door-closed"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-navy-800">One-Way Valves</h3>
+                        <p class="text-xs text-slate-500 font-medium mb-3">Backflow Prevention</p>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Flap-like valves sit between atria and ventricles, as well as at ventricle exits. They open automatically when pushed from behind and snap shut under backpressure to ensure blood flows strictly in one direction.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex items-center text-xs text-slate-500 font-semibold">
+                        <i class="fa-solid fa-circle-check text-green-500 mr-1.5"></i> Prevents retrograde flow
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TAB 4: KNOWLEDGE CHECK & SEQUENCE QUIZ -->
+        <section id="sec-quiz" class="tab-content hidden space-y-6">
+            
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200">
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
+                    <div>
+                        <h2 class="text-2xl font-bold text-navy-800">Knowledge Assessment</h2>
+                        <p class="text-sm text-slate-600 mt-1">Test your understanding of heart structure and sequence the blood pathways.</p>
+                    </div>
+
+                    <div class="flex space-x-2">
+                        <button onclick="switchQuizMode('sequence')" id="btn-qmode-seq" class="px-4 py-2 text-xs font-bold rounded-xl bg-navy-800 text-white shadow-sm transition">Sequence Ordering</button>
+                        <button onclick="switchQuizMode('mcq')" id="btn-qmode-mcq" class="px-4 py-2 text-xs font-bold rounded-xl text-slate-600 hover:bg-slate-100 transition">Multiple Choice</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MODE 1: SEQUENCE ORDERING ACTIVITY -->
+            <div id="quiz-sequence-container" class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                
+                <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center border-b border-slate-100 pb-4 gap-2">
+                    <div>
+                        <span class="px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full text-xs font-bold uppercase">Activity</span>
+                        <h3 class="text-lg font-bold text-navy-800 mt-1">Arrange the Left Side (Oxygenated) Circulation Pathway</h3>
+                    </div>
+                    <button onclick="resetSequence()" class="text-xs text-slate-500 hover:text-navy-800 font-semibold"><i class="fa-solid fa-rotate-right mr-1"></i>Reset Order</button>
+                </div>
+
+                <p class="text-xs text-slate-500">Drag or click the step cards below to re-arrange them into the correct physiological sequence from 1 to 4.</p>
+
+                <!-- Draggable / Clickable Cards Pool -->
+                <div id="sequence-list" class="space-y-3">
+                    <!-- Dynamic items rendered by JS -->
+                </div>
+
+                <!-- Submit / Result Feedback -->
+                <div class="pt-4 flex flex-col sm:flex-row items-center justify-between border-t border-slate-100 gap-4">
+                    <div id="seq-feedback" class="text-sm font-semibold text-slate-700"></div>
+                    <button onclick="checkSequence()" class="w-full sm:w-auto px-6 py-2.5 bg-navy-800 hover:bg-navy-900 text-white font-bold text-xs rounded-xl shadow-md transition">
+                        Verify Sequence Order
+                    </button>
+                </div>
+            </div>
+
+            <!-- MODE 2: MCQ QUIZ -->
+            <div id="quiz-mcq-container" class="hidden bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-6">
+                
+                <div class="flex justify-between items-center border-b border-slate-100 pb-4">
+                    <span id="mcq-progress" class="text-xs font-bold text-slate-500">Question 1 of 3</span>
+                    <span id="mcq-score" class="text-xs font-bold text-navy-800">Score: 0</span>
+                </div>
+
+                <div id="mcq-box" class="space-y-4">
+                    <h3 id="mcq-question" class="text-lg font-bold text-navy-800">Why do ventricles have thicker muscular walls than atria?</h3>
+                    
+                    <div id="mcq-options" class="space-y-2.5">
+                        <!-- Options generated by JS -->
+                    </div>
+                </div>
+
+                <div class="pt-4 flex justify-end border-t border-slate-100">
+                    <button onclick="nextQuestion()" id="btn-next-q" disabled class="px-6 py-2.5 bg-slate-300 text-slate-500 font-bold text-xs rounded-xl cursor-not-allowed transition">
+                        Next Question
+                    </button>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 mt-auto text-center text-xs text-slate-500">
+        <div class="max-w-7xl mx-auto px-4">
+            Interactive Biology Module — Structure & Purpose of the Human Heart & Blood Pathway
+        </div>
+    </footer>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        /* ==========================================================================
+           DATA STRUCTURES & STATE
+           ========================================================================== */
+        
+        // Anatomical Detailed Data for Tab 1
+        const partData = {
+            'aorta': {
+                title: 'Aorta (Aortic Arch)',
+                side: 'Systemic Circuit (O₂)',
+                badge: 'Main Highway Artery',
+                badgeBg: 'bg-red-100 text-red-800',
+                desc: 'The largest blood vessel in the body. Receives oxygenated blood under high pressure directly from the contracting Left Ventricle. Its arch branches off into three coronary/carotid arteries feeding the upper body and head, while the descending aorta flows to lower organs.'
+            },
+            'vc': {
+                title: 'Superior & Inferior Vena Cava',
+                side: 'Systemic Return (CO₂)',
+                badge: 'Main Return Veins',
+                badgeBg: 'bg-blue-100 text-blue-800',
+                desc: 'The two giant veins returning oxygen-depleted blood from the body back to the heart. Superior Vena Cava collects blood from head/arms; Inferior Vena Cava collects blood from torso/legs. Both empty into the Right Atrium.'
+            },
+            'pa': {
+                title: 'Pulmonary Trunk & Arteries',
+                side: 'Pulmonary Circuit (CO₂)',
+                badge: 'Deoxygenated Artery',
+                badgeBg: 'bg-sky-100 text-sky-800',
+                desc: 'Carries carbon dioxide-rich blood pumped from the Right Ventricle out to the lungs. Unique among arteries because it carries deoxygenated blood.'
+            },
+            'pv': {
+                title: 'Pulmonary Veins',
+                side: 'Pulmonary Return (O₂)',
+                badge: 'Oxygenated Veins',
+                badgeBg: 'bg-red-100 text-red-800',
+                desc: 'Transports freshly oxygenated blood from the lungs back into the Left Atrium. Unique among veins because it carries oxygen-rich blood.'
+            },
+            'la': {
+                title: 'Left Atrium',
+                side: 'Left Side (Oxygen-Rich)',
+                badge: 'Upper Receiving Chamber',
+                badgeBg: 'bg-red-100 text-red-800',
+                desc: 'Receives freshly oxygenated blood from the pulmonary veins. Its thin wall contracts to fill the Left Ventricle.'
+            },
+            'lv': {
+                title: 'Left Ventricle',
+                side: 'Left Side (Oxygen-Rich)',
+                badge: 'Thickest Pumping Wall',
+                badgeBg: 'bg-red-100 text-red-800',
+                desc: 'Features the thickest myocardium layer of the heart. It generates powerful pressure to propel blood into the Aorta to reach the entire body.'
+            },
+            'ra': {
+                title: 'Right Atrium',
+                side: 'Right Side (De-oxygenated)',
+                badge: 'Upper Receiving Chamber',
+                badgeBg: 'bg-blue-100 text-blue-800',
+                desc: 'Receives CO₂-rich blood from Vena Cava vessels, relaxing to fill before pushing blood past the tricuspid valve into the Right Ventricle.'
+            },
+            'rv': {
+                title: 'Right Ventricle',
+                side: 'Right Side (De-oxygenated)',
+                badge: 'Lower Pumping Chamber',
+                badgeBg: 'bg-blue-100 text-blue-800',
+                desc: 'Muscular chamber that contracts to drive deoxygenated blood into the pulmonary artery heading to the lungs.'
+            },
+            'septum': {
+                title: 'Central Septum',
+                side: 'Structural Wall',
+                badge: 'Tissue Divider',
+                badgeBg: 'bg-slate-200 text-slate-800',
+                desc: 'Solid muscular wall separating left and right heart halves, completely preventing oxygen-rich blood from mixing with carbon-dioxide-rich blood.'
+            },
+            'v-tri': {
+                title: 'Tricuspid & Pulmonary Valves',
+                side: 'Right Side Gates',
+                badge: 'One-Way Valves',
+                badgeBg: 'bg-purple-100 text-purple-800',
+                desc: 'Valves that open to allow forward flow into the Right Ventricle and Pulmonary Artery, then snap shut to prevent backflow.'
+            },
+            'v-bi': {
+                title: 'Bicuspid (Mitral) & Aortic Valves',
+                side: 'Left Side Gates',
+                badge: 'One-Way Valves',
+                badgeBg: 'bg-purple-100 text-purple-800',
+                desc: 'Controls entry to the Left Ventricle and guards the base of the Aorta, preventing blood from surging backwards when the ventricle relaxes.'
+            }
+        };
+
+        // Walkthrough Step Data for Tab 2
+        const walkthroughData = {
+            'left': [
+                {
+                    step: 1,
+                    title: "1. Oxygenated Blood Enters Left Atrium via Pulmonary Veins",
+                    desc: "Oxygen-rich blood returning from the lungs travels through the pulmonary veins into the Left Atrium as it relaxes (diastole).",
+                    nodeTitle: "Pulmonary Veins → Left Atrium",
+                    status: "Left Atrium: Relaxing & Filling",
+                    icon: "fa-lungs",
+                    color: "text-oxred",
+                    bg: "bg-oxred/20",
+                    border: "border-oxred"
+                },
+                {
+                    step: 2,
+                    title: "2. Left Atrium Contracts into Left Ventricle",
+                    desc: "The Left Atrium contracts, pushing blood through the bicuspid valve down into the relaxed Left Ventricle.",
+                    nodeTitle: "Left Atrium → Left Ventricle",
+                    status: "Left Atrium: Contracting | Ventricle: Filling",
+                    icon: "fa-arrows-down-to-line",
+                    color: "text-oxred",
+                    bg: "bg-oxred/20",
+                    border: "border-oxred"
+                },
+                {
+                    step: 3,
+                    title: "3. Thick Left Ventricle Contracts into the Aorta",
+                    desc: "The thick muscular Left Ventricle contracts powerfully, opening the aortic valve and pumping oxygen-rich blood into the Aorta for distribution to the entire body.",
+                    nodeTitle: "Left Ventricle → Aorta → Body",
+                    status: "AORTA: High-Pressure Systemic Flow",
+                    icon: "fa-heart-pulse",
+                    color: "text-oxred",
+                    bg: "bg-oxred/20",
+                    border: "border-oxred"
+                }
+            ],
+            'right': [
+                {
+                    step: 1,
+                    title: "1. Deoxygenated Blood Returns via Vena Cava",
+                    desc: "Carbon dioxide-rich blood returning from body organs enters the Right Atrium through the Superior and Inferior Vena Cava.",
+                    nodeTitle: "Vena Cava → Right Atrium",
+                    status: "Right Atrium: Relaxing & Filling",
+                    icon: "fa-arrow-down-left-and-arrow-up-right-to-center",
+                    color: "text-deoxblue-dark",
+                    bg: "bg-deoxblue/20",
+                    border: "border-deoxblue-dark"
+                },
+                {
+                    step: 2,
+                    title: "2. Right Atrium Contracts into Right Ventricle",
+                    desc: "The Right Atrium contracts, driving blood through the tricuspid valve into the lower Right Ventricle.",
+                    nodeTitle: "Right Atrium → Right Ventricle",
+                    status: "Right Atrium: Contracting | Ventricle: Filling",
+                    icon: "fa-arrows-down-to-line",
+                    color: "text-deoxblue-dark",
+                    bg: "bg-deoxblue/20",
+                    border: "border-deoxblue-dark"
+                },
+                {
+                    step: 3,
+                    title: "3. Right Ventricle Pumps Blood to Pulmonary Artery",
+                    desc: "The Right Ventricle contracts, sending deoxygenated blood through the pulmonary trunk and arteries to the lungs for re-oxygenation.",
+                    nodeTitle: "Right Ventricle → Pulmonary Artery → Lungs",
+                    status: "Pulmonary Artery: Flowing to Lungs",
+                    icon: "fa-lungs",
+                    color: "text-deoxblue-dark",
+                    bg: "bg-deoxblue/20",
+                    border: "border-deoxblue-dark"
+                }
+            ]
+        };
+
+        let activeTab = 'explorer';
+        let currentCircuit = 'left';
+        let currentStepIdx = 0;
+        let isHeartbeating = true;
+        let viewMode = 'realistic';
+
+        // Navigation Tab Switcher
+        function switchTab(tabId) {
+            activeTab = tabId;
+            const tabs = ['explorer', 'walkthrough', 'concepts', 'quiz'];
+            tabs.forEach(t => {
+                const sec = document.getElementById(`sec-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (sec) {
+                    if (t === tabId) {
+                        sec.classList.remove('hidden');
+                        sec.classList.add('block');
+                    } else {
+                        sec.classList.add('hidden');
+                        sec.classList.remove('block');
+                    }
+                }
+                if (btn) {
+                    if (t === tabId) {
+                        btn.className = "tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white/10 text-white shadow-sm hover:bg-white/20";
+                    } else {
+                        btn.className = "tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10";
+                    }
+                }
+            });
+        }
+
+        function setViewMode(mode) {
+            viewMode = mode;
+            const realGroup = document.getElementById('view-realistic');
+            const schemGroup = document.getElementById('view-schematic');
+            const btnReal = document.getElementById('btn-view-realistic');
+            const btnSchem = document.getElementById('btn-view-schematic');
+
+            if (mode === 'realistic') {
+                if (realGroup) realGroup.classList.remove('hidden');
+                if (schemGroup) schemGroup.classList.add('hidden');
+                if (btnReal) btnReal.className = "px-2.5 py-1 text-xs font-bold rounded-md bg-white shadow-xs text-navy-800 transition";
+                if (btnSchem) btnSchem.className = "px-2.5 py-1 text-xs font-bold rounded-md text-slate-600 hover:text-slate-900 transition";
+            } else {
+                if (realGroup) realGroup.classList.add('hidden');
+                if (schemGroup) schemGroup.classList.remove('hidden');
+                if (btnSchem) btnSchem.className = "px-2.5 py-1 text-xs font-bold rounded-md bg-white shadow-xs text-navy-800 transition";
+                if (btnReal) btnReal.className = "px-2.5 py-1 text-xs font-bold rounded-md text-slate-600 hover:text-slate-900 transition";
+            }
+        }
+
+        /* ==========================================================================
+           TAB 1: DIAGRAM INTERACTION
+           ========================================================================== */
+        function selectPart(partKey) {
+            const data = partData[partKey];
+            if (!data) return;
+
+            const badgeEl = document.getElementById('info-badge');
+            const sideEl = document.getElementById('info-side');
+            const titleEl = document.getElementById('info-title');
+            const subTitleEl = document.getElementById('info-subtitle');
+            const bodyEl = document.getElementById('info-body');
+
+            if (badgeEl) {
+                badgeEl.innerText = data.badge;
+                badgeEl.className = `px-2.5 py-1 text-xs font-extrabold uppercase rounded-full ${data.badgeBg}`;
+            }
+            if (sideEl) sideEl.innerHTML = `<i class="fa-solid fa-heart mr-1 text-oxred"></i>${data.side}`;
+            if (titleEl) titleEl.innerText = data.title;
+            if (subTitleEl) subTitleEl.innerText = 'Selected Component Properties';
+            if (bodyEl) {
+                bodyEl.innerHTML = `
+                    <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <p class="text-sm text-slate-700 leading-relaxed font-normal">${data.desc}</p>
+                    </div>
+                `;
+            }
+        }
+
+        function setFlowMode(mode) {
+            const flowLeft = document.getElementById('flow-left-group');
+            const flowRight = document.getElementById('flow-right-group');
+
+            document.querySelectorAll('.flow-btn').forEach(b => {
+                b.className = "flow-btn px-3 py-1.5 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition";
+            });
+
+            if (mode === 'all') {
+                if (flowLeft) flowLeft.style.display = 'block';
+                if (flowRight) flowRight.style.display = 'block';
+                const btn = document.getElementById('btn-flow-all');
+                if (btn) btn.className = "flow-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-white shadow-sm text-slate-800 transition";
+            } else if (mode === 'left') {
+                if (flowLeft) flowLeft.style.display = 'block';
+                if (flowRight) flowRight.style.display = 'none';
+                const btn = document.getElementById('btn-flow-left');
+                if (btn) btn.className = "flow-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-white shadow-sm text-oxred transition";
+            } else if (mode === 'right') {
+                if (flowLeft) flowLeft.style.display = 'none';
+                if (flowRight) flowRight.style.display = 'block';
+                const btn = document.getElementById('btn-flow-right');
+                if (btn) btn.className = "flow-btn px-3 py-1.5 text-xs font-bold rounded-lg bg-white shadow-sm text-deoxblue-dark transition";
+            }
+        }
+
+        function toggleHeartbeat() {
+            const wrapper = document.getElementById('heart-wrapper');
+            const btn = document.getElementById('btn-beat-toggle');
+            if (!wrapper || !btn) return;
+            
+            if (isHeartbeating) {
+                wrapper.classList.remove('animate-heartbeat');
+                btn.innerHTML = '<i class="fa-solid fa-play mr-1"></i>Start Beat';
+                isHeartbeating = false;
+            } else {
+                wrapper.classList.add('animate-heartbeat');
+                btn.innerHTML = '<i class="fa-solid fa-pause mr-1"></i>Pause Beat';
+                isHeartbeating = true;
+            }
+        }
+
+        /* ==========================================================================
+           TAB 2: WALKTHROUGH SIMULATOR LOGIC
+           ========================================================================== */
+        function switchCircuit(circuit) {
+            currentCircuit = circuit;
+            currentStepIdx = 0;
+
+            const leftBtn = document.getElementById('btn-circ-left');
+            const rightBtn = document.getElementById('btn-circ-right');
+            const badge = document.getElementById('wt-circuit-badge');
+
+            if (circuit === 'left') {
+                if (leftBtn) leftBtn.className = "px-4 py-2 text-xs font-bold rounded-lg bg-oxred text-white shadow-sm transition";
+                if (rightBtn) rightBtn.className = "px-4 py-2 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition";
+                if (badge) {
+                    badge.className = "px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-oxred text-white";
+                    badge.innerText = "Left Side Pathway (Oxygen-Rich)";
+                }
+            } else {
+                if (rightBtn) rightBtn.className = "px-4 py-2 text-xs font-bold rounded-lg bg-deoxblue-dark text-white shadow-sm transition";
+                if (leftBtn) leftBtn.className = "px-4 py-2 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition";
+                if (badge) {
+                    badge.className = "px-3 py-1 rounded-full text-xs font-extrabold uppercase bg-deoxblue-dark text-white";
+                    badge.innerText = "Right Side Pathway (De-oxygenated)";
+                }
+            }
+
+            renderStep();
+        }
+
+        function renderStep() {
+            const steps = walkthroughData[currentCircuit];
+            if (!steps || !steps[currentStepIdx]) return;
+            const data = steps[currentStepIdx];
+
+            const countEl = document.getElementById('wt-step-count');
+            const titleEl = document.getElementById('wt-node-title');
+            const statusEl = document.getElementById('wt-node-status');
+            const iconBox = document.getElementById('wt-node-icon');
+
+            if (countEl) countEl.innerText = `Step ${data.step} of ${steps.length}`;
+            if (titleEl) titleEl.innerText = data.nodeTitle;
+            if (statusEl) statusEl.innerHTML = `State: <span class="${data.color} font-bold">${data.status}</span>`;
+            
+            if (iconBox) {
+                iconBox.className = `w-20 h-20 mx-auto rounded-full ${data.bg} border-2 ${data.border} flex items-center justify-center text-3xl ${data.color} transition-all duration-300`;
+                iconBox.innerHTML = `<i class="fa-solid ${data.icon}"></i>`;
+            }
+
+            const stepNumEl = document.getElementById('wt-step-num');
+            const stepHeadingEl = document.getElementById('wt-step-heading');
+            const stepDescEl = document.getElementById('wt-step-desc');
+            const mechStateEl = document.getElementById('wt-mech-state');
+
+            if (stepNumEl) stepNumEl.innerText = data.step;
+            if (stepHeadingEl) stepHeadingEl.innerText = data.title;
+            if (stepDescEl) stepDescEl.innerText = data.desc;
+            if (mechStateEl) mechStateEl.innerHTML = `State: <strong>${data.status}</strong>`;
+
+            // Progress bar highlights
+            const activeBg = currentCircuit === 'left' ? 'bg-oxred' : 'bg-deoxblue-dark';
+            for (let i = 1; i <= 3; i++) {
+                const bar = document.getElementById(`p-bar-${i}`);
+                if (bar) {
+                    if (i <= currentStepIdx + 1) {
+                        bar.className = `h-1.5 rounded-full ${activeBg} transition-all`;
+                    } else {
+                        bar.className = `h-1.5 rounded-full bg-slate-700 transition-all`;
+                    }
+                }
+            }
+
+            // Button states
+            const prevBtn = document.getElementById('btn-prev-step');
+            const nextBtn = document.getElementById('btn-next-step');
+            if (prevBtn) prevBtn.disabled = (currentStepIdx === 0);
+            if (nextBtn) nextBtn.disabled = (currentStepIdx === steps.length - 1);
+        }
+
+        function nextStep() {
+            if (walkthroughData[currentCircuit] && currentStepIdx < walkthroughData[currentCircuit].length - 1) {
+                currentStepIdx++;
+                renderStep();
+            }
+        }
+
+        function prevStep() {
+            if (currentStepIdx > 0) {
+                currentStepIdx--;
+                renderStep();
+            }
+        }
+
+        /* ==========================================================================
+           TAB 4: KNOWLEDGE CHECK & SEQUENCING
+           ========================================================================== */
+        
+        // Sequence Activity State
+        let sequenceItems = [
+            { id: 2, text: "Left Atrium contracts, pushing blood into Left Ventricle." },
+            { id: 4, text: "Left Ventricle contracts, pumping oxygenated blood to rest of body." },
+            { id: 1, text: "Oxygen-rich blood from lungs enters Left Atrium as it relaxes." },
+            { id: 3, text: "Bicuspid valve closes to prevent backflow into Atrium." }
+        ];
+
+        function renderSequenceList() {
+            const container = document.getElementById('sequence-list');
+            if (!container) return;
+            container.innerHTML = '';
+
+            sequenceItems.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "flex items-center justify-between p-3.5 bg-slate-50 hover:bg-slate-100 rounded-xl border border-slate-200 transition cursor-grab active:cursor-grabbing";
+                card.innerHTML = `
+                    <div class="flex items-center space-x-3">
+                        <span class="w-6 h-6 rounded-full bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center">${index + 1}</span>
+                        <span class="text-sm text-slate-700 font-medium">${item.text}</span>
+                    </div>
+                    <div class="flex items-center space-x-1">
+                        <button onclick="moveSeq(${index}, -1)" ${index === 0 ? 'disabled' : ''} class="p-1.5 text-slate-400 hover:text-navy-800 disabled:opacity-30"><i class="fa-solid fa-chevron-up"></i></button>
+                        <button onclick="moveSeq(${index}, 1)" ${index === sequenceItems.length - 1 ? 'disabled' : ''} class="p-1.5 text-slate-400 hover:text-navy-800 disabled:opacity-30"><i class="fa-solid fa-chevron-down"></i></button>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function moveSeq(index, direction) {
+            const newIndex = index + direction;
+            if (newIndex < 0 || newIndex >= sequenceItems.length) return;
+            const temp = sequenceItems[index];
+            sequenceItems[index] = sequenceItems[newIndex];
+            sequenceItems[newIndex] = temp;
+            renderSequenceList();
+        }
+
+        function resetSequence() {
+            sequenceItems.sort(() => Math.random() - 0.5);
+            const feedback = document.getElementById('seq-feedback');
+            if (feedback) feedback.innerText = '';
+            renderSequenceList();
+        }
+
+        function checkSequence() {
+            let isCorrect = true;
+            for (let i = 0; i < sequenceItems.length; i++) {
+                if (sequenceItems[i].id !== i + 1) {
+                    isCorrect = false;
+                    break;
+                }
+            }
+
+            const feedback = document.getElementById('seq-feedback');
+            if (feedback) {
+                if (isCorrect) {
+                    feedback.className = "text-sm font-bold text-emerald-600";
+                    feedback.innerHTML = '<i class="fa-solid fa-circle-check mr-1.5"></i> Excellent! The circulation pathway sequence is 100% correct.';
+                } else {
+                    feedback.className = "text-sm font-bold text-rose-600";
+                    feedback.innerHTML = '<i class="fa-solid fa-triangle-exclamation mr-1.5"></i> Sequence incorrect. Tip: Blood enters atrium before entering ventricle!';
+                }
+            }
+        }
+
+        // MCQ Quiz State
+        const mcqQuestions = [
+            {
+                q: "Why do ventricles have significantly thicker muscular walls than atria?",
+                options: [
+                    "They store blood for long periods of time",
+                    "They must pump blood outward to lungs or the whole body",
+                    "They prevent oxygenated and de-oxygenated blood from mixing",
+                    "They contain one-way valves"
+                ],
+                correct: 1
+            },
+            {
+                q: "What is the primary function of heart valves?",
+                options: [
+                    "To generate electrical impulses for heartbeats",
+                    "To add oxygen to de-oxygenated blood",
+                    "To ensure blood flows in only one direction and prevent backflow",
+                    "To separate atria from the outer pericardium"
+                ],
+                correct: 2
+            },
+            {
+                q: "Which chamber receives de-oxygenated blood returning from the body organs?",
+                options: [
+                    "Left Atrium",
+                    "Left Ventricle",
+                    "Right Atrium",
+                    "Right Ventricle"
+                ],
+                correct: 2
+            }
+        ];
+
+        let mcqIdx = 0;
+        let mcqScore = 0;
+
+        function switchQuizMode(mode) {
+            const seqContainer = document.getElementById('quiz-sequence-container');
+            const mcqContainer = document.getElementById('quiz-mcq-container');
+            const seqBtn = document.getElementById('btn-qmode-seq');
+            const mcqBtn = document.getElementById('btn-qmode-mcq');
+
+            if (mode === 'sequence') {
+                if (seqContainer) seqContainer.classList.remove('hidden');
+                if (mcqContainer) mcqContainer.classList.add('hidden');
+                if (seqBtn) seqBtn.className = "px-4 py-2 text-xs font-bold rounded-xl bg-navy-800 text-white shadow-sm transition";
+                if (mcqBtn) mcqBtn.className = "px-4 py-2 text-xs font-bold rounded-xl text-slate-600 hover:bg-slate-100 transition";
+            } else {
+                if (seqContainer) seqContainer.classList.add('hidden');
+                if (mcqContainer) mcqContainer.classList.remove('hidden');
+                if (mcqBtn) mcqBtn.className = "px-4 py-2 text-xs font-bold rounded-xl bg-navy-800 text-white shadow-sm transition";
+                if (seqBtn) seqBtn.className = "px-4 py-2 text-xs font-bold rounded-xl text-slate-600 hover:bg-slate-100 transition";
+                renderMcq();
+            }
+        }
+
+        function renderMcq() {
+            const nextBtn = document.getElementById('btn-next-q');
+            if (nextBtn) nextBtn.style.display = 'inline-block';
+
+            if (mcqIdx >= mcqQuestions.length) {
+                // Quiz complete state
+                const box = document.getElementById('mcq-box');
+                if (box) {
+                    box.innerHTML = `
+                        <div class="text-center py-6 space-y-3">
+                            <div class="w-16 h-16 mx-auto bg-green-100 text-green-600 rounded-full flex items-center justify-center text-2xl">
+                                <i class="fa-solid fa-trophy"></i>
+                            </div>
+                            <h3 class="text-xl font-bold text-navy-800">Quiz Completed!</h3>
+                            <p class="text-sm text-slate-600">Final Score: <strong class="text-navy-800">${mcqScore} / ${mcqQuestions.length}</strong></p>
+                            <button onclick="resetMcq()" class="mt-2 px-4 py-2 bg-navy-800 text-white text-xs font-bold rounded-xl shadow-md hover:bg-navy-900 transition">Restart Quiz</button>
+                        </div>
+                    `;
+                }
+                if (nextBtn) nextBtn.style.display = 'none';
+                return;
+            }
+
+            const qData = mcqQuestions[mcqIdx];
+            const progEl = document.getElementById('mcq-progress');
+            const scoreEl = document.getElementById('mcq-score');
+            const qEl = document.getElementById('mcq-question');
+
+            if (progEl) progEl.innerText = `Question ${mcqIdx + 1} of ${mcqQuestions.length}`;
+            if (scoreEl) scoreEl.innerText = `Score: ${mcqScore}`;
+            if (qEl) qEl.innerText = qData.q;
+
+            const optsBox = document.getElementById('mcq-options');
+            if (optsBox) {
+                optsBox.innerHTML = '';
+                qData.options.forEach((optText, i) => {
+                    const btn = document.createElement('button');
+                    btn.className = "w-full text-left p-3.5 rounded-xl border border-slate-200 hover:bg-slate-50 transition text-sm text-slate-700 font-medium flex items-center justify-between";
+                    btn.innerHTML = `
+                        <span>${optText}</span>
+                        <i class="fa-regular fa-circle text-slate-300 text-base"></i>
+                    `;
+                    btn.onclick = () => selectOption(i, btn);
+                    optsBox.appendChild(btn);
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.disabled = true;
+                nextBtn.className = "px-6 py-2.5 bg-slate-300 text-slate-500 font-bold text-xs rounded-xl cursor-not-allowed transition";
+            }
+        }
+
+        function selectOption(selectedIndex, btnElement) {
+            const qData = mcqQuestions[mcqIdx];
+            const optsBox = document.getElementById('mcq-options');
+            if (!optsBox) return;
+            const allOpts = optsBox.children;
+
+            // Disable all options after selection
+            for (let btn of allOpts) {
+                btn.onclick = null;
+                btn.classList.add('cursor-default');
+            }
+
+            if (selectedIndex === qData.correct) {
+                mcqScore++;
+                btnElement.className = "w-full text-left p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 font-semibold flex items-center justify-between";
+                btnElement.querySelector('i').className = "fa-solid fa-circle-check text-emerald-600 text-base";
+            } else {
+                btnElement.className = "w-full text-left p-3.5 rounded-xl border border-rose-300 bg-rose-50 text-rose-900 font-semibold flex items-center justify-between";
+                btnElement.querySelector('i').className = "fa-solid fa-circle-xmark text-rose-600 text-base";
+                
+                // Highlight correct option
+                if (allOpts[qData.correct]) {
+                    allOpts[qData.correct].className = "w-full text-left p-3.5 rounded-xl border border-emerald-300 bg-emerald-50 text-emerald-900 font-semibold flex items-center justify-between";
+                    allOpts[qData.correct].querySelector('i').className = "fa-solid fa-circle-check text-emerald-600 text-base";
+                }
+            }
+
+            const nextBtn = document.getElementById('btn-next-q');
+            if (nextBtn) {
+                nextBtn.disabled = false;
+                nextBtn.className = "px-6 py-2.5 bg-navy-800 hover:bg-navy-900 text-white font-bold text-xs rounded-xl shadow-md transition cursor-pointer";
+            }
+        }
+
+        function nextQuestion() {
+            if (mcqIdx < mcqQuestions.length) {
+                mcqIdx++;
+                renderMcq();
+            }
+        }
+
+        function resetMcq() {
+            mcqIdx = 0;
+            mcqScore = 0;
+            const box = document.getElementById('mcq-box');
+            if (box) {
+                box.innerHTML = `
+                    <h3 id="mcq-question" class="text-lg font-bold text-navy-800"></h3>
+                    <div id="mcq-options" class="space-y-2.5"></div>
+                `;
+            }
+            renderMcq();
+        }
+
+        // Initialize Application
+        window.addEventListener('DOMContentLoaded', () => {
+            selectPart('aorta');
+            renderStep();
+            renderSequenceList();
+        });
+    </script>
+</body>
+</html>
