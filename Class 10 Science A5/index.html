@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Human Heart & Circulation Interactive Guide</title>
+    <title>Amardeep Public Sr. Sec. School - Heart & Circulation Explorer</title>
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -17,16 +17,22 @@
                 extend: {
                     colors: {
                         navy: {
-                            800: '#1d3557',
-                            900: '#0f172a',
+                            800: '#0f2042',
+                            900: '#0a162e',
+                        },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            accent: '#d4af37',
                         },
                         oxred: {
-                            DEFAULT: '#ff4d6d',
-                            dark: '#d62828',
+                            DEFAULT: '#dc2626',
+                            dark: '#991b1b',
                         },
                         deoxblue: {
-                            DEFAULT: '#48cae4',
-                            dark: '#0077b6',
+                            DEFAULT: '#0284c7',
+                            dark: '#0369a1',
                         }
                     },
                     fontFamily: {
@@ -105,32 +111,51 @@
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
-    <!-- Header / Navbar -->
-    <header class="bg-navy-800 text-white shadow-md sticky top-0 z-50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap justify-between items-center">
-            <div class="flex items-center space-x-3">
-                <div class="w-10 h-10 rounded-full bg-red-500/20 flex items-center justify-center text-oxred text-xl">
-                    <i class="fa-solid fa-heart-pulse animate-pulse"></i>
+    <!-- Top School Branding Sub-Bar -->
+    <div class="bg-navy-900 border-b border-gold-500/30 text-gold-400 py-1.5 px-4 text-xs font-semibold">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center space-x-2">
+                <i class="fa-solid fa-graduation-cap text-gold-500"></i>
+                <span class="tracking-wide uppercase text-[11px] font-bold">Amardeep Public Senior Secondary School</span>
+                <span class="text-slate-400 hidden sm:inline">• Department of Science & Biology</span>
+            </div>
+            <div class="flex items-center space-x-3 text-[11px] text-slate-300">
+                <span class="bg-gold-500/20 text-gold-300 px-2 py-0.5 rounded border border-gold-500/40 font-bold"><i class="fa-solid fa-flask mr-1"></i>Interactive Science Lab</span>
+                <span class="hidden md:inline text-slate-400"><i class="fa-solid fa-award text-gold-400 mr-1"></i>Empowering Excellence</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header / Navbar with School Crest Badge -->
+    <header class="bg-navy-800 text-white shadow-lg sticky top-0 z-50 border-b-2 border-gold-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-wrap justify-between items-center">
+            
+            <!-- School Emblem & Title -->
+            <div class="flex items-center space-x-3.5">
+                <div class="w-11 h-11 rounded-full bg-gradient-to-br from-oxred to-navy-900 border-2 border-gold-500 flex items-center justify-center text-gold-400 text-xl shadow-md">
+                    <i class="fa-solid fa-school"></i>
                 </div>
                 <div>
-                    <h1 class="text-xl font-bold tracking-tight leading-tight">CardioExplorer</h1>
-                    <p class="text-xs text-slate-300 font-medium">Anatomy & Circulation Interactive Module</p>
+                    <h1 class="text-lg sm:text-xl font-black tracking-tight leading-none text-white flex items-center gap-2">
+                        Amardeep Public Sr. Sec. School
+                    </h1>
+                    <p class="text-xs text-gold-400 font-medium mt-0.5">CardioExplorer — Human Heart & Circulation Activity</p>
                 </div>
             </div>
 
             <!-- Navigation Tabs -->
             <nav class="flex space-x-1 sm:space-x-2 mt-3 sm:mt-0 w-full sm:w-auto overflow-x-auto pb-1 sm:pb-0">
-                <button onclick="switchTab('explorer')" id="tab-explorer" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all bg-white/10 text-white shadow-sm hover:bg-white/20">
-                    <i class="fa-solid fa-heart-pulse mr-1.5"></i>Heart Explorer
+                <button onclick="switchTab('explorer')" id="tab-explorer" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all bg-white/10 text-white shadow-sm hover:bg-white/20">
+                    <i class="fa-solid fa-heart-pulse mr-1.5 text-oxred"></i>Heart Explorer
                 </button>
-                <button onclick="switchTab('walkthrough')" id="tab-walkthrough" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
-                    <i class="fa-solid fa-route mr-1.5"></i>Step Simulator
+                <button onclick="switchTab('walkthrough')" id="tab-walkthrough" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
+                    <i class="fa-solid fa-route mr-1.5 text-gold-400"></i>Step Simulator
                 </button>
-                <button onclick="switchTab('concepts')" id="tab-concepts" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
-                    <i class="fa-solid fa-layer-group mr-1.5"></i>Key Concepts
+                <button onclick="switchTab('concepts')" id="tab-concepts" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
+                    <i class="fa-solid fa-layer-group mr-1.5 text-blue-400"></i>Key Concepts
                 </button>
-                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-4 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
-                    <i class="fa-solid fa-clipboard-check mr-1.5"></i>Knowledge Check
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn px-3.5 py-2 rounded-lg text-sm font-semibold transition-all text-slate-300 hover:text-white hover:bg-white/10">
+                    <i class="fa-solid fa-clipboard-check mr-1.5 text-emerald-400"></i>Knowledge Check
                 </button>
             </nav>
         </div>
@@ -142,10 +167,16 @@
         <!-- TAB 1: HEART EXPLORER & DIAGRAM -->
         <section id="sec-explorer" class="tab-content block space-y-6">
             <!-- Top Intro & Control Panel -->
-            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 flex flex-col md:flex-row justify-between items-start md:items-center gap-4 relative overflow-hidden">
+                <div class="absolute right-0 top-0 opacity-5 pointer-events-none p-4">
+                    <i class="fa-solid fa-graduation-cap text-8xl text-navy-800"></i>
+                </div>
                 <div>
+                    <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-navy-800/10 text-navy-800 text-xs font-bold mb-2 border border-navy-800/20">
+                        <i class="fa-solid fa-flask text-oxred"></i> Amardeep Sr. Sec. Science Curriculum
+                    </div>
                     <h2 class="text-2xl font-bold text-navy-800">Interactive Anatomical Heart Explorer</h2>
-                    <p class="text-sm text-slate-600 mt-1">Explore the detailed anatomy including the Aorta, Vena Cava, Pulmonary vessels, chambers, and valves.</p>
+                    <p class="text-sm text-slate-600 mt-1">Explore heart structure including the Aorta, Vena Cava, Pulmonary vessels, chambers, and valves.</p>
                 </div>
                 <!-- Toggle Flow & View Controls -->
                 <div class="flex flex-wrap items-center gap-2 bg-slate-100 p-1.5 rounded-xl border border-slate-200">
@@ -639,9 +670,21 @@
     </main>
 
     <!-- Footer -->
-    <footer class="bg-white border-t border-slate-200 py-4 mt-auto text-center text-xs text-slate-500">
-        <div class="max-w-7xl mx-auto px-4">
-            Interactive Biology Module — Structure & Purpose of the Human Heart & Blood Pathway
+    <footer class="bg-navy-900 border-t-2 border-gold-500 py-6 mt-auto text-slate-300 text-xs">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center space-x-3 text-center sm:text-left">
+                <div class="w-8 h-8 rounded-full bg-navy-800 border border-gold-500/50 flex items-center justify-center text-gold-400 font-bold">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div>
+                    <p class="font-bold text-white">Amardeep Public Senior Secondary School</p>
+                    <p class="text-[11px] text-slate-400">Interactive Biology Learning Resource • General Science Department</p>
+                </div>
+            </div>
+            <div class="text-center sm:text-right text-[11px] text-slate-400 space-y-0.5">
+                <p>© Amardeep Public Senior Secondary School. All rights reserved.</p>
+                <p>Designed for Senior Secondary Biology Curriculum</p>
+            </div>
         </div>
     </footer>
 
