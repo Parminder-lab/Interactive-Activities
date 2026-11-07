@@ -1,0 +1,813 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Amardeep School - Gram & Kilogram Math Lab</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Quicksand', sans-serif;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+        .font-heading {
+            font-family: 'Fredoka', cursive;
+        }
+        /* Custom animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes pulse-subtle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+        .animate-pulse-subtle {
+            animation: pulse-subtle 2s ease-in-out infinite;
+        }
+
+        /* Swipe Card styles */
+        .card-container {
+            perspective: 1000px;
+        }
+        .swipe-card {
+            transition: transform 0.2s ease, opacity 0.2s ease;
+            will-change: transform;
+        }
+        .swipe-card.swiping {
+            transition: none;
+        }
+
+        /* Balance scale animation */
+        .scale-beam {
+            transition: transform 0.5s ease;
+            transform-origin: center center;
+        }
+
+        /* Custom scrollbars */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="bg-amber-50 min-h-screen text-slate-800 flex flex-col justify-between selection:bg-amber-200">
+
+    <!-- TOP HEADER -->
+    <header class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white shadow-lg sticky top-0 z-50">
+        <div class="max-w-4xl mx-auto px-4 py-2.5 flex justify-between items-center text-xs sm:text-sm">
+            <div class="flex items-center space-x-2">
+                <div class="bg-white/20 p-1.5 rounded-full flex items-center justify-center">
+                    <i class="fa-solid fa-graduation-cap text-yellow-300 text-base"></i>
+                </div>
+                <div>
+                    <h1 class="font-heading font-bold text-sm sm:text-base leading-tight tracking-wide">AMARDEEP SCHOOL</h1>
+                    <p class="text-[10px] sm:text-xs text-indigo-100 font-medium">Class 3rd Mathematics • Weight Unit</p>
+                </div>
+            </div>
+            <div class="text-right bg-white/10 px-3 py-1 rounded-xl backdrop-blur-sm border border-white/20">
+                <div class="font-bold text-yellow-300 flex items-center justify-end gap-1">
+                    <i class="fa-regular fa-calendar-days text-xs"></i>
+                    <span>7 Nov 2026</span>
+                </div>
+                <div class="text-[10px] text-purple-100 font-semibold uppercase tracking-wider">Saturday</div>
+            </div>
+        </div>
+
+        <!-- NAVIGATION TABS -->
+        <nav class="flex justify-around bg-indigo-900/40 backdrop-blur-md border-t border-white/10 px-2 py-1 text-xs sm:text-sm font-heading">
+            <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn flex-1 py-2 px-1 text-center font-bold text-yellow-300 border-b-4 border-yellow-300 transition-all flex justify-center items-center gap-1.5">
+                <i class="fa-solid fa-flask text-sm"></i>
+                <span>Visual Lab</span>
+            </button>
+            <button onclick="switchTab('swipe')" id="tab-swipe" class="tab-btn flex-1 py-2 px-1 text-center font-semibold text-indigo-200 border-b-4 border-transparent hover:text-white transition-all flex justify-center items-center gap-1.5">
+                <i class="fa-solid fa-[#hand-pointer] fa-hand-pointer text-sm"></i>
+                <span>Swipe Challenge</span>
+            </button>
+            <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn flex-1 py-2 px-1 text-center font-semibold text-indigo-200 border-b-4 border-transparent hover:text-white transition-all flex justify-center items-center gap-1.5">
+                <i class="fa-solid fa-award text-sm"></i>
+                <span>Math Quiz</span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- MAIN CONTENT AREA -->
+    <main class="max-w-md mx-auto w-full flex-grow p-4 flex flex-col justify-start">
+
+        <!-- ================= SECTION 1: VISUAL LAB ================= -->
+        <section id="sec-lab" class="space-y-4">
+            <!-- Mascot Intro Banner -->
+            <div class="bg-gradient-to-r from-sky-400 to-blue-500 rounded-3xl p-4 text-white shadow-md relative overflow-hidden flex items-center gap-3">
+                <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-3xl shrink-0 animate-float">
+                    🐻
+                </div>
+                <div>
+                    <span class="bg-yellow-400 text-blue-900 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wider font-heading">Meet Weighty Bear</span>
+                    <h2 class="font-heading font-bold text-lg leading-tight mt-0.5">Gram (g) vs Kilogram (kg)</h2>
+                    <p class="text-xs text-sky-100 mt-1">Light things are measured in <b>grams (g)</b>. Heavy things in <b>kilograms (kg)</b>!</p>
+                </div>
+            </div>
+
+            <!-- Key Rule Card -->
+            <div class="bg-white rounded-2xl p-3 border-2 border-amber-200 shadow-sm flex items-center justify-between text-center">
+                <div class="flex-1 bg-amber-50 p-2 rounded-xl">
+                    <span class="text-xs text-amber-700 font-bold block">Light Weight</span>
+                    <span class="font-heading font-bold text-amber-600 text-lg">1 Gram (g)</span>
+                    <span class="text-[10px] text-slate-500 block">e.g. Feather 🪶</span>
+                </div>
+                <div class="px-2 font-heading font-bold text-amber-400 text-xl">=</div>
+                <div class="flex-1 bg-emerald-50 p-2 rounded-xl border border-emerald-100">
+                    <span class="text-xs text-emerald-700 font-bold block">1000 Grams =</span>
+                    <span class="font-heading font-bold text-emerald-600 text-lg">1 Kg (kg)</span>
+                    <span class="text-[10px] text-slate-500 block">e.g. Watermelon 🍉</span>
+                </div>
+            </div>
+
+            <!-- Interactive Scale Simulator -->
+            <div class="bg-white rounded-3xl p-4 border-2 border-indigo-100 shadow-sm space-y-3">
+                <div class="flex justify-between items-center">
+                    <h3 class="font-heading font-bold text-slate-700 text-sm flex items-center gap-1.5">
+                        <i class="fa-solid fa-scale-balanced text-indigo-500"></i>
+                        Interactive Balance Scale
+                    </h3>
+                    <span class="text-[11px] bg-indigo-50 text-indigo-600 px-2 py-0.5 rounded-full font-bold">Tap items below!</span>
+                </div>
+
+                <!-- Scale Graphic -->
+                <div class="bg-slate-50 rounded-2xl p-4 flex flex-col items-center justify-center relative overflow-hidden min-h-[170px]">
+                    <!-- Beam & Pans Container -->
+                    <div id="scaleBeam" class="scale-beam w-full flex justify-between items-center px-4 relative">
+                        <!-- Left Pan -->
+                        <div class="flex flex-col items-center">
+                            <div id="scaleLeftItem" class="text-3xl mb-1 transition-all">🪶</div>
+                            <div class="w-20 h-2 bg-slate-400 rounded-full"></div>
+                            <div class="w-16 h-12 border-b-2 border-x-2 border-slate-300 rounded-b-xl flex items-center justify-center bg-white/50 text-xs font-bold text-slate-600" id="scaleLeftLabel">
+                                1 g
+                            </div>
+                        </div>
+
+                        <!-- Center Fulcrum -->
+                        <div class="w-4 h-12 bg-indigo-500 rounded-t-full flex justify-center items-end">
+                            <div class="w-2 h-2 bg-yellow-400 rounded-full mb-1"></div>
+                        </div>
+
+                        <!-- Right Pan -->
+                        <div class="flex flex-col items-center">
+                            <div id="scaleRightItem" class="text-3xl mb-1 transition-all">🍉</div>
+                            <div class="w-20 h-2 bg-slate-400 rounded-full"></div>
+                            <div class="w-16 h-12 border-b-2 border-x-2 border-slate-300 rounded-b-xl flex items-center justify-center bg-white/50 text-xs font-bold text-slate-600" id="scaleRightLabel">
+                                5 kg
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Scale Status Box -->
+                    <div id="scaleStatus" class="mt-3 text-xs font-bold px-3 py-1 bg-indigo-100 text-indigo-800 rounded-full text-center">
+                        Watermelon is much HEAVIER than Feather!
+                    </div>
+                </div>
+
+                <!-- Item Selector Buttons -->
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="loadScaleComparison('feather', 'watermelon')" class="scale-btn active border-2 border-indigo-400 bg-indigo-50 p-2 rounded-xl flex flex-col items-center hover:bg-indigo-100 transition">
+                        <span class="text-xl">🪶 vs 🍉</span>
+                        <span class="text-[10px] font-bold text-slate-700 mt-1">Feather vs Melon</span>
+                    </button>
+                    <button onclick="loadScaleComparison('clip', 'rice')" class="scale-btn border-2 border-slate-200 bg-white p-2 rounded-xl flex flex-col items-center hover:bg-slate-50 transition">
+                        <span class="text-xl">📎 vs 🌾</span>
+                        <span class="text-[10px] font-bold text-slate-700 mt-1">Pin vs Rice Sack</span>
+                    </button>
+                    <button onclick="loadScaleComparison('apple', 'cycle')" class="scale-btn border-2 border-slate-200 bg-white p-2 rounded-xl flex flex-col items-center hover:bg-slate-50 transition">
+                        <span class="text-xl">🍎 vs 🚲</span>
+                        <span class="text-[10px] font-bold text-slate-700 mt-1">Apple vs Cycle</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Reference Grid -->
+            <div class="bg-white rounded-3xl p-4 border-2 border-purple-100 shadow-sm space-y-2">
+                <h3 class="font-heading font-bold text-slate-700 text-sm flex items-center gap-1.5">
+                    <i class="fa-solid fa-shapes text-purple-500"></i>
+                    Everyday Object Examples
+                </h3>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                    <div class="bg-amber-50 p-2.5 rounded-2xl border border-amber-200 flex items-center space-x-2">
+                        <span class="text-2xl">✏️</span>
+                        <div>
+                            <p class="font-bold text-amber-900">Pencil</p>
+                            <p class="text-[10px] text-amber-700 font-semibold">About 5 grams (g)</p>
+                        </div>
+                    </div>
+                    <div class="bg-emerald-50 p-2.5 rounded-2xl border border-emerald-200 flex items-center space-x-2">
+                        <span class="text-2xl">🎒</span>
+                        <div>
+                            <p class="font-bold text-emerald-900">School Bag</p>
+                            <p class="text-[10px] text-emerald-700 font-semibold">About 3 kilograms (kg)</p>
+                        </div>
+                    </div>
+                    <div class="bg-amber-50 p-2.5 rounded-2xl border border-amber-200 flex items-center space-x-2">
+                        <span class="text-2xl">🍬</span>
+                        <div>
+                            <p class="font-bold text-amber-900">Candy</p>
+                            <p class="text-[10px] text-amber-700 font-semibold">About 10 grams (g)</p>
+                        </div>
+                    </div>
+                    <div class="bg-emerald-50 p-2.5 rounded-2xl border border-emerald-200 flex items-center space-x-2">
+                        <span class="text-2xl">🛏️</span>
+                        <div>
+                            <p class="font-bold text-emerald-900">Bed Mattress</p>
+                            <p class="text-[10px] text-emerald-700 font-semibold">About 25 kilograms (kg)</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 2: SWIPE CARD CHALLENGE ================= -->
+        <section id="sec-swipe" class="hidden space-y-4">
+            <!-- Score & Streak Bar -->
+            <div class="bg-white rounded-2xl p-3 shadow-sm border-2 border-indigo-100 flex justify-between items-center font-heading">
+                <div class="flex items-center space-x-2">
+                    <div class="bg-amber-100 p-2 rounded-xl text-amber-600">
+                        <i class="fa-solid fa-trophy text-base"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-slate-400 block font-semibold leading-none uppercase">Score</span>
+                        <span id="swipeScore" class="font-bold text-lg text-slate-800">0</span>
+                    </div>
+                </div>
+                <div class="text-center">
+                    <span id="swipeProgressText" class="text-xs font-bold bg-indigo-50 text-indigo-600 px-3 py-1 rounded-full">Card 1 of 8</span>
+                </div>
+                <div class="flex items-center space-x-2">
+                    <div class="bg-rose-100 p-2 rounded-xl text-rose-500">
+                        <i class="fa-solid fa-fire text-base"></i>
+                    </div>
+                    <div>
+                        <span class="text-[10px] text-slate-400 block font-semibold leading-none uppercase">Streak</span>
+                        <span id="swipeStreak" class="font-bold text-lg text-slate-800">0</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instruction Hint -->
+            <div class="text-center text-xs font-bold text-slate-500 flex items-center justify-center gap-2">
+                <span>👈 Swipe Left for <b>Grams (g)</b></span>
+                <span>•</span>
+                <span>Swipe Right for <b>Kilograms (kg)</b> 👉</span>
+            </div>
+
+            <!-- Swipe Deck Area -->
+            <div class="relative w-full h-[280px] card-container flex items-center justify-center">
+                <!-- Stacked Background Dummy Card -->
+                <div class="absolute w-[88%] h-[240px] bg-slate-200 rounded-3xl transform scale-95 translate-y-3 opacity-60 shadow-inner"></div>
+
+                <!-- Main Active Swipe Card -->
+                <div id="currentCard" class="swipe-card absolute w-full h-[250px] bg-white border-4 border-indigo-200 rounded-3xl shadow-xl flex flex-col items-center justify-center p-4 cursor-grab active:cursor-grabbing select-none">
+                    <span id="cardBadge" class="absolute top-3 left-3 bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Item #1</span>
+                    <div id="cardIcon" class="text-7xl mb-2 animate-bounce">🪶</div>
+                    <h3 id="cardTitle" class="font-heading font-bold text-xl text-slate-800">Bird Feather</h3>
+                    <p id="cardDesc" class="text-xs text-slate-400 font-medium mt-0.5">Very light object!</p>
+                    
+                    <!-- Swipe Visual Indicators Overlay -->
+                    <div id="indicatorLeft" class="absolute left-4 top-1/2 -translate-y-1/2 bg-amber-500 text-white font-heading font-bold text-xs px-3 py-1.5 rounded-full shadow-md opacity-0 transition-opacity">
+                        👈 GRAM (g)
+                    </div>
+                    <div id="indicatorRight" class="absolute right-4 top-1/2 -translate-y-1/2 bg-emerald-500 text-white font-heading font-bold text-xs px-3 py-1.5 rounded-full shadow-md opacity-0 transition-opacity">
+                        KILOGRAM (kg) 👉
+                    </div>
+                </div>
+
+                <!-- Completion Overlay Card (Hidden by default) -->
+                <div id="swipeCompleteCard" class="hidden absolute w-full h-[250px] bg-gradient-to-br from-indigo-500 to-purple-600 text-white rounded-3xl shadow-xl flex flex-col items-center justify-center p-4 text-center">
+                    <div class="text-5xl mb-2">🎉</div>
+                    <h3 class="font-heading font-bold text-2xl">Awesome Job!</h3>
+                    <p class="text-xs text-indigo-100 mt-1 mb-4">You completed all the swipe flashcards!</p>
+                    <button onclick="resetSwipeDeck()" class="bg-yellow-400 hover:bg-yellow-300 text-indigo-900 font-heading font-bold text-sm px-5 py-2.5 rounded-2xl shadow-lg active:scale-95 transition">
+                        Play Again <i class="fa-solid fa-rotate-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Touch / Button Action Controls -->
+            <div class="grid grid-cols-2 gap-3 pt-2">
+                <button onclick="handleSwipeAction('g')" class="bg-gradient-to-b from-amber-400 to-amber-500 hover:from-amber-500 hover:to-amber-600 text-white font-heading font-bold py-3.5 px-4 rounded-2xl shadow-md border-b-4 border-amber-700 flex items-center justify-center gap-2 active:scale-95 transition">
+                    <i class="fa-solid fa-feather text-lg"></i>
+                    <div class="text-left leading-tight">
+                        <span class="block text-xs text-amber-100 font-normal">LIGHT ITEM</span>
+                        <span class="text-sm">Gram (g)</span>
+                    </div>
+                </button>
+                <button onclick="handleSwipeAction('kg')" class="bg-gradient-to-b from-emerald-500 to-emerald-600 hover:from-emerald-600 hover:to-emerald-700 text-white font-heading font-bold py-3.5 px-4 rounded-2xl shadow-md border-b-4 border-emerald-800 flex items-center justify-center gap-2 active:scale-95 transition">
+                    <i class="fa-solid fa-weight-hanging text-lg"></i>
+                    <div class="text-left leading-tight">
+                        <span class="block text-xs text-emerald-100 font-normal">HEAVY ITEM</span>
+                        <span class="text-sm">Kilogram (kg)</span>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= SECTION 3: GAMIFIED QUIZ ================= -->
+        <section id="sec-quiz" class="hidden space-y-4">
+            <!-- Quiz Progress Banner -->
+            <div class="bg-white rounded-2xl p-3 shadow-sm border-2 border-purple-100 flex justify-between items-center font-heading">
+                <div>
+                    <span class="text-[10px] text-purple-400 block font-semibold uppercase">Question</span>
+                    <span id="quizNumText" class="font-bold text-base text-slate-800">1 of 5</span>
+                </div>
+                <!-- Progress Dots -->
+                <div id="quizProgressDots" class="flex gap-1.5">
+                    <div class="w-3 h-3 rounded-full bg-purple-600"></div>
+                    <div class="w-3 h-3 rounded-full bg-slate-200"></div>
+                    <div class="w-3 h-3 rounded-full bg-slate-200"></div>
+                    <div class="w-3 h-3 rounded-full bg-slate-200"></div>
+                    <div class="w-3 h-3 rounded-full bg-slate-200"></div>
+                </div>
+                <div>
+                    <span class="text-[10px] text-amber-500 block font-semibold uppercase">Stars</span>
+                    <span id="quizStarsText" class="font-bold text-base text-amber-500 flex items-center gap-1">
+                        <i class="fa-solid fa-star"></i> <span id="starCount">0</span>
+                    </span>
+                </div>
+            </div>
+
+            <!-- Active Question Card -->
+            <div id="quizQuestionBox" class="bg-white rounded-3xl p-5 border-2 border-indigo-100 shadow-md space-y-4">
+                <div class="flex items-center gap-2">
+                    <span id="qCategory" class="bg-indigo-100 text-indigo-700 text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase">Unit Conversion</span>
+                </div>
+
+                <h3 id="qText" class="font-heading font-bold text-base text-slate-800 leading-snug">
+                    How many grams (g) make 1 kilogram (kg)?
+                </h3>
+
+                <!-- Options Grid -->
+                <div id="qOptions" class="space-y-2.5 pt-1">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Quiz Result Summary Card (Hidden initially) -->
+            <div id="quizResultBox" class="hidden bg-white rounded-3xl p-6 border-2 border-purple-100 shadow-xl text-center space-y-4">
+                <div class="text-6xl animate-bounce">🏆</div>
+                <div>
+                    <h3 class="font-heading font-bold text-2xl text-slate-800">Quiz Completed!</h3>
+                    <p class="text-xs text-slate-500 font-semibold mt-1">Great effort solving class 3 math weight problems!</p>
+                </div>
+
+                <!-- Star Rating Display -->
+                <div id="finalStars" class="flex justify-center gap-2 text-3xl text-amber-400">
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                    <i class="fa-solid fa-star"></i>
+                </div>
+
+                <div class="bg-purple-50 rounded-2xl p-3 border border-purple-100">
+                    <p class="text-xs text-purple-700 font-bold">Your Score: <span id="finalScore" class="text-lg text-purple-900">5 / 5</span></p>
+                </div>
+
+                <button onclick="restartQuiz()" class="w-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white font-heading font-bold py-3 px-4 rounded-2xl shadow-md active:scale-95 transition">
+                    Try Quiz Again <i class="fa-solid fa-rotate-right ml-1"></i>
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-200 py-2.5 px-4 text-center text-xs text-slate-500 font-medium">
+        <p>Amardeep School Mobile Learning Hub • Class 3 Mathematics</p>
+    </footer>
+
+    <!-- AUDIO & INTERACTION SCRIPTS -->
+    <script>
+        // --- WEB AUDIO API FOR SOUND EFFECTS ---
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new AudioCtx();
+            }
+        }
+
+        function playSound(type) {
+            try {
+                initAudio();
+                if (!audioCtx) return;
+
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'correct') {
+                    // Upward happy chime
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(523.25, now); // C5
+                    osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.1); // E5
+                    osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.2); // G5
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    osc.start(now);
+                    osc.stop(now + 0.35);
+                } else if (type === 'wrong') {
+                    // Low buzz
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now); // A3
+                    osc.frequency.linearRampToValueAtTime(164.81, now + 0.2); // E3
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'click') {
+                    // Soft tap
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(400, now);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                }
+            } catch(e) {
+                console.log('Audio playback prevented or unsupported');
+            }
+        }
+
+        // --- NAVIGATION TABS ---
+        function switchTab(tabId) {
+            playSound('click');
+            const tabs = ['lab', 'swipe', 'quiz'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const sec = document.getElementById(`sec-${t}`);
+                if (t === tabId) {
+                    sec.classList.remove('hidden');
+                    btn.classList.add('text-yellow-300', 'border-yellow-300', 'font-bold');
+                    btn.classList.remove('text-indigo-200', 'border-transparent', 'font-semibold');
+                } else {
+                    sec.classList.add('hidden');
+                    btn.classList.remove('text-yellow-300', 'border-yellow-300', 'font-bold');
+                    btn.classList.add('text-indigo-200', 'border-transparent', 'font-semibold');
+                }
+            });
+        }
+
+        // --- SECTION 1: VISUAL LAB SCALE INTERACTION ---
+        const scaleData = {
+            feather: { leftIcon: '🪶', leftLabel: '1 g', rightIcon: '🍉', rightLabel: '5 kg', tilt: 12, status: 'Watermelon (kg) is much HEAVIER than Feather (g)!' },
+            clip: { leftIcon: '📎', leftLabel: '2 g', rightIcon: '🌾', rightLabel: '10 kg', tilt: 15, status: 'Bag of Rice (kg) is much HEAVIER than Paperclip (g)!' },
+            apple: { leftIcon: '🍎', leftLabel: '150 g', rightIcon: '🚲', rightLabel: '12 kg', tilt: 10, status: 'Bicycle (kg) is much HEAVIER than Apple (g)!' }
+        };
+
+        function loadScaleComparison(type, buttonEl) {
+            playSound('click');
+            const data = scaleData[type];
+            if (!data) return;
+
+            // Update scale visuals
+            const beam = document.getElementById('scaleBeam');
+            const leftItem = document.getElementById('scaleLeftItem');
+            const rightItem = document.getElementById('scaleRightItem');
+            const leftLabel = document.getElementById('scaleLeftLabel');
+            const rightLabel = document.getElementById('scaleRightLabel');
+            const status = document.getElementById('scaleStatus');
+
+            beam.style.transform = `rotate(${data.tilt}deg)`;
+            leftItem.textContent = data.leftIcon;
+            rightItem.textContent = data.rightIcon;
+            leftLabel.textContent = data.leftLabel;
+            rightLabel.textContent = data.rightLabel;
+            status.textContent = data.status;
+
+            // Highlight active button
+            const buttons = document.querySelectorAll('.scale-btn');
+            buttons.forEach(btn => {
+                btn.classList.remove('border-indigo-400', 'bg-indigo-50');
+                btn.classList.add('border-slate-200', 'bg-white');
+            });
+            event.currentTarget.classList.add('border-indigo-400', 'bg-indigo-50');
+            event.currentTarget.classList.remove('border-slate-200', 'bg-white');
+        }
+
+        // --- SECTION 2: SWIPE CARD CHALLENGE ---
+        const swipeItems = [
+            { id: 1, title: 'Bird Feather', icon: '🪶', desc: 'Very light object floating in air', type: 'g' },
+            { id: 2, title: 'School Bus', icon: '🚌', desc: 'Carries many children safely', type: 'kg' },
+            { id: 3, title: 'Safety Paperclip', icon: '📎', desc: 'Holds a few sheets of paper', type: 'g' },
+            { id: 4, title: 'Sack of Wheat', icon: '🌾', desc: 'Heavy grain bag from farm', type: 'kg' },
+            { id: 5, title: 'Pencil Eraser', icon: '✏️', desc: 'Small stationery item in box', type: 'g' },
+            { id: 6, title: 'Big Watermelon', icon: '🍉', desc: 'Juicy summer fruit from market', type: 'kg' },
+            { id: 7, title: 'Single Candy', icon: '🍬', desc: 'Sweet little treat', type: 'g' },
+            { id: 8, title: 'Wooden Bed', icon: '🛏️', desc: 'Heavy bedroom furniture', type: 'kg' }
+        ];
+
+        let currentSwipeIdx = 0;
+        let swipeScore = 0;
+        let swipeStreak = 0;
+
+        const cardEl = document.getElementById('currentCard');
+        const indicatorLeft = document.getElementById('indicatorLeft');
+        const indicatorRight = document.getElementById('indicatorRight');
+
+        function updateCardDisplay() {
+            if (currentSwipeIdx >= swipeItems.length) {
+                document.getElementById('currentCard').classList.add('hidden');
+                document.getElementById('swipeCompleteCard').classList.remove('hidden');
+                return;
+            }
+
+            const item = swipeItems[currentSwipeIdx];
+            document.getElementById('cardBadge').textContent = `Item #${item.id} of ${swipeItems.length}`;
+            document.getElementById('cardIcon').textContent = item.icon;
+            document.getElementById('cardTitle').textContent = item.title;
+            document.getElementById('cardDesc').textContent = item.desc;
+            document.getElementById('swipeProgressText').textContent = `Card ${currentSwipeIdx + 1} of ${swipeItems.length}`;
+
+            // Reset transform & overlays
+            cardEl.style.transform = 'translate(0px, 0px) rotate(0deg)';
+            cardEl.style.opacity = '1';
+            indicatorLeft.style.opacity = '0';
+            indicatorRight.style.opacity = '0';
+        }
+
+        function handleSwipeAction(chosenType) {
+            if (currentSwipeIdx >= swipeItems.length) return;
+
+            const item = swipeItems[currentSwipeIdx];
+            const isCorrect = (chosenType === item.type);
+
+            if (isCorrect) {
+                playSound('correct');
+                swipeScore += 10;
+                swipeStreak++;
+            } else {
+                playSound('wrong');
+                swipeStreak = 0;
+            }
+
+            // Update UI Score
+            document.getElementById('swipeScore').textContent = swipeScore;
+            document.getElementById('swipeStreak').textContent = swipeStreak;
+
+            // Animate card off screen
+            const moveX = (chosenType === 'g') ? -300 : 300;
+            const rotateDeg = (chosenType === 'g') ? -20 : 20;
+
+            cardEl.style.transition = 'transform 0.3s ease, opacity 0.3s ease';
+            cardEl.style.transform = `translate(${moveX}px, 0px) rotate(${rotateDeg}deg)`;
+            cardEl.style.opacity = '0';
+
+            setTimeout(() => {
+                currentSwipeIdx++;
+                cardEl.style.transition = 'none';
+                updateCardDisplay();
+            }, 300);
+        }
+
+        function resetSwipeDeck() {
+            playSound('click');
+            currentSwipeIdx = 0;
+            swipeScore = 0;
+            swipeStreak = 0;
+            document.getElementById('swipeScore').textContent = '0';
+            document.getElementById('swipeStreak').textContent = '0';
+            document.getElementById('swipeCompleteCard').classList.add('hidden');
+            document.getElementById('currentCard').classList.remove('hidden');
+            updateCardDisplay();
+        }
+
+        // TOUCH DRAG LOGIC FOR SWIPE CARD
+        let startX = 0;
+        let currentX = 0;
+        let isDragging = false;
+
+        cardEl.addEventListener('touchstart', (e) => {
+            initAudio();
+            startX = e.touches[0].clientX;
+            isDragging = true;
+            cardEl.classList.add('swiping');
+        }, { passive: true });
+
+        cardEl.addEventListener('touchmove', (e) => {
+            if (!isDragging) return;
+            currentX = e.touches[0].clientX;
+            const diffX = currentX - startX;
+            const rotate = diffX * 0.08;
+
+            cardEl.style.transform = `translate(${diffX}px, 0px) rotate(${rotate}deg)`;
+
+            if (diffX < -40) {
+                indicatorLeft.style.opacity = Math.min(Math.abs(diffX) / 100, 1);
+                indicatorRight.style.opacity = '0';
+            } else if (diffX > 40) {
+                indicatorRight.style.opacity = Math.min(Math.abs(diffX) / 100, 1);
+                indicatorLeft.style.opacity = '0';
+            } else {
+                indicatorLeft.style.opacity = '0';
+                indicatorRight.style.opacity = '0';
+            }
+        }, { passive: true });
+
+        cardEl.addEventListener('touchend', () => {
+            if (!isDragging) return;
+            isDragging = false;
+            cardEl.classList.remove('swiping');
+
+            const diffX = currentX - startX;
+            const threshold = 80;
+
+            if (diffX < -threshold) {
+                handleSwipeAction('g');
+            } else if (diffX > threshold) {
+                handleSwipeAction('kg');
+            } else {
+                // Snap back
+                cardEl.style.transition = 'transform 0.2s ease';
+                cardEl.style.transform = 'translate(0px, 0px) rotate(0deg)';
+                indicatorLeft.style.opacity = '0';
+                indicatorRight.style.opacity = '0';
+            }
+            startX = 0;
+            currentX = 0;
+        });
+
+        // --- SECTION 3: QUIZ LOGIC ---
+        const quizData = [
+            {
+                category: "Unit Conversion",
+                question: "1 Kilogram (kg) is equal to how many Grams (g)?",
+                options: [
+                    { text: "10 Grams", correct: false },
+                    { text: "100 Grams", correct: false },
+                    { text: "1000 Grams", correct: true },
+                    { text: "500 Grams", correct: false }
+                ]
+            },
+            {
+                category: "Unit Choice",
+                question: "Which unit would you use to measure the weight of a heavy School Bag?",
+                options: [
+                    { text: "Gram (g)", correct: false },
+                    { text: "Kilogram (kg)", correct: true },
+                    { text: "Meter (m)", correct: false },
+                    { text: "Liter (l)", correct: false }
+                ]
+            },
+            {
+                category: "Simple Addition",
+                question: "Rohan bought 500 g of apples and 500 g of grapes. Total weight is:",
+                options: [
+                    { text: "100 Grams", correct: false },
+                    { text: "1000 g (or 1 kg)", correct: true },
+                    { text: "2000 Grams", correct: false },
+                    { text: "50 Grams", correct: false }
+                ]
+            },
+            {
+                category: "Comparison",
+                question: "Which of these is the LIGHTEST object?",
+                options: [
+                    { text: "A Watermelon 🍉", correct: false },
+                    { text: "A Bicycle 🚲", correct: false },
+                    { text: "A Stamp Sticker 🏷️", correct: true },
+                    { text: "A Sack of Rice 🌾", correct: false }
+                ]
+            },
+            {
+                category: "Weight Symbol",
+                question: "What is the short form (symbol) for Gram?",
+                options: [
+                    { text: "kg", correct: false },
+                    { text: "km", correct: false },
+                    { text: "g", correct: true },
+                    { text: "cm", correct: false }
+                ]
+            }
+        ];
+
+        let quizIndex = 0;
+        let quizScore = 0;
+
+        function renderQuestion() {
+            if (quizIndex >= quizData.length) {
+                showQuizResults();
+                return;
+            }
+
+            const q = quizData[quizIndex];
+            document.getElementById('qCategory').textContent = q.category;
+            document.getElementById('qText').textContent = q.question;
+            document.getElementById('quizNumText').textContent = `${quizIndex + 1} of ${quizData.length}`;
+
+            // Update dot pagination
+            const dots = document.querySelectorAll('#quizProgressDots div');
+            dots.forEach((dot, idx) => {
+                if (idx === quizIndex) {
+                    dot.className = 'w-3 h-3 rounded-full bg-purple-600 font-bold';
+                } else if (idx < quizIndex) {
+                    dot.className = 'w-3 h-3 rounded-full bg-emerald-500';
+                } else {
+                    dot.className = 'w-3 h-3 rounded-full bg-slate-200';
+                }
+            });
+
+            // Render options
+            const optionsContainer = document.getElementById('qOptions');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 hover:border-indigo-400 bg-slate-50 hover:bg-indigo-50/50 text-slate-700 font-semibold text-xs sm:text-sm flex items-center justify-between transition active:scale-[0.98]';
+                btn.innerHTML = `
+                    <span>${opt.text}</span>
+                    <i class="fa-regular fa-circle text-slate-300 text-sm"></i>
+                `;
+                btn.onclick = () => selectOption(btn, opt.correct);
+                optionsContainer.appendChild(btn);
+            });
+        }
+
+        function selectOption(btnEl, isCorrect) {
+            // Disable all option buttons in this question
+            const allBtns = document.querySelectorAll('#qOptions button');
+            allBtns.forEach(b => b.disabled = true);
+
+            if (isCorrect) {
+                playSound('correct');
+                quizScore++;
+                document.getElementById('starCount').textContent = quizScore;
+                btnEl.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50 text-emerald-900 font-bold text-xs sm:text-sm flex items-center justify-between';
+                btnEl.querySelector('i').className = 'fa-solid fa-circle-check text-emerald-600 text-base';
+            } else {
+                playSound('wrong');
+                btnEl.className = 'w-full text-left p-3.5 rounded-2xl border-2 border-rose-500 bg-rose-50 text-rose-900 font-bold text-xs sm:text-sm flex items-center justify-between';
+                btnEl.querySelector('i').className = 'fa-solid fa-circle-xmark text-rose-600 text-base';
+            }
+
+            setTimeout(() => {
+                quizIndex++;
+                renderQuestion();
+            }, 1200);
+        }
+
+        function showQuizResults() {
+            document.getElementById('quizQuestionBox').classList.add('hidden');
+            document.getElementById('quizResultBox').classList.remove('hidden');
+            document.getElementById('finalScore').textContent = `${quizScore} / ${quizData.length}`;
+
+            // Render star output
+            const starsContainer = document.getElementById('finalStars');
+            starsContainer.innerHTML = '';
+            for (let i = 0; i < 3; i++) {
+                const star = document.createElement('i');
+                if (i < Math.ceil((quizScore / quizData.length) * 3)) {
+                    star.className = 'fa-solid fa-star text-amber-400';
+                } else {
+                    star.className = 'fa-regular fa-star text-slate-300';
+                }
+                starsContainer.appendChild(star);
+            }
+        }
+
+        function restartQuiz() {
+            playSound('click');
+            quizIndex = 0;
+            quizScore = 0;
+            document.getElementById('starCount').textContent = '0';
+            document.getElementById('quizResultBox').classList.add('hidden');
+            document.getElementById('quizQuestionBox').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        // INITIALIZE ON LOAD
+        window.onload = function() {
+            updateCardDisplay();
+            renderQuestion();
+        };
+    </script>
+</body>
+</html>
+```
