@@ -1,0 +1,1051 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amardeep School - Class 1 Maths: Number Names 81 to 90</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Load Kid-Friendly Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #E0F2FE 0%, #FEF9C3 50%, #FCE7F3 100%);
+      min-height: 100vh;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Gentle floating animation for mascot */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+    .animate-float {
+      animation: floatSlow 3s ease-in-out infinite;
+    }
+
+    /* Pop animation when tapping numbers or items */
+    @keyframes popBounce {
+      0% { transform: scale(0.92); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: popBounce 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Confetti burst particle */
+    @keyframes confettiFall {
+      0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(140px) rotate(360deg); opacity: 0; }
+    }
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      animation: confettiFall 1.4s ease-out forwards;
+      pointer-events: none;
+    }
+
+    /* Custom 3D-like tactile button shadow */
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+    }
+
+    /* Hide scrollbar for horizontal number strip while keeping scroll functional */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="text-slate-800 pb-24">
+
+  <!-- Main Mobile App Shell (Centered on larger screens, full width on mobile) -->
+  <div class="max-w-md mx-auto min-h-screen bg-white/80 backdrop-blur-sm shadow-2xl border-x border-white/60 flex flex-col relative overflow-x-hidden">
+
+    <!-- ==================== TOP SCHOOL HEADER ==================== -->
+    <header class="bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 text-white px-4 pt-3.5 pb-4 rounded-b-3xl shadow-lg relative z-10">
+      <!-- Top Row: School Name (Top Left) + Date & Day (Top Right) -->
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <!-- School Crest & Name -->
+        <div class="flex items-center gap-2.5">
+          <div class="w-11 h-11 rounded-2xl bg-amber-300 border-2 border-white shadow-md flex items-center justify-center shrink-0">
+            <!-- Custom SVG School Crest (Book + Star) -->
+            <svg viewBox="0 0 48 48" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M24 5L27.5 12.2L35.4 13.3L29.7 18.9L31 26.7L24 23L17 26.7L18.3 18.9L12.6 13.3L20.5 12.2L24 5Z" fill="#EF4444" stroke="#7F1D1D" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M8 29C8 27.3 9.3 26 11 26H22V41H11C9.3 41 8 39.7 8 38V29Z" fill="#FFFFFF" stroke="#1E3A8A" stroke-width="2.2"/>
+              <path d="M40 29C40 27.3 38.7 26 37 26H26V41H37C38.7 41 40 39.7 40 38V29Z" fill="#EFF6FF" stroke="#1E3A8A" stroke-width="2.2"/>
+              <path d="M22 26H26V41H22V26Z" fill="#93C5FD" stroke="#1E3A8A" stroke-width="2"/>
+            </svg>
+          </div>
+          <div>
+            <span class="block font-display font-bold text-lg leading-tight tracking-wide text-white drop-shadow-sm">
+              Amardeep School
+            </span>
+            <span class="inline-block text-[11px] font-bold uppercase tracking-wider bg-white/20 px-2 py-0.5 rounded-full text-amber-200">
+              Class 1st • Maths
+            </span>
+          </div>
+        </div>
+
+        <!-- Date & Day Badge (Top Right) -->
+        <div class="bg-white/95 text-slate-800 px-3 py-1.5 rounded-2xl shadow-md border-2 border-amber-300 text-right shrink-0">
+          <div class="flex items-center justify-end gap-1 text-xs font-extrabold text-indigo-700">
+            <span>📅</span>
+            <span>26 Nov 2026</span>
+          </div>
+          <div class="text-[11px] font-bold text-rose-600 uppercase tracking-wide">
+            Thursday
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Title Banner -->
+      <div class="bg-white/15 backdrop-blur-md border border-white/30 rounded-2xl px-3.5 py-2.5 flex items-center justify-between">
+        <div>
+          <h1 class="font-display text-xl sm:text-2xl font-bold text-amber-200 drop-shadow-sm leading-tight">
+            Number Names: 81 to 90
+          </h1>
+          <p class="text-xs text-sky-100 font-semibold mt-0.5">
+            Tap, Count, Vote &amp; Win Stars! 🌟
+          </p>
+        </div>
+        <!-- Star Counter Pill -->
+        <div class="bg-amber-400 text-amber-950 font-display font-bold px-3 py-1.5 rounded-2xl shadow-inner border-2 border-white flex items-center gap-1.5 shrink-0">
+          <span class="text-lg">⭐</span>
+          <span id="total-stars-badge" class="text-base">0</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ==================== NAVIGATION TABS ==================== -->
+    <nav class="px-3 pt-3 pb-1 sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-slate-100">
+      <div class="grid grid-cols-3 gap-2 bg-slate-100 p-1.5 rounded-2xl">
+        <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn btn-3d py-2.5 px-2 rounded-xl font-display font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-1 bg-indigo-600 text-white shadow-md">
+          <span class="text-base">🎨</span>
+          <span>Visual Lab</span>
+        </button>
+        <button onclick="switchTab('polls')" id="tab-polls" class="tab-btn btn-3d py-2.5 px-2 rounded-xl font-display font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-1 text-slate-600 hover:bg-white/60">
+          <span class="text-base">📊</span>
+          <span>Polls &amp; Match</span>
+        </button>
+        <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn btn-3d py-2.5 px-2 rounded-xl font-display font-bold text-sm flex flex-col sm:flex-row items-center justify-center gap-1 text-slate-600 hover:bg-white/60">
+          <span class="text-base">🏆</span>
+          <span>Fun Quiz</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main class="flex-1 px-4 pt-3 pb-8 space-y-4">
+
+      <!-- ========================================================= -->
+      <!-- SECTION 1: VISUAL LAB (EXPLORE 81 TO 90)                  -->
+      <!-- ========================================================= -->
+      <section id="section-lab" class="space-y-4">
+
+        <!-- Number Selector Grid (81 to 90) -->
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-3xl p-3 shadow-sm">
+          <div class="flex items-center justify-between mb-2 px-1">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-sky-700">
+              👇 Tap a Number (81 – 90)
+            </span>
+            <span class="text-xs font-bold text-slate-500" id="lab-progress-text">1 / 10 Explored</span>
+          </div>
+          <div id="number-selector-grid" class="grid grid-cols-5 gap-2">
+            <!-- Buttons 81-90 injected by JS -->
+          </div>
+        </div>
+
+        <!-- Big Number & Spelling Card + Audio Button -->
+        <div id="visual-card" class="bg-gradient-to-br from-amber-50 via-white to-rose-50 border-2 border-amber-300 rounded-3xl p-4 shadow-md relative overflow-hidden">
+          <div class="flex items-center justify-between gap-3">
+            <!-- Numeral Circle -->
+            <div class="w-24 h-24 rounded-3xl bg-gradient-to-br from-rose-500 to-orange-500 text-white flex flex-col items-center justify-center shadow-lg border-4 border-white shrink-0">
+              <span class="text-[10px] font-extrabold uppercase tracking-widest opacity-90">Number</span>
+              <span id="lab-numeral" class="font-display text-4xl font-bold leading-none mt-0.5">81</span>
+            </div>
+
+            <!-- Number Name + Phonics Breakdown -->
+            <div class="flex-1 min-w-0">
+              <span class="inline-block text-[11px] font-extrabold uppercase tracking-wider text-amber-700 bg-amber-200/70 px-2.5 py-0.5 rounded-full mb-1">
+                Number Name
+              </span>
+              <h2 id="lab-word" class="font-display text-2xl sm:text-3xl font-bold text-slate-800 leading-tight break-words">
+                Eighty-One
+              </h2>
+              <p id="lab-syllables" class="text-sm font-bold text-indigo-600 mt-1 tracking-wide">
+                🔊 Eigh - ty - One
+              </p>
+            </div>
+          </div>
+
+          <!-- Action Buttons: Speak + Next Number -->
+          <div class="grid grid-cols-2 gap-2.5 mt-4">
+            <button onclick="speakCurrentNumber()" class="btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold py-3 px-4 rounded-2xl shadow-[0_4px_0_#047857] flex items-center justify-center gap-2 text-base">
+              <span class="text-xl">🔊</span>
+              <span>Listen</span>
+            </button>
+            <button onclick="nextLabNumber()" class="btn-3d bg-indigo-500 hover:bg-indigo-600 text-white font-display font-bold py-3 px-4 rounded-2xl shadow-[0_4px_0_#3730A3] flex items-center justify-center gap-2 text-base">
+              <span>Next</span>
+              <span class="text-xl">➡️</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Character Mascot + Interactive Place Value Counting Lab -->
+        <div class="bg-white border-2 border-indigo-200 rounded-3xl p-4 shadow-md space-y-3">
+          <!-- Mascot Dialogue Header -->
+          <div class="flex items-center gap-3 bg-indigo-50 p-3 rounded-2xl border border-indigo-100">
+            <!-- Cute Character SVG: Leo the Lion / Bunny Bobo -->
+            <div id="mascot-avatar" class="w-14 h-14 rounded-2xl bg-amber-200 border-2 border-amber-400 flex items-center justify-center shrink-0 animate-float shadow-sm">
+              <!-- Custom SVG Cheerful Lion Character -->
+              <svg viewBox="0 0 64 64" class="w-12 h-12" xmlns="http://www.w3.org/2000/svg">
+                <!-- Mane -->
+                <circle cx="32" cy="34" r="24" fill="#D97706"/>
+                <circle cx="32" cy="34" r="20" fill="#F59E0B"/>
+                <!-- Ears -->
+                <circle cx="17" cy="18" r="6" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+                <circle cx="47" cy="18" r="6" fill="#FBBF24" stroke="#B45309" stroke-width="2"/>
+                <!-- Face -->
+                <circle cx="32" cy="35" r="15" fill="#FDE68A"/>
+                <!-- Eyes -->
+                <circle cx="26" cy="32" r="2.5" fill="#1E293B"/>
+                <circle cx="38" cy="32" r="2.5" fill="#1E293B"/>
+                <circle cx="26.8" cy="31.2" r="0.8" fill="#FFFFFF"/>
+                <circle cx="38.8" cy="31.2" r="0.8" fill="#FFFFFF"/>
+                <!-- Nose & Smile -->
+                <path d="M29 37L35 37L32 40Z" fill="#EA580C"/>
+                <path d="M27 42Q32 46 37 42" stroke="#78350F" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+                <!-- Cheeks -->
+                <circle cx="22" cy="38" r="2.5" fill="#FCA5A5" opacity="0.7"/>
+                <circle cx="42" cy="38" r="2.5" fill="#FCA5A5" opacity="0.7"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="font-display font-bold text-sm text-indigo-800">Leo the Lion says:</span>
+              </div>
+              <p id="mascot-speech" class="text-xs sm:text-sm font-bold text-slate-700 leading-snug mt-0.5">
+                "81 has <span class='text-orange-600'>8 Tens</span> and <span class='text-emerald-600'>1 One</span>! Tap the bundles below to count!"
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Tap-to-Count Status Bar -->
+          <div class="flex items-center justify-between bg-slate-100 px-3 py-2 rounded-xl">
+            <span class="text-xs font-extrabold text-slate-600">
+              👆 Tap items to count aloud:
+            </span>
+            <span id="tap-count-display" class="font-display font-bold text-sm text-indigo-700 bg-white px-2.5 py-0.5 rounded-lg border border-indigo-200">
+              Count: 0
+            </span>
+          </div>
+
+          <!-- TENS SECTION (8 Bundles of 10 Carrots/Pencils) -->
+          <div class="bg-orange-50/80 border border-orange-200 rounded-2xl p-3">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display font-bold text-sm text-orange-800">
+                📦 Tens Bundles (<span id="tens-count-label">8 Tens = 80</span>)
+              </span>
+              <button onclick="countAllAnimation()" class="text-xs font-extrabold bg-orange-500 text-white px-2.5 py-1 rounded-full shadow-sm active:scale-95">
+                ▶ Auto Count
+              </button>
+            </div>
+            <div id="tens-container" class="grid grid-cols-4 gap-2">
+              <!-- 8 or 9 Tens Bundles injected by JS -->
+            </div>
+          </div>
+
+          <!-- ONES SECTION (Single Items) -->
+          <div class="bg-emerald-50/80 border border-emerald-200 rounded-2xl p-3">
+            <div class="flex items-center justify-between mb-2">
+              <span class="font-display font-bold text-sm text-emerald-800">
+                🥕 Single Ones (<span id="ones-count-label">1 One = 1</span>)
+              </span>
+              <span class="text-xs font-bold text-emerald-700" id="equation-badge">80 + 1 = 81</span>
+            </div>
+            <div id="ones-container" class="flex flex-wrap gap-2 min-h-[48px] items-center">
+              <!-- 1 to 9 Single Items (or 0 for 90) injected by JS -->
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 2: CHALLENGE & CLASS POLLS ACTIVITY               -->
+      <!-- ========================================================= -->
+      <section id="section-polls" class="hidden space-y-4">
+
+        <!-- Banner -->
+        <div class="bg-gradient-to-r from-purple-600 to-pink-500 text-white rounded-3xl p-4 shadow-md flex items-center gap-3">
+          <div class="text-4xl">🗳️</div>
+          <div>
+            <h2 class="font-display text-lg font-bold leading-tight">Class 1 Polls &amp; Match Challenge</h2>
+            <p class="text-xs text-purple-100 font-semibold mt-0.5">Vote with your classmates &amp; match number names!</p>
+          </div>
+        </div>
+
+        <!-- POLL 1: Opinion Poll -->
+        <div class="bg-white border-2 border-purple-200 rounded-3xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-purple-100 text-purple-700 px-2.5 py-1 rounded-full">
+              📊 Class Poll #1
+            </span>
+            <span id="poll1-status" class="text-xs font-bold text-slate-400">Tap to Vote</span>
+          </div>
+          <h3 class="font-display text-base sm:text-lg font-bold text-slate-800">
+            Which number name from 81 to 90 is your favorite to spell?
+          </h3>
+          <div id="poll1-options" class="space-y-2">
+            <!-- Poll 1 buttons rendered by JS -->
+          </div>
+          <p id="poll1-feedback" class="hidden text-xs font-bold text-purple-700 bg-purple-50 p-2.5 rounded-xl border border-purple-200"></p>
+        </div>
+
+        <!-- POLL 2: Concept Check Poll -->
+        <div class="bg-white border-2 border-amber-200 rounded-3xl p-4 shadow-sm space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">
+              🦁 Leo's Brain Poll #2
+            </span>
+            <span id="poll2-status" class="text-xs font-bold text-slate-400">Tap to Vote</span>
+          </div>
+          <h3 class="font-display text-base sm:text-lg font-bold text-slate-800">
+            How many bundles of 10 make the number <span class="text-rose-600 underline decoration-wavy">86</span> (Eighty-Six)?
+          </h3>
+          <div id="poll2-options" class="space-y-2">
+            <!-- Poll 2 buttons rendered by JS -->
+          </div>
+          <p id="poll2-feedback" class="hidden text-xs font-bold text-emerald-800 bg-emerald-50 p-2.5 rounded-xl border border-emerald-200"></p>
+        </div>
+
+        <!-- MINI-CHALLENGE: Tap-to-Match Number & Name -->
+        <div class="bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-sky-300 rounded-3xl p-4 shadow-md space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-sky-600 text-white px-2.5 py-1 rounded-full">
+              ⚡ Speed Match Challenge
+            </span>
+            <button onclick="initMatchGame()" class="text-xs font-extrabold text-indigo-700 bg-white px-2.5 py-1 rounded-full border border-indigo-200 shadow-sm active:scale-95">
+              🔄 New Set
+            </button>
+          </div>
+          <p class="text-xs sm:text-sm font-bold text-slate-700">
+            Tap a <span class="text-indigo-700">Number</span> on the left, then tap its matching <span class="text-rose-600">Number Name</span> on the right!
+          </p>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <div id="match-left-col" class="space-y-2.5">
+              <!-- Numbers injected by JS -->
+            </div>
+            <div id="match-right-col" class="space-y-2.5">
+              <!-- Number Names injected by JS -->
+            </div>
+          </div>
+
+          <div id="match-message" class="text-center text-sm font-display font-bold text-indigo-700 min-h-[24px]"></div>
+        </div>
+
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- SECTION 3: FUN QUIZ (5 QUESTIONS + CERTIFICATE)           -->
+      <!-- ========================================================= -->
+      <section id="section-quiz" class="hidden space-y-4">
+
+        <!-- Quiz Active Container -->
+        <div id="quiz-active-box" class="bg-white border-2 border-emerald-300 rounded-3xl p-4 shadow-md space-y-4 relative overflow-hidden">
+          <!-- Top Progress & Audio Helper -->
+          <div class="flex items-center justify-between gap-2">
+            <span id="quiz-q-counter" class="font-display font-bold text-sm bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full">
+              Question 1 of 5
+            </span>
+            <button onclick="speakQuizQuestion()" class="btn-3d bg-amber-400 hover:bg-amber-500 text-amber-950 font-display font-bold text-xs px-3 py-1.5 rounded-full shadow-sm flex items-center gap-1">
+              <span>🔊</span>
+              <span>Read Question</span>
+            </button>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+            <div id="quiz-progress-bar" class="h-full bg-gradient-to-r from-emerald-400 to-teal-500 transition-all duration-300" style="width: 20%"></div>
+          </div>
+
+          <!-- Question Visual & Text -->
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center space-y-2">
+            <div id="quiz-emoji-badge" class="text-4xl">🎈</div>
+            <h3 id="quiz-question-text" class="font-display text-lg sm:text-xl font-bold text-slate-800 leading-snug">
+              What is the number name for 84?
+            </h3>
+          </div>
+
+          <!-- Options Grid -->
+          <div id="quiz-options-grid" class="grid grid-cols-1 gap-2.5">
+            <!-- Quiz options injected by JS -->
+          </div>
+
+          <!-- Instant Feedback Banner -->
+          <div id="quiz-feedback-banner" class="hidden rounded-2xl p-3 text-center font-display font-bold text-sm"></div>
+
+          <!-- Next Question Button -->
+          <button id="quiz-next-btn" onclick="nextQuizQuestion()" class="hidden w-full btn-3d bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold py-3.5 rounded-2xl shadow-[0_4px_0_#312E81] text-base">
+            Next Question ➡️
+          </button>
+        </div>
+
+        <!-- Quiz Final Star Certificate (Hidden until finished) -->
+        <div id="quiz-result-box" class="hidden bg-gradient-to-b from-amber-100 via-yellow-50 to-white border-4 border-amber-400 rounded-3xl p-5 shadow-xl text-center space-y-4 relative overflow-hidden">
+          <div class="inline-block bg-indigo-600 text-white text-xs font-extrabold uppercase tracking-widest px-3 py-1 rounded-full">
+            Amardeep School • Star Award
+          </div>
+
+          <div class="text-5xl animate-bounce">🏆</div>
+
+          <div>
+            <h2 class="font-display text-2xl font-bold text-slate-800">Super Job, Math Star!</h2>
+            <p class="text-xs font-bold text-slate-500 mt-0.5">26 Nov 2026 • Thursday • Class 1st</p>
+          </div>
+
+          <!-- Stars Earned Visual -->
+          <div id="quiz-final-stars" class="flex items-center justify-center gap-2 text-3xl py-1">
+            ⭐⭐⭐⭐⭐
+          </div>
+
+          <div class="bg-white/90 border-2 border-amber-200 rounded-2xl p-3">
+            <p id="quiz-score-summary" class="font-display text-lg font-bold text-indigo-700">
+              You scored 5 out of 5!
+            </p>
+            <p id="quiz-encouragement" class="text-xs font-bold text-slate-600 mt-1">
+              You know all Number Names from 81 to 90!
+            </p>
+          </div>
+
+          <button onclick="restartQuiz()" class="w-full btn-3d bg-emerald-500 hover:bg-emerald-600 text-white font-display font-bold py-3.5 rounded-2xl shadow-[0_4px_0_#047857] text-base">
+            🔄 Play Quiz Again
+          </button>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Footer Note -->
+    <footer class="text-center text-[11px] font-bold text-slate-500 pb-4 px-4">
+      Amardeep School • Interactive Class 1 Maths Lab • 26 Nov 2026
+    </footer>
+  </div>
+
+  <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+  <script>
+    // ---------------------------------------------------------
+    // 1. DATASET FOR NUMBERS 81 TO 90
+    // ---------------------------------------------------------
+    const NUMBERS_DATA = [
+      { num: 81, word: "Eighty-One",   syllables: "Eigh - ty - One",   tens: 8, ones: 1, itemEmoji: "🥕", itemName: "Carrot" },
+      { num: 82, word: "Eighty-Two",   syllables: "Eigh - ty - Two",   tens: 8, ones: 2, itemEmoji: "🍎", itemName: "Apple" },
+      { num: 83, word: "Eighty-Three", syllables: "Eigh - ty - Three", tens: 8, ones: 3, itemEmoji: "✏️", itemName: "Pencil" },
+      { num: 84, word: "Eighty-Four",  syllables: "Eigh - ty - Four",  tens: 8, ones: 4, itemEmoji: "🍓", itemName: "Strawberry" },
+      { num: 85, word: "Eighty-Five",  syllables: "Eigh - ty - Five",  tens: 8, ones: 5, itemEmoji: "🌟", itemName: "Star" },
+      { num: 86, word: "Eighty-Six",   syllables: "Eigh - ty - Six",   tens: 8, ones: 6, itemEmoji: "🎈", itemName: "Balloon" },
+      { num: 87, word: "Eighty-Seven", syllables: "Eigh - ty - Sev - en", tens: 8, ones: 7, itemEmoji: "🍪", itemName: "Cookie" },
+      { num: 88, word: "Eighty-Eight", syllables: "Eigh - ty - Eight", tens: 8, ones: 8, itemEmoji: "🦋", itemName: "Butterfly" },
+      { num: 89, word: "Eighty-Nine",  syllables: "Eigh - ty - Nine",  tens: 8, ones: 9, itemEmoji: "🌼", itemName: "Flower" },
+      { num: 90, word: "Ninety",       syllables: "Nine - ty (9 Tens!)", tens: 9, ones: 0, itemEmoji: "🏆", itemName: "Trophy" }
+    ];
+
+    // Global App State
+    let currentNum = 81;
+    let exploredSet = new Set([81]);
+    let totalStars = 0;
+    let runningTapCount = 0;
+    let tappedItemsSet = new Set();
+
+    // Helper to award stars and animate badge
+    function addStars(points) {
+      totalStars += points;
+      const badge = document.getElementById("total-stars-badge");
+      badge.textContent = totalStars;
+      badge.parentElement.classList.remove("animate-pop");
+      void badge.parentElement.offsetWidth;
+      badge.parentElement.classList.add("animate-pop");
+    }
+
+    // Speech Synthesis Helper (Kid-friendly slow & clear voice)
+    function speakText(text) {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.rate = 0.88;
+          utterance.pitch = 1.15;
+          window.speechSynthesis.speak(utterance);
+        }
+      } catch (e) {
+        // Silently ignore if speech synthesis is blocked in preview frame
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 2. NAVIGATION TAB SWITCHING
+    // ---------------------------------------------------------
+    function switchTab(tabName) {
+      const sections = ["lab", "polls", "quiz"];
+      sections.forEach(sec => {
+        const secEl = document.getElementById(`section-${sec}`);
+        const btnEl = document.getElementById(`tab-${sec}`);
+        if (sec === tabName) {
+          secEl.classList.remove("hidden");
+          btnEl.classList.add("bg-indigo-600", "text-white", "shadow-md");
+          btnEl.classList.remove("text-slate-600", "hover:bg-white/60");
+        } else {
+          secEl.classList.add("hidden");
+          btnEl.classList.remove("bg-indigo-600", "text-white", "shadow-md");
+          btnEl.classList.add("text-slate-600", "hover:bg-white/60");
+        }
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 3. VISUAL LAB LOGIC (81 TO 90)
+    // ---------------------------------------------------------
+    function renderNumberButtons() {
+      const grid = document.getElementById("number-selector-grid");
+      grid.innerHTML = "";
+      NUMBERS_DATA.forEach(item => {
+        const isSelected = item.num === currentNum;
+        const isExplored = exploredSet.has(item.num);
+        const btn = document.createElement("button");
+        btn.className = `btn-3d py-2.5 rounded-2xl font-display font-bold text-base border-2 transition-all relative ${
+          isSelected
+            ? "bg-indigo-600 text-white border-indigo-800 shadow-md scale-105"
+            : isExplored
+              ? "bg-white text-indigo-700 border-sky-300 shadow-sm"
+              : "bg-white/80 text-slate-700 border-slate-200"
+        }`;
+        btn.innerHTML = `
+          <span>${item.num}</span>
+          ${isExplored && !isSelected ? '<span class="absolute -top-1 -right-1 text-[10px]">✅</span>' : ''}
+        `;
+        btn.onclick = () => selectLabNumber(item.num, true);
+        grid.appendChild(btn);
+      });
+      document.getElementById("lab-progress-text").textContent = `${exploredSet.size} / 10 Explored`;
+    }
+
+    function selectLabNumber(num, shouldSpeak = false) {
+      currentNum = num;
+      if (!exploredSet.has(num)) {
+        exploredSet.add(num);
+        addStars(1);
+      }
+
+      const data = NUMBERS_DATA.find(d => d.num === num);
+      runningTapCount = 0;
+      tappedItemsSet.clear();
+
+      // Update Card Text
+      document.getElementById("lab-numeral").textContent = data.num;
+      document.getElementById("lab-word").textContent = data.word;
+      document.getElementById("lab-syllables").textContent = `🔊 ${data.syllables}`;
+      document.getElementById("tap-count-display").textContent = "Count: 0";
+
+      // Pop Animation on Card
+      const card = document.getElementById("visual-card");
+      card.classList.remove("animate-pop");
+      void card.offsetWidth;
+      card.classList.add("animate-pop");
+
+      // Mascot Speech Update
+      const speechEl = document.getElementById("mascot-speech");
+      if (data.num === 90) {
+        speechEl.innerHTML = `"Hurray! <span class='text-rose-600'>90 is Ninety</span>! It has <span class='text-orange-600'>9 full Tens</span> and 0 Ones!"`;
+      } else {
+        speechEl.innerHTML = `"<span class='text-indigo-700'>${data.num}</span> is <span class='text-rose-600'>${data.word}</span>! That's <span class='text-orange-600'>${data.tens} Tens</span> and <span class='text-emerald-600'>${data.ones} ${data.ones === 1 ? 'One' : 'Ones'}</span>!"`;
+      }
+
+      // Labels
+      document.getElementById("tens-count-label").textContent = `${data.tens} Tens = ${data.tens * 10}`;
+      document.getElementById("ones-count-label").textContent = `${data.ones} ${data.ones === 1 ? 'One' : 'Ones'} = ${data.ones}`;
+      document.getElementById("equation-badge").textContent = `${data.tens * 10} + ${data.ones} = ${data.num}`;
+
+      // Render Tens Bundles
+      const tensContainer = document.getElementById("tens-container");
+      tensContainer.innerHTML = "";
+      for (let i = 1; i <= data.tens; i++) {
+        const bundle = document.createElement("button");
+        bundle.id = `ten-bundle-${i}`;
+        bundle.className = "btn-3d bg-white border-2 border-orange-300 rounded-2xl p-2 flex flex-col items-center justify-center shadow-sm hover:border-orange-500 transition-all";
+        bundle.innerHTML = `
+          <div class="flex -space-x-1 text-base leading-none">
+            <span>🥢</span><span>🥢</span>
+          </div>
+          <span class="font-display font-bold text-xs text-orange-700 mt-1">10</span>
+        `;
+        bundle.onclick = () => handleItemTap(`ten-${i}`, 10, bundle);
+        tensContainer.appendChild(bundle);
+      }
+
+      // Render Single Ones
+      const onesContainer = document.getElementById("ones-container");
+      onesContainer.innerHTML = "";
+      if (data.ones === 0) {
+        onesContainer.innerHTML = `<span class="text-xs font-extrabold text-emerald-700 bg-white px-3 py-2 rounded-xl border border-emerald-200">Zero single ones — 9 full bundles of 10 make 90! 🎉</span>`;
+      } else {
+        for (let j = 1; j <= data.ones; j++) {
+          const single = document.createElement("button");
+          single.id = `one-item-${j}`;
+          single.className = "btn-3d w-11 h-11 bg-white border-2 border-emerald-300 rounded-2xl flex flex-col items-center justify-center shadow-sm hover:border-emerald-500 transition-all";
+          single.innerHTML = `
+            <span class="text-lg leading-none">${data.itemEmoji}</span>
+            <span class="text-[10px] font-extrabold text-emerald-700">+1</span>
+          `;
+          single.onclick = () => handleItemTap(`one-${j}`, 1, single);
+          onesContainer.appendChild(single);
+        }
+      }
+
+      renderNumberButtons();
+      if (shouldSpeak) {
+        speakText(`${data.num}. ${data.word}`);
+      }
+    }
+
+    function handleItemTap(id, value, el) {
+      if (tappedItemsSet.has(id)) {
+        speakText(`${runningTapCount}`);
+        return;
+      }
+      tappedItemsSet.add(id);
+      runningTapCount += value;
+
+      el.classList.remove("bg-white");
+      el.classList.add("bg-amber-200", "border-amber-500", "scale-105");
+      document.getElementById("tap-count-display").textContent = `Count: ${runningTapCount}`;
+      speakText(`${runningTapCount}`);
+    }
+
+    function countAllAnimation() {
+      const data = NUMBERS_DATA.find(d => d.num === currentNum);
+      // Reset first
+      selectLabNumber(currentNum, false);
+      let delay = 0;
+
+      for (let i = 1; i <= data.tens; i++) {
+        setTimeout(() => {
+          const el = document.getElementById(`ten-bundle-${i}`);
+          if (el) handleItemTap(`ten-${i}`, 10, el);
+        }, delay);
+        delay += 380;
+      }
+      for (let j = 1; j <= data.ones; j++) {
+        setTimeout(() => {
+          const el = document.getElementById(`one-item-${j}`);
+          if (el) handleItemTap(`one-${j}`, 1, el);
+        }, delay);
+        delay += 380;
+      }
+      setTimeout(() => {
+        speakText(`${data.num}! ${data.word}!`);
+      }, delay + 150);
+    }
+
+    function speakCurrentNumber() {
+      const data = NUMBERS_DATA.find(d => d.num === currentNum);
+      speakText(`${data.num} is spelled ${data.word}`);
+    }
+
+    function nextLabNumber() {
+      const next = currentNum >= 90 ? 81 : currentNum + 1;
+      selectLabNumber(next, true);
+    }
+
+    // ---------------------------------------------------------
+    // 4. CLASS POLLS & MATCHING CHALLENGE LOGIC
+    // ---------------------------------------------------------
+    const poll1Data = [
+      { label: "81 — Eighty-One", votes: 7 },
+      { label: "85 — Eighty-Five", votes: 9 },
+      { label: "88 — Eighty-Eight", votes: 5 },
+      { label: "90 — Ninety (Short & Sweet!)", votes: 11 }
+    ];
+    let poll1VotedIndex = null;
+
+    function renderPoll1() {
+      const container = document.getElementById("poll1-options");
+      container.innerHTML = "";
+      const totalVotes = poll1Data.reduce((acc, o) => acc + o.votes, 0);
+
+      poll1Data.forEach((opt, idx) => {
+        const pct = Math.round((opt.votes / totalVotes) * 100);
+        const isChosen = poll1VotedIndex === idx;
+        const btn = document.createElement("button");
+        btn.className = `w-full text-left p-3 rounded-2xl border-2 transition-all relative overflow-hidden ${
+          isChosen
+            ? "border-purple-600 bg-purple-50 font-extrabold"
+            : "border-slate-200 bg-slate-50 hover:border-purple-300 font-bold"
+        }`;
+
+        btn.innerHTML = `
+          ${poll1VotedIndex !== null ? `<div class="absolute inset-y-0 left-0 bg-purple-200/60 transition-all duration-500" style="width: ${pct}%"></div>` : ""}
+          <div class="relative flex items-center justify-between text-sm">
+            <span>${isChosen ? "✅ " : ""}${opt.label}</span>
+            ${poll1VotedIndex !== null ? `<span class="font-display font-bold text-purple-800">${pct}% (${opt.votes})</span>` : ""}
+          </div>
+        `;
+        btn.onclick = () => {
+          if (poll1VotedIndex === null) {
+            poll1Data[idx].votes += 1;
+            poll1VotedIndex = idx;
+            addStars(2);
+            document.getElementById("poll1-status").textContent = "Voted! +2 ⭐";
+            document.getElementById("poll1-status").className = "text-xs font-extrabold text-emerald-600";
+            const fb = document.getElementById("poll1-feedback");
+            fb.textContent = "🎉 Awesome choice! Notice how 81–89 all start with 'Eighty-', and 90 changes to 'Ninety'!";
+            fb.classList.remove("hidden");
+            renderPoll1();
+          }
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    const poll2Data = [
+      { label: "6 Tens", votes: 3, correct: false },
+      { label: "8 Tens (80)", votes: 18, correct: true },
+      { label: "80 Tens", votes: 2, correct: false }
+    ];
+    let poll2VotedIndex = null;
+
+    function renderPoll2() {
+      const container = document.getElementById("poll2-options");
+      container.innerHTML = "";
+      const totalVotes = poll2Data.reduce((acc, o) => acc + o.votes, 0);
+
+      poll2Data.forEach((opt, idx) => {
+        const pct = Math.round((opt.votes / totalVotes) * 100);
+        const isChosen = poll2VotedIndex === idx;
+        const btn = document.createElement("button");
+        btn.className = `w-full text-left p-3 rounded-2xl border-2 transition-all relative overflow-hidden ${
+          poll2VotedIndex !== null && opt.correct
+            ? "border-emerald-500 bg-emerald-50 font-extrabold"
+            : isChosen
+              ? "border-rose-500 bg-rose-50 font-extrabold"
+              : "border-slate-200 bg-slate-50 hover:border-amber-400 font-bold"
+        }`;
+
+        btn.innerHTML = `
+          ${poll2VotedIndex !== null ? `<div class="absolute inset-y-0 left-0 ${opt.correct ? 'bg-emerald-200/60' : 'bg-amber-200/50'} transition-all duration-500" style="width: ${pct}%"></div>` : ""}
+          <div class="relative flex items-center justify-between text-sm">
+            <span>${poll2VotedIndex !== null && opt.correct ? "🌟 " : ""}${opt.label}</span>
+            ${poll2VotedIndex !== null ? `<span class="font-display font-bold text-slate-800">${pct}%</span>` : ""}
+          </div>
+        `;
+        btn.onclick = () => {
+          if (poll2VotedIndex === null) {
+            poll2Data[idx].votes += 1;
+            poll2VotedIndex = idx;
+            if (opt.correct) addStars(2);
+            document.getElementById("poll2-status").textContent = opt.correct ? "Spot On! +2 ⭐" : "Voted!";
+            document.getElementById("poll2-status").className = "text-xs font-extrabold text-emerald-600";
+            const fb = document.getElementById("poll2-feedback");
+            fb.textContent = opt.correct
+              ? "🦁 Leo roars: YES! 86 = 8 Tens (80) + 6 Ones!"
+              : "🦁 Good try! Look at the tens place: 86 has 8 Tens (80) and 6 Ones!";
+            fb.classList.remove("hidden");
+            renderPoll2();
+          }
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    // Mini Speed Match Game
+    let matchPairs = [];
+    let selectedLeftNum = null;
+    let matchedNumbers = new Set();
+
+    function initMatchGame() {
+      selectedLeftNum = null;
+      matchedNumbers.clear();
+      document.getElementById("match-message").textContent = "";
+
+      // Pick 3 random numbers from 81-90
+      const shuffled = [...NUMBERS_DATA].sort(() => Math.random() - 0.5).slice(0, 3);
+      matchPairs = shuffled;
+
+      renderMatchColumns();
+    }
+
+    function renderMatchColumns() {
+      const leftCol = document.getElementById("match-left-col");
+      const rightCol = document.getElementById("match-right-col");
+      leftCol.innerHTML = "";
+      rightCol.innerHTML = "";
+
+      // Left column: numbers in sorted order
+      const leftItems = [...matchPairs].sort((a, b) => a.num - b.num);
+      // Right column: words shuffled
+      const rightItems = [...matchPairs].sort((a, b) => a.word.localeCompare(b.word));
+
+      leftItems.forEach(item => {
+        const isMatched = matchedNumbers.has(item.num);
+        const isSelected = selectedLeftNum === item.num;
+        const btn = document.createElement("button");
+        btn.disabled = isMatched;
+        btn.className = `w-full py-3 px-2 rounded-2xl font-display font-bold text-lg border-2 transition-all ${
+          isMatched
+            ? "bg-emerald-100 border-emerald-400 text-emerald-700 opacity-75"
+            : isSelected
+              ? "bg-indigo-600 border-indigo-800 text-white scale-105 shadow-md"
+              : "bg-white border-indigo-200 text-indigo-800 hover:border-indigo-400 shadow-sm"
+        }`;
+        btn.textContent = isMatched ? `✅ ${item.num}` : item.num;
+        btn.onclick = () => {
+          selectedLeftNum = item.num;
+          speakText(`${item.num}`);
+          renderMatchColumns();
+        };
+        leftCol.appendChild(btn);
+      });
+
+      rightItems.forEach(item => {
+        const isMatched = matchedNumbers.has(item.num);
+        const btn = document.createElement("button");
+        btn.disabled = isMatched;
+        btn.className = `w-full py-3 px-2 rounded-2xl font-display font-bold text-sm border-2 transition-all ${
+          isMatched
+            ? "bg-emerald-100 border-emerald-400 text-emerald-700 opacity-75"
+            : "bg-white border-rose-200 text-rose-700 hover:border-rose-400 shadow-sm"
+        }`;
+        btn.textContent = isMatched ? `⭐ ${item.word}` : item.word;
+        btn.onclick = () => {
+          const msgEl = document.getElementById("match-message");
+          if (selectedLeftNum === null) {
+            msgEl.textContent = "👈 First tap a number on the left!";
+            msgEl.className = "text-center text-xs font-bold text-amber-700";
+            return;
+          }
+          if (selectedLeftNum === item.num) {
+            matchedNumbers.add(item.num);
+            selectedLeftNum = null;
+            addStars(1);
+            speakText(`Great! ${item.word}`);
+            if (matchedNumbers.size === matchPairs.length) {
+              msgEl.textContent = "🎉 All 3 Matched! +3 Stars Earned!";
+              msgEl.className = "text-center text-sm font-display font-bold text-emerald-700";
+            } else {
+              msgEl.textContent = `🌟 Matched ${item.num} = ${item.word}!`;
+              msgEl.className = "text-center text-xs font-bold text-emerald-700";
+            }
+            renderMatchColumns();
+          } else {
+            msgEl.textContent = "🙈 Oops! Try matching again!";
+            msgEl.className = "text-center text-xs font-bold text-rose-600";
+            selectedLeftNum = null;
+            renderMatchColumns();
+          }
+        };
+        rightCol.appendChild(btn);
+      });
+    }
+
+    // ---------------------------------------------------------
+    // 5. FUN QUIZ LOGIC (5 QUESTIONS + STAR CERTIFICATE)
+    // ---------------------------------------------------------
+    const QUIZ_QUESTIONS = [
+      {
+        emoji: "🍓",
+        question: "What is the number name for 84?",
+        options: ["Eighty-Four", "Forty-Eight", "Eighty-Five", "Ninety-Four"],
+        answerIndex: 0,
+        hint: "84 has 8 Tens (Eighty) and 4 Ones (Four)!"
+      },
+      {
+        emoji: "🌼",
+        question: "Which number is spelled 'Eighty-Nine'?",
+        options: ["86", "98", "89", "90"],
+        answerIndex: 2,
+        hint: "Eighty means 80, and Nine means 9 → 89!"
+      },
+      {
+        emoji: "📦",
+        question: "8 Tens and 2 Ones make which number name?",
+        options: ["Eighty-One", "Eighty-Two", "Twenty-Eight", "Ninety"],
+        answerIndex: 1,
+        hint: "80 + 2 = 82, which is Eighty-Two!"
+      },
+      {
+        emoji: "🏆",
+        question: "What comes right after Eighty-Nine (89)?",
+        options: ["Eighty-Eight", "Eighty-Ten", "Ninety", "Eighty-One"],
+        answerIndex: 2,
+        hint: "After 89 comes 90, spelled N-I-N-E-T-Y!"
+      },
+      {
+        emoji: "🍪",
+        question: "Pick the correct spelling for 87:",
+        options: ["Eighty-Seven", "Eighty-Saven", "Eity-Seven", "Seventy-Eight"],
+        answerIndex: 0,
+        hint: "E-I-G-H-T-Y  S-E-V-E-N = Eighty-Seven!"
+      }
+    ];
+
+    let quizIndex = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function renderQuizQuestion() {
+      const q = QUIZ_QUESTIONS[quizIndex];
+      quizAnswered = false;
+
+      document.getElementById("quiz-q-counter").textContent = `Question ${quizIndex + 1} of ${QUIZ_QUESTIONS.length}`;
+      document.getElementById("quiz-progress-bar").style.width = `${((quizIndex + 1) / QUIZ_QUESTIONS.length) * 100}%`;
+      document.getElementById("quiz-emoji-badge").textContent = q.emoji;
+      document.getElementById("quiz-question-text").textContent = q.question;
+
+      const fb = document.getElementById("quiz-feedback-banner");
+      fb.classList.add("hidden");
+      document.getElementById("quiz-next-btn").classList.add("hidden");
+
+      const grid = document.getElementById("quiz-options-grid");
+      grid.innerHTML = "";
+      const letters = ["A", "B", "C", "D"];
+
+      q.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "btn-3d w-full text-left p-3.5 rounded-2xl border-2 border-slate-200 bg-white hover:border-indigo-400 font-display font-bold text-base text-slate-800 flex items-center gap-3 shadow-sm transition-all";
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl bg-indigo-100 text-indigo-700 flex items-center justify-center text-sm font-extrabold shrink-0">${letters[idx]}</span>
+          <span>${opt}</span>
+        `;
+        btn.onclick = () => handleQuizAnswer(idx, btn);
+        grid.appendChild(btn);
+      });
+    }
+
+    function handleQuizAnswer(selectedIdx, clickedBtn) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const q = QUIZ_QUESTIONS[quizIndex];
+      const allBtns = document.getElementById("quiz-options-grid").querySelectorAll("button");
+      const fb = document.getElementById("quiz-feedback-banner");
+
+      allBtns.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answerIndex) {
+          b.classList.remove("border-slate-200", "bg-white");
+          b.classList.add("border-emerald-500", "bg-emerald-100", "text-emerald-900");
+        }
+      });
+
+      if (selectedIdx === q.answerIndex) {
+        quizScore++;
+        addStars(2);
+        fb.textContent = `🌟 Yay! Correct! ${q.hint} (+2 Stars)`;
+        fb.className = "rounded-2xl p-3 text-center font-display font-bold text-sm bg-emerald-100 text-emerald-800 border border-emerald-300";
+        speakText("Correct! Well done!");
+        launchConfetti();
+      } else {
+        clickedBtn.classList.remove("border-slate-200", "bg-white");
+        clickedBtn.classList.add("border-rose-400", "bg-rose-100", "text-rose-900");
+        fb.textContent = `💡 Good try! ${q.hint}`;
+        fb.className = "rounded-2xl p-3 text-center font-display font-bold text-sm bg-amber-100 text-amber-900 border border-amber-300";
+        speakText("Good try! Check the green answer.");
+      }
+
+      fb.classList.remove("hidden");
+      const nextBtn = document.getElementById("quiz-next-btn");
+      nextBtn.textContent = quizIndex === QUIZ_QUESTIONS.length - 1 ? "See My Star Award 🏆" : "Next Question ➡️";
+      nextBtn.classList.remove("hidden");
+    }
+
+    function nextQuizQuestion() {
+      if (quizIndex < QUIZ_QUESTIONS.length - 1) {
+        quizIndex++;
+        renderQuizQuestion();
+      } else {
+        showQuizResults();
+      }
+    }
+
+    function showQuizResults() {
+      document.getElementById("quiz-active-box").classList.add("hidden");
+      const resBox = document.getElementById("quiz-result-box");
+      resBox.classList.remove("hidden");
+
+      const starsVisual = "⭐".repeat(Math.max(1, quizScore)) + "☆".repeat(5 - Math.max(1, quizScore));
+      document.getElementById("quiz-final-stars").textContent = starsVisual;
+      document.getElementById("quiz-score-summary").textContent = `You scored ${quizScore} out of ${QUIZ_QUESTIONS.length}!`;
+
+      const msg = quizScore === 5
+        ? "Perfect 5/5! You are a Class 1 Number Names Champion! 🎉"
+        : quizScore >= 3
+          ? "Great work! Practice in the Visual Lab to get 5 out of 5 stars! 🌟"
+          : "Nice effort! Visit the Visual Lab and try the quiz again! 💪";
+      document.getElementById("quiz-encouragement").textContent = msg;
+      speakText(`Congratulations! You scored ${quizScore} out of 5!`);
+      launchConfetti();
+    }
+
+    function restartQuiz() {
+      quizIndex = 0;
+      quizScore = 0;
+      document.getElementById("quiz-result-box").classList.add("hidden");
+      document.getElementById("quiz-active-box").classList.remove("hidden");
+      renderQuizQuestion();
+    }
+
+    function speakQuizQuestion() {
+      const q = QUIZ_QUESTIONS[quizIndex];
+      speakText(q.question);
+    }
+
+    // Simple celebratory confetti burst inside quiz card
+    function launchConfetti() {
+      const colors = ["#F59E0B", "#10B981", "#3B82F6", "#EC4899", "#8B5CF6"];
+      const container = document.getElementById("section-quiz");
+      for (let i = 0; i < 18; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = `${10 + Math.random() * 80}%`;
+        piece.style.top = "20px";
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.animationDelay = `${Math.random() * 0.3}s`;
+        container.appendChild(piece);
+        setTimeout(() => piece.remove(), 1700);
+      }
+    }
+
+    // ---------------------------------------------------------
+    // 6. INITIALIZE APP ON LOAD
+    // ---------------------------------------------------------
+    window.addEventListener("DOMContentLoaded", () => {
+      selectLabNumber(81, false);
+      renderPoll1();
+      renderPoll2();
+      initMatchGame();
+      renderQuizQuestion();
+    });
+  </script>
+</body>
+</html>
+```
