@@ -1,0 +1,1624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Circuit Quest: Class 10 Physics Lab</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for crisp circuit & UI icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom Range Slider Styling */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #38bdf8;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+            border: 2px solid #ffffff;
+            transition: transform 0.1s;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #334155;
+            border-radius: 999px;
+        }
+        /* Custom Animations */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(56, 189, 248, 0.3); }
+            50% { box-shadow: 0 0 28px rgba(56, 189, 248, 0.7); }
+        }
+        .glow-card {
+            animation: pulseGlow 3s infinite;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .shake-anim {
+            animation: shake 0.3s ease-in-out 2;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            border-radius: 0.75rem;
+        }
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-modal, #certificate-modal * { visibility: visible; }
+            #certificate-modal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-sky-500 selection:text-white">
+
+    <!-- Top Gamified HUD Header -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+            <!-- Brand & Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shadow-sky-500/30">
+                    <i class="fa-solid fa-bolt"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-sky-300 via-cyan-200 to-indigo-300 bg-clip-text text-transparent">
+                        CIRCUIT QUEST
+                    </h1>
+                    <p class="text-xs text-slate-400 font-medium">Class 10 Electricity Interactive Lab</p>
+                </div>
+            </div>
+
+            <!-- Player Rank & XP Bar -->
+            <div class="flex items-center gap-4 bg-slate-800/80 px-4 py-2 rounded-2xl border border-slate-700/80">
+                <div class="flex items-center gap-2">
+                    <span id="rank-icon" class="text-amber-400 text-lg"><i class="fa-solid fa-seedling"></i></span>
+                    <div>
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Lab Rank</div>
+                        <div id="rank-title" class="text-xs sm:text-sm font-bold text-amber-300">Novice Spark</div>
+                    </div>
+                </div>
+                <div class="h-8 w-[1px] bg-slate-700"></div>
+                <div class="w-28 sm:w-40">
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                        <span class="text-sky-400">XP</span>
+                        <span id="xp-text" class="font-mono-tech text-slate-200">0 / 500</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-700">
+                        <div id="xp-bar" class="h-full bg-gradient-to-r from-sky-400 to-emerald-400 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="toggleFormulaSheet()" class="ml-1 p-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-300 border border-indigo-500/30 transition text-xs font-semibold flex items-center gap-1.5" title="Formula Reference">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span class="hidden md:inline">Formulas</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Level Navigation Tabs -->
+        <nav class="max-w-7xl mx-auto px-4 pb-2 pt-1 overflow-x-auto">
+            <div class="flex space-x-2 min-w-max">
+                <button onclick="switchTab(1)" id="tab-1" class="nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-sky-500 text-slate-950 shadow-md shadow-sky-500/20">
+                    <span class="w-5 h-5 rounded-full bg-slate-950/20 flex items-center justify-center text-xs">1</span>
+                    Current & Potential Difference
+                    <i id="badge-1" class="fa-solid fa-circle-check hidden text-emerald-950"></i>
+                </button>
+                <button onclick="switchTab(2)" id="tab-2" class="nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs">2</span>
+                    Resistance & Wire Lab
+                    <i id="badge-2" class="fa-solid fa-circle-check hidden text-emerald-400"></i>
+                </button>
+                <button onclick="switchTab(3)" id="tab-3" class="nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs">3</span>
+                    Ohm's Law Sandbox
+                    <i id="badge-3" class="fa-solid fa-circle-check hidden text-emerald-400"></i>
+                </button>
+                <button onclick="switchTab(4)" id="tab-4" class="nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs"><i class="fa-solid fa-trophy"></i></span>
+                    Boss Battle Quiz
+                    <i id="badge-4" class="fa-solid fa-circle-check hidden text-emerald-400"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Toast Notification Banner (Replaces alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <!-- Main Content Container -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 1: ELECTRIC CURRENT (I) & POTENTIAL DIFFERENCE (V)             -->
+        <!-- ===================================================================== -->
+        <section id="module-1" class="module-section space-y-6">
+            <!-- Concept Header Card -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-sky-500/10 text-sky-400 border border-sky-500/20 mb-2">
+                            LEVEL 1 • FUNDAMENTALS OF FLOW
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Electric Current ($I$) & Potential Difference ($V$)</h2>
+                        <p class="text-slate-400 text-sm sm:text-base mt-1 max-w-3xl">
+                            Just like water flows from higher pressure to lower pressure, electric charges flow when a cell or battery creates an <strong class="text-sky-300">Electric Potential Difference ($V$)</strong>.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 shrink-0">
+                        <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                            <div class="text-xs text-slate-400">Electric Current</div>
+                            <div class="font-mono-tech text-lg font-bold text-sky-400">I = Q / t</div>
+                            <div class="text-[11px] text-slate-500">Unit: Ampere (A) = C/s</div>
+                        </div>
+                        <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800">
+                            <div class="text-xs text-slate-400">Potential Difference</div>
+                            <div class="font-mono-tech text-lg font-bold text-amber-400">V = W / Q</div>
+                            <div class="text-[11px] text-slate-500">Unit: Volt (V) = J/C</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Lab Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Simulation Canvas -->
+                <div class="lg:col-span-8 bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 flex flex-col justify-between shadow-xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h3 class="font-bold text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-atom text-sky-400"></i> Conductor Electron Flow & Charge Counter
+                        </h3>
+                        <div class="flex items-center gap-2">
+                            <button onclick="toggleFlowDirection()" id="dir-btn" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-cyan-300 border border-slate-700 transition">
+                                <i class="fa-solid fa-arrows-left-right mr-1"></i> View: Electron Flow (- to +)
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Canvas Wrapper -->
+                    <div class="relative w-full bg-slate-950 rounded-xl border border-slate-800 overflow-hidden" style="height: 280px;">
+                        <canvas id="canvas-mod1"></canvas>
+                        <!-- Overlay Legend -->
+                        <div class="absolute bottom-3 left-3 bg-slate-900/90 backdrop-blur px-3 py-1.5 rounded-lg border border-slate-700 text-xs flex items-center gap-4">
+                            <span class="flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-sky-400 inline-block shadow shadow-sky-400"></span> Free Electrons ($e^-$)</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-3.5 bg-amber-400/40 border border-amber-400 inline-block"></span> Cross-Section Sensor</span>
+                        </div>
+                    </div>
+
+                    <!-- Live Telemetry Meters -->
+                    <div class="grid grid-cols-3 gap-3 mt-4">
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-center">
+                            <div class="text-xs text-slate-400 font-medium">Total Charge Passed ($Q$)</div>
+                            <div id="m1-charge" class="font-mono-tech text-xl sm:text-2xl font-bold text-emerald-400 mt-0.5">0.0 C</div>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-center">
+                            <div class="text-xs text-slate-400 font-medium">Elapsed Time ($t$)</div>
+                            <div id="m1-time" class="font-mono-tech text-xl sm:text-2xl font-bold text-slate-200 mt-0.5">0.0 s</div>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 text-center">
+                            <div class="text-xs text-slate-400 font-medium">Current ($I = Q/t$)</div>
+                            <div id="m1-current" class="font-mono-tech text-xl sm:text-2xl font-bold text-sky-400 mt-0.5">0.00 A</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Controls & Quest Mission -->
+                <div class="lg:col-span-4 space-y-5">
+                    <!-- Control Panel -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
+                        <h3 class="font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-amber-400"></i> Battery Controls
+                        </h3>
+
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-slate-300">Battery Voltage ($V$)</span>
+                                <span id="m1-volt-val" class="font-mono-tech text-amber-400 bg-amber-500/10 px-2 py-0.5 rounded">6 V</span>
+                            </div>
+                            <input type="range" id="m1-volt-slider" min="0" max="12" step="1" value="6" class="w-full" oninput="updateMod1Params()">
+                            <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                                <span>0 V (No Push)</span>
+                                <span>6 V</span>
+                                <span>12 V (High Push)</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950/70 p-3 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-1.5">
+                            <div class="font-bold text-sky-300"><i class="fa-solid fa-lightbulb mr-1"></i> Did You Know?</div>
+                            <p>$1\text{ Coulomb}$ of charge equals roughly $6.25 \times 10^{18}$ electrons! Conventional current is taken opposite to electron flow.</p>
+                        </div>
+
+                        <div class="flex gap-2">
+                            <button onclick="resetMod1Timer()" class="w-full py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 transition">
+                                <i class="fa-solid fa-rotate-right mr-1.5"></i> Reset Charge & Timer
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quest Mission Card -->
+                    <div id="mission-1-card" class="bg-gradient-to-br from-indigo-950 to-slate-900 border-2 border-indigo-500/50 rounded-2xl p-5 shadow-xl glow-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-crosshairs text-amber-400"></i> Mission 1 (+100 XP)
+                            </span>
+                            <span id="m1-status" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Active</span>
+                        </div>
+                        <p class="text-sm text-slate-200 font-medium leading-relaxed">
+                            Power the beacon! Set the battery voltage so that a steady current of <strong class="text-sky-300">5.0 A</strong> flows (delivering <strong class="text-emerald-300">20 Coulombs every 4 seconds</strong>), then click Verify!
+                        </p>
+                        <div class="mt-3 text-xs text-slate-400">
+                            Hint: Wire resistance here is fixed at $2\,\Omega$. Use $I = V/R$.
+                        </div>
+                        <button onclick="checkMission1()" id="m1-verify-btn" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold text-sm shadow-lg shadow-indigo-500/30 transition">
+                            Verify Beacon Current
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 2: RESISTANCE (R) & FACTORS AFFECTING IT                       -->
+        <!-- ===================================================================== -->
+        <section id="module-2" class="module-section hidden space-y-6">
+            <!-- Concept Header -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 mb-2">
+                            LEVEL 2 • ATOMIC OBSTACLE COURSE
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Electrical Resistance ($R$) & Resistivity ($\rho$)</h2>
+                        <p class="text-slate-400 text-sm sm:text-base mt-1 max-w-3xl">
+                            Resistance is the opposition offered by positive metal ions (atoms) to drifting electrons. It depends on length ($L$), cross-sectional area ($A$), and material nature ($\rho$).
+                        </p>
+                    </div>
+                    <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 shrink-0 text-center">
+                        <div class="text-xs text-slate-400">Resistance Formula</div>
+                        <div class="font-mono-tech text-xl font-bold text-emerald-400">R = ρ · (L / A)</div>
+                        <div class="text-[11px] text-slate-500">Unit: Ohm ($\Omega$)</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Atomic Wire Visualization -->
+                <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 flex flex-col justify-between shadow-xl">
+                    <div class="flex items-center justify-between mb-3">
+                        <h3 class="font-bold text-slate-200 flex items-center gap-2">
+                            <i class="fa-solid fa-microchip text-emerald-400"></i> Microscopic Wire Lattice View
+                        </h3>
+                        <span id="m2-collision-rate" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-amber-300">
+                            Collisions: Moderate
+                        </span>
+                    </div>
+
+                    <div class="relative w-full bg-slate-950 rounded-xl border border-slate-800 overflow-hidden" style="height: 290px;">
+                        <canvas id="canvas-mod2"></canvas>
+                        <div class="absolute bottom-3 left-3 bg-slate-900/90 backdrop-blur px-3 py-1.5 rounded-lg border border-slate-700 text-xs flex flex-wrap items-center gap-3">
+                            <span class="flex items-center gap-1.5"><span class="w-3.5 h-3.5 rounded-full bg-amber-500/80 inline-block"></span> Fixed Metal Ions</span>
+                            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sky-400 inline-block"></span> Drifting Electrons</span>
+                        </div>
+                    </div>
+
+                    <!-- Calculated Resistance Readout -->
+                    <div class="mt-4 bg-slate-950 border border-slate-800 rounded-xl p-4 flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <div class="text-xs text-slate-400 uppercase font-bold">Total Wire Resistance ($R$)</div>
+                            <div id="m2-res-output" class="font-mono-tech text-3xl font-extrabold text-emerald-400">2.00 Ω</div>
+                        </div>
+                        <div class="text-right font-mono-tech text-xs sm:text-sm text-slate-300 bg-slate-900 px-3 py-2 rounded-lg border border-slate-800">
+                            <div id="m2-formula-breakdown">R = 1.0 × (2.0 / 1.0) = 2.00 Ω</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Wire Builder Controls & Mission -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+                        <h3 class="font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-wrench text-emerald-400"></i> Wire Builder Parameters
+                        </h3>
+
+                        <!-- Material Selector -->
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-400 mb-2">1. Conductor Material ($\rho$)</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="setMaterial('silver', 0.5)" id="mat-silver" class="mat-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold text-slate-300 hover:bg-slate-700 transition">
+                                    Silver<br><span class="text-[10px] text-sky-400">$\rho = 0.5$ (Low)</span>
+                                </button>
+                                <button onclick="setMaterial('copper', 1.0)" id="mat-copper" class="mat-btn py-2 px-2 rounded-xl border-2 border-emerald-400 bg-emerald-500/10 text-xs font-bold text-emerald-300 transition">
+                                    Copper<br><span class="text-[10px] text-emerald-400">$\rho = 1.0$ (Med)</span>
+                                </button>
+                                <button onclick="setMaterial('nichrome', 4.0)" id="mat-nichrome" class="mat-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold text-slate-300 hover:bg-slate-700 transition">
+                                    Nichrome<br><span class="text-[10px] text-amber-400">$\rho = 4.0$ (High)</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Length Slider -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1">
+                                <span class="text-slate-300">2. Wire Length ($L$)</span>
+                                <span id="m2-len-val" class="font-mono-tech text-sky-400">2.0 m</span>
+                            </div>
+                            <input type="range" id="m2-len-slider" min="1" max="5" step="0.5" value="2" class="w-full" oninput="updateMod2Params()">
+                            <p class="text-[11px] text-slate-400 mt-0.5">$R \propto L$ (Longer wire = more collisions)</p>
+                        </div>
+
+                        <!-- Area Slider -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-1">
+                                <span class="text-slate-300">3. Cross-Sectional Area ($A$)</span>
+                                <span id="m2-area-val" class="font-mono-tech text-amber-400">1.0 mm²</span>
+                            </div>
+                            <input type="range" id="m2-area-slider" min="0.5" max="2.5" step="0.5" value="1" class="w-full" oninput="updateMod2Params()">
+                            <p class="text-[11px] text-slate-400 mt-0.5">$R \propto 1/A$ (Thicker wire = wider path for electrons)</p>
+                        </div>
+                    </div>
+
+                    <!-- Mission 2 -->
+                    <div id="mission-2-card" class="bg-gradient-to-br from-emerald-950 to-slate-900 border-2 border-emerald-500/50 rounded-2xl p-5 shadow-xl glow-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-crosshairs text-amber-400"></i> Mission 2 (+125 XP)
+                            </span>
+                            <span id="m2-status" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Active</span>
+                        </div>
+                        <p class="text-sm text-slate-200 font-medium">
+                            Engineer a heating coil! Adjust Material, Length ($L$), and Area ($A$) to achieve an exact resistance of <strong class="text-emerald-300 text-base">6.00 Ω</strong>.
+                        </p>
+                        <button onclick="checkMission2()" id="m2-verify-btn" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/30 transition">
+                            Test Coil Resistance
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 3: OHM'S LAW INTERACTIVE SANDBOX (V = I * R)                   -->
+        <!-- ===================================================================== -->
+        <section id="module-3" class="module-section hidden space-y-6">
+            <!-- Concept Header -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 mb-2">
+                            LEVEL 3 • GEORG SIMON OHM'S LAW
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Ohm's Law Sandbox ($V = I \cdot R$)</h2>
+                        <p class="text-slate-400 text-sm sm:text-base mt-1 max-w-3xl">
+                            At constant temperature, the current ($I$) flowing through a conductor is directly proportional to the potential difference ($V$) across its ends ($V \propto I$).
+                        </p>
+                    </div>
+                    <!-- Magic Ohm's Triangle -->
+                    <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex items-center gap-4 shrink-0">
+                        <svg width="76" height="66" viewBox="0 0 100 86" class="shrink-0">
+                            <polygon points="50,4 96,82 4,82" fill="#1e293b" stroke="#38bdf8" stroke-width="3"/>
+                            <line x1="27" y1="44" x2="73" y2="44" stroke="#38bdf8" stroke-width="2"/>
+                            <line x1="50" y1="44" x2="50" y2="82" stroke="#38bdf8" stroke-width="2"/>
+                            <text x="50" y="34" fill="#fbbf24" font-size="18" font-weight="bold" text-anchor="middle">V</text>
+                            <text x="33" y="71" fill="#38bdf8" font-size="18" font-weight="bold" text-anchor="middle">I</text>
+                            <text x="67" y="71" fill="#34d399" font-size="18" font-weight="bold" text-anchor="middle">R</text>
+                        </svg>
+                        <div class="text-xs font-mono-tech space-y-1">
+                            <div class="text-amber-400 font-bold">V = I × R</div>
+                            <div class="text-sky-400 font-bold">I = V / R</div>
+                            <div class="text-emerald-400 font-bold">R = V / I</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Interactive Circuit + V-I Graph -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Circuit Canvas -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl relative">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                            <h3 class="font-bold text-slate-200 flex items-center gap-2">
+                                <i class="fa-solid fa-diagram-project text-amber-400"></i> Live Laboratory Circuit
+                            </h3>
+                            <span id="fuse-indicator" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                <i class="fa-solid fa-shield-halved mr-1"></i> 4.0A Safety Fuse: OK
+                            </span>
+                        </div>
+
+                        <div class="relative w-full bg-slate-950 rounded-xl border border-slate-800 overflow-hidden" style="height: 270px;">
+                            <canvas id="canvas-mod3"></canvas>
+                            <!-- Blown Fuse Overlay -->
+                            <div id="fuse-blown-overlay" class="hidden absolute inset-0 bg-red-950/90 backdrop-blur-sm flex flex-col items-center justify-center p-6 text-center">
+                                <i class="fa-solid fa-triangle-exclamation text-5xl text-amber-400 mb-3 animate-bounce"></i>
+                                <h4 class="text-xl font-extrabold text-white">FUSE BLOWN! OVERCURRENT (> 4.0 A)</h4>
+                                <p class="text-sm text-red-200 mt-1 max-w-md">
+                                    Current surged above 4.0 A! High current creates excessive heat ($H = I^2Rt$). Lower Voltage or increase Resistance, then replace the fuse.
+                                </p>
+                                <button onclick="resetFuse()" class="mt-4 px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-lg transition">
+                                    <i class="fa-solid fa-plug-circle-check mr-1.5"></i> Replace Fuse
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Digital Multimeters -->
+                        <div class="grid grid-cols-3 gap-3 mt-4">
+                            <div class="bg-slate-950 p-3 rounded-xl border border-amber-500/30 text-center">
+                                <div class="text-[11px] uppercase font-bold text-amber-400">Voltmeter (Parallel)</div>
+                                <div id="m3-v-read" class="font-mono-tech text-xl sm:text-2xl font-extrabold text-white mt-0.5">6.0 V</div>
+                            </div>
+                            <div class="bg-slate-950 p-3 rounded-xl border border-sky-500/30 text-center">
+                                <div class="text-[11px] uppercase font-bold text-sky-400">Ammeter (Series)</div>
+                                <div id="m3-i-read" class="font-mono-tech text-xl sm:text-2xl font-extrabold text-white mt-0.5">1.50 A</div>
+                            </div>
+                            <div class="bg-slate-950 p-3 rounded-xl border border-emerald-500/30 text-center">
+                                <div class="text-[11px] uppercase font-bold text-emerald-400">Resistor Load</div>
+                                <div id="m3-r-read" class="font-mono-tech text-xl sm:text-2xl font-extrabold text-white mt-0.5">4.0 Ω</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Real-Time V-I Characteristic Graph -->
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-bold text-slate-200 text-sm sm:text-base flex items-center gap-2">
+                                <i class="fa-solid fa-chart-line text-sky-400"></i> Live V–I Graph (Slope = Resistance $R$)
+                            </h3>
+                            <button onclick="plotDataPoint()" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-bold transition">
+                                <i class="fa-solid fa-plus mr-1"></i> Plot Point
+                            </button>
+                        </div>
+                        <div class="relative w-full bg-slate-950 rounded-xl border border-slate-800" style="height: 200px;">
+                            <canvas id="canvas-vi-graph"></canvas>
+                        </div>
+                        <p class="text-xs text-slate-400 mt-2">
+                            Notice: A steeper straight line through the origin indicates a <strong class="text-emerald-300">higher resistance</strong> ($R = \Delta V / \Delta I$).
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Sliders & Mission 3 -->
+                <div class="lg:col-span-5 space-y-5">
+                    <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
+                        <h3 class="font-bold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-sliders text-sky-400"></i> Rheostat & Supply Controls
+                        </h3>
+
+                        <!-- Voltage Slider -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-amber-300">Battery Voltage ($V$)</span>
+                                <span id="m3-volt-val" class="font-mono-tech text-amber-400 bg-amber-500/10 px-2.5 py-0.5 rounded">6 V</span>
+                            </div>
+                            <input type="range" id="m3-volt-slider" min="1" max="24" step="1" value="6" class="w-full" oninput="updateMod3Params()">
+                            <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                                <span>1 V</span>
+                                <span>12 V</span>
+                                <span>24 V</span>
+                            </div>
+                        </div>
+
+                        <!-- Resistance Slider -->
+                        <div>
+                            <div class="flex justify-between text-sm font-bold mb-2">
+                                <span class="text-emerald-300">Variable Resistor ($R$)</span>
+                                <span id="m3-res-val" class="font-mono-tech text-emerald-400 bg-emerald-500/10 px-2.5 py-0.5 rounded">4 Ω</span>
+                            </div>
+                            <input type="range" id="m3-res-slider" min="1" max="20" step="1" value="4" class="w-full" oninput="updateMod3Params()">
+                            <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                                <span>1 $\Omega$</span>
+                                <span>10 $\Omega$</span>
+                                <span>20 $\Omega$</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-1">
+                            <div class="font-bold text-amber-300">Board Exam Tip:</div>
+                            <p>• An <strong class="text-sky-300">Ammeter</strong> has very low resistance and is always connected in <strong>series</strong>.</p>
+                            <p>• A <strong class="text-amber-300">Voltmeter</strong> has very high resistance and is always connected in <strong>parallel</strong>.</p>
+                        </div>
+                    </div>
+
+                    <!-- Mission 3 -->
+                    <div id="mission-3-card" class="bg-gradient-to-br from-amber-950/80 to-slate-900 border-2 border-amber-500/50 rounded-2xl p-5 shadow-xl glow-card">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-crosshairs text-amber-400"></i> Mission 3 (+125 XP)
+                            </span>
+                            <span id="m3-status" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Active</span>
+                        </div>
+                        <p class="text-sm text-slate-200 font-medium">
+                            Calibrate the Lamp! Achieve an exact safe current of <strong class="text-sky-300 text-base">2.50 A</strong> using a supply voltage of <strong class="text-amber-300 text-base">15 V</strong> without blowing the fuse.
+                        </p>
+                        <button onclick="checkMission3()" id="m3-verify-btn" class="mt-4 w-full py-2.5 px-4 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/30 transition">
+                            Verify Circuit Calibration
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- MODULE 4: BOSS BATTLE QUIZ & CERTIFICATE                              -->
+        <!-- ===================================================================== -->
+        <section id="module-4" class="module-section hidden space-y-6">
+            <div class="max-w-3xl mx-auto">
+                <!-- Boss Header -->
+                <div class="bg-gradient-to-r from-indigo-900 via-slate-900 to-purple-900 border border-indigo-500/40 rounded-2xl p-6 shadow-2xl mb-6 text-center">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-2">
+                        FINAL BOSS CHALLENGE • +150 XP
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">The Circuit Engineer's Gauntlet</h2>
+                    <p class="text-slate-300 text-sm mt-1">
+                        Solve 5 Class 10 Board-level conceptual & numerical challenges to earn your official Circuit Master Certificate!
+                    </p>
+                </div>
+
+                <!-- Quiz Card -->
+                <div id="quiz-container" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <span id="q-progress" class="text-xs font-bold uppercase tracking-wider text-sky-400">Question 1 of 5</span>
+                        <span id="q-score-pill" class="text-xs font-mono-tech font-bold px-3 py-1 rounded-full bg-slate-800 text-emerald-400">Score: 0 / 5</span>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden mb-6">
+                        <div id="q-bar" class="h-full bg-sky-400 transition-all duration-300" style="width: 20%"></div>
+                    </div>
+
+                    <h3 id="q-text" class="text-lg sm:text-xl font-bold text-white leading-snug mb-6">
+                        Loading question...
+                    </h3>
+
+                    <!-- Options List -->
+                    <div id="q-options" class="space-y-3"></div>
+
+                    <!-- Hint & Explanation Box -->
+                    <div id="q-feedback" class="hidden mt-5 p-4 rounded-xl border text-sm"></div>
+
+                    <!-- Action Buttons -->
+                    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="showQuizHint()" id="q-hint-btn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold border border-slate-700 transition">
+                            <i class="fa-solid fa-lightbulb mr-1.5"></i> Need a Hint?
+                        </button>
+                        <button onclick="nextQuestion()" id="q-next-btn" class="hidden px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-sky-500/20 transition">
+                            Next Challenge <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Completion / Certificate Generator -->
+                <div id="quiz-complete-card" class="hidden bg-slate-900 border-2 border-emerald-500/50 rounded-2xl p-8 text-center shadow-2xl space-y-5">
+                    <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto border border-emerald-500/40">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Gauntlet Completed!</h3>
+                    <p id="final-summary-text" class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto"></p>
+
+                    <div class="max-w-sm mx-auto pt-2">
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5 text-left">Enter Your Name for Certificate</label>
+                        <input type="text" id="student-name-input" placeholder="e.g., Aarav Sharma" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-sky-400 text-sm">
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="openCertificate()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-emerald-400 hover:opacity-95 text-slate-950 font-extrabold text-sm shadow-lg transition">
+                            <i class="fa-solid fa-certificate mr-2"></i> Generate Mastery Certificate
+                        </button>
+                        <button onclick="restartQuiz()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 transition">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Retake Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Formula Quick-Reference Modal -->
+    <div id="formula-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-extrabold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-square-root-variable text-sky-400"></i> Class 10 Electricity Cheat Sheet
+                </h3>
+                <button onclick="toggleFormulaSheet()" class="text-slate-400 hover:text-white text-lg">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-sm">
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex justify-between items-center">
+                    <div>
+                        <div class="font-bold text-sky-300">Quantization of Charge</div>
+                        <div class="text-xs text-slate-400">$e = 1.6 \times 10^{-19}\text{ C}$</div>
+                    </div>
+                    <span class="font-mono-tech font-bold text-base text-white">Q = n · e</span>
+                </div>
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex justify-between items-center">
+                    <div>
+                        <div class="font-bold text-sky-300">Electric Current</div>
+                        <div class="text-xs text-slate-400">SI Unit: Ampere (A)</div>
+                    </div>
+                    <span class="font-mono-tech font-bold text-base text-white">I = Q / t</span>
+                </div>
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex justify-between items-center">
+                    <div>
+                        <div class="font-bold text-amber-300">Potential Difference</div>
+                        <div class="text-xs text-slate-400">SI Unit: Volt (V)</div>
+                    </div>
+                    <span class="font-mono-tech font-bold text-base text-white">V = W / Q</span>
+                </div>
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex justify-between items-center">
+                    <div>
+                        <div class="font-bold text-emerald-300">Ohm's Law</div>
+                        <div class="text-xs text-slate-400">At constant temperature</div>
+                    </div>
+                    <span class="font-mono-tech font-bold text-base text-white">V = I · R</span>
+                </div>
+                <div class="bg-slate-950 p-3 rounded-xl border border-slate-800 flex justify-between items-center">
+                    <div>
+                        <div class="font-bold text-purple-300">Resistance & Resistivity</div>
+                        <div class="text-xs text-slate-400">$\rho$ in $\Omega\cdot\text{m}$</div>
+                    </div>
+                    <span class="font-mono-tech font-bold text-base text-white">R = ρ (L / A)</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate Modal -->
+    <div id="certificate-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white text-slate-900 rounded-2xl max-w-2xl w-full p-8 border-8 border-double border-indigo-600 shadow-2xl relative text-center space-y-4">
+            <div class="text-indigo-600 text-4xl"><i class="fa-solid fa-bolt"></i></div>
+            <div class="uppercase tracking-widest text-xs font-extrabold text-slate-500">Certificate of Achievement</div>
+            <h2 class="text-3xl font-extrabold text-slate-900">CIRCUIT QUEST MASTER</h2>
+            <p class="text-sm text-slate-600">This certifies that</p>
+            <div id="cert-student-name" class="text-2xl sm:text-3xl font-extrabold text-indigo-700 border-b-2 border-slate-300 inline-block px-8 pb-1">
+                Student Name
+            </div>
+            <p class="text-sm text-slate-700 max-w-md mx-auto leading-relaxed">
+                has successfully mastered <strong>Electric Current, Potential Difference, Resistance, and Ohm's Law</strong> in the Class 10 Interactive Physics Lab.
+            </p>
+            <div class="flex justify-center gap-6 pt-2 text-xs font-bold text-slate-600">
+                <div class="bg-slate-100 px-4 py-2 rounded-lg">Total XP: <span id="cert-xp" class="text-indigo-600">500</span></div>
+                <div class="bg-slate-100 px-4 py-2 rounded-lg">Rank: <span id="cert-rank" class="text-emerald-600">Circuit Master</span></div>
+                <div class="bg-slate-100 px-4 py-2 rounded-lg">Quiz Score: <span id="cert-score" class="text-amber-600">5/5</span></div>
+            </div>
+            <div class="pt-4 flex justify-center gap-3 no-print">
+                <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm transition">
+                    <i class="fa-solid fa-print mr-1.5"></i> Print / Save PDF
+                </button>
+                <button onclick="closeCertificate()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =========================================================================
+        // GLOBAL GAMIFICATION STATE
+        // =========================================================================
+        const gameState = {
+            xp: 0,
+            maxXp: 500,
+            completedMissions: { 1: false, 2: false, 3: false, 4: false },
+            activeTab: 1
+        };
+
+        function addXP(amount, reason) {
+            gameState.xp = Math.min(gameState.maxXp, gameState.xp + amount);
+            updateHUD();
+            showToast(`+${amount} XP: ${reason}`, 'success');
+        }
+
+        function updateHUD() {
+            document.getElementById('xp-text').textContent = `${gameState.xp} / ${gameState.maxXp}`;
+            const pct = (gameState.xp / gameState.maxXp) * 100;
+            document.getElementById('xp-bar').style.width = `${pct}%`;
+
+            const rankTitle = document.getElementById('rank-title');
+            const rankIcon = document.getElementById('rank-icon');
+            if (gameState.xp < 125) {
+                rankTitle.textContent = 'Novice Spark';
+                rankIcon.innerHTML = '<i class="fa-solid fa-seedling"></i>';
+            } else if (gameState.xp < 300) {
+                rankTitle.textContent = 'Apprentice Electrician';
+                rankIcon.innerHTML = '<i class="fa-solid fa-bolt"></i>';
+            } else if (gameState.xp < 450) {
+                rankTitle.textContent = 'Voltage Specialist';
+                rankIcon.innerHTML = '<i class="fa-solid fa-microchip"></i>';
+            } else {
+                rankTitle.textContent = 'Circuit Master';
+                rankIcon.innerHTML = '<i class="fa-solid fa-crown"></i>';
+            }
+        }
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const colors = {
+                success: 'bg-emerald-950/95 border-emerald-500 text-emerald-200',
+                error: 'bg-red-950/95 border-red-500 text-red-200',
+                info: 'bg-slate-900/95 border-sky-500 text-sky-200'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-red-400',
+                info: 'fa-circle-info text-sky-400'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl backdrop-blur-md text-xs sm:text-sm font-semibold flex items-center gap-2.5 transition-all duration-300 transform translate-y-2 opacity-0 ${colors[type]}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-base"></i><span>${message}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        function switchTab(tabNum) {
+            gameState.activeTab = tabNum;
+            document.querySelectorAll('.module-section').forEach(sec => sec.classList.add('hidden'));
+            document.getElementById(`module-${tabNum}`).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach((btn, idx) => {
+                const num = idx + 1;
+                if (num === tabNum) {
+                    btn.className = 'nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-sky-500 text-slate-950 shadow-md shadow-sky-500/20';
+                } else {
+                    btn.className = 'nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700';
+                }
+            });
+
+            resizeAllCanvases();
+        }
+
+        function toggleFormulaSheet() {
+            document.getElementById('formula-modal').classList.toggle('hidden');
+        }
+
+        // =========================================================================
+        // MODULE 1: CURRENT & POTENTIAL DIFFERENCE SIMULATION
+        // =========================================================================
+        const mod1 = {
+            voltage: 6,
+            resistance: 2, // Fixed 2 Ohm wire so I = V / 2
+            charge: 0,
+            time: 0,
+            electronView: true,
+            electrons: []
+        };
+
+        function initMod1Electrons() {
+            mod1.electrons = [];
+            for (let i = 0; i < 48; i++) {
+                mod1.electrons.push({
+                    x: Math.random(),
+                    y: 0.22 + Math.random() * 0.56,
+                    r: 4 + Math.random() * 1.5
+                });
+            }
+        }
+
+        function updateMod1Params() {
+            mod1.voltage = parseFloat(document.getElementById('m1-volt-slider').value);
+            document.getElementById('m1-volt-val').textContent = `${mod1.voltage} V`;
+            resetMod1Timer();
+        }
+
+        function resetMod1Timer() {
+            mod1.charge = 0;
+            mod1.time = 0;
+        }
+
+        function toggleFlowDirection() {
+            mod1.electronView = !mod1.electronView;
+            const btn = document.getElementById('dir-btn');
+            btn.innerHTML = mod1.electronView
+                ? '<i class="fa-solid fa-arrows-left-right mr-1"></i> View: Electron Flow (- to +)'
+                : '<i class="fa-solid fa-arrows-left-right mr-1"></i> View: Conventional Current (+ to -)';
+        }
+
+        function checkMission1() {
+            const current = mod1.voltage / mod1.resistance;
+            if (Math.abs(current - 5.0) < 0.05) {
+                if (!gameState.completedMissions[1]) {
+                    gameState.completedMissions[1] = true;
+                    addXP(100, 'Beacon Powered at 5.0 A (20C in 4s)!');
+                    document.getElementById('m1-status').textContent = 'Completed';
+                    document.getElementById('m1-status').className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
+                    document.getElementById('badge-1').classList.remove('hidden');
+                } else {
+                    showToast('Mission 1 already completed! Try Level 2.', 'info');
+                }
+            } else {
+                showToast(`Current is ${current.toFixed(1)} A. We need 5.0 A (20 C / 4 s). Adjust Voltage!`, 'error');
+                document.getElementById('mission-1-card').classList.add('shake-anim');
+                setTimeout(() => document.getElementById('mission-1-card').classList.remove('shake-anim'), 600);
+            }
+        }
+
+        function drawMod1(dt) {
+            const canvas = document.getElementById('canvas-mod1');
+            if (!canvas || gameState.activeTab !== 1) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+
+            const current = mod1.voltage / mod1.resistance;
+            if (mod1.voltage > 0) {
+                mod1.time += dt;
+                mod1.charge = current * mod1.time;
+            }
+
+            document.getElementById('m1-charge').textContent = `${mod1.charge.toFixed(1)} C`;
+            document.getElementById('m1-time').textContent = `${mod1.time.toFixed(1)} s`;
+            document.getElementById('m1-current').textContent = `${current.toFixed(2)} A`;
+
+            // Draw Conductor Cylinder
+            const pipeTop = h * 0.2;
+            const pipeHeight = h * 0.6;
+            const grad = ctx.createLinearGradient(0, pipeTop, 0, pipeTop + pipeHeight);
+            grad.addColorStop(0, '#1e293b');
+            grad.addColorStop(0.5, '#0f172a');
+            grad.addColorStop(1, '#1e293b');
+
+            ctx.fillStyle = grad;
+            ctx.fillRect(40, pipeTop, w - 80, pipeHeight);
+            ctx.strokeStyle = '#334155';
+            ctx.lineWidth = 3;
+            ctx.strokeRect(40, pipeTop, w - 80, pipeHeight);
+
+            // Terminals (+ and -)
+            // Left Terminal (- in electron view, + in conventional)
+            ctx.fillStyle = mod1.electronView ? '#38bdf8' : '#f87171';
+            ctx.fillRect(10, pipeTop + 10, 30, pipeHeight - 20);
+            ctx.fillStyle = '#0f172a';
+            ctx.font = 'bold 18px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText(mod1.electronView ? '−' : '+', 25, h / 2 + 6);
+
+            // Right Terminal
+            ctx.fillStyle = mod1.electronView ? '#f87171' : '#38bdf8';
+            ctx.fillRect(w - 40, pipeTop + 10, 30, pipeHeight - 20);
+            ctx.fillStyle = '#0f172a';
+            ctx.fillText(mod1.electronView ? '+' : '−', w - 25, h / 2 + 6);
+
+            // Cross-section sensor plane in center
+            const sensorX = w * 0.5;
+            ctx.fillStyle = 'rgba(251, 191, 36, 0.15)';
+            ctx.fillRect(sensorX - 8, pipeTop, 16, pipeHeight);
+            ctx.strokeStyle = '#fbbf24';
+            ctx.setLineDash([5, 5]);
+            ctx.beginPath();
+            ctx.moveTo(sensorX, pipeTop);
+            ctx.lineTo(sensorX, pipeTop + pipeHeight);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Update & Draw Particles
+            const speed = current * 0.045;
+            mod1.electrons.forEach(p => {
+                p.x += speed * dt;
+                if (p.x > 1) p.x -= 1;
+
+                const px = 48 + p.x * (w - 96);
+                const py = h * p.y;
+
+                ctx.beginPath();
+                ctx.arc(px, py, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = mod1.electronView ? '#38bdf8' : '#fbbf24';
+                ctx.shadowBlur = 8;
+                ctx.shadowColor = mod1.electronView ? '#38bdf8' : '#fbbf24';
+                ctx.fill();
+                ctx.shadowBlur = 0;
+
+                // Minus or Plus sign inside particle
+                ctx.fillStyle = '#0f172a';
+                ctx.font = 'bold 9px monospace';
+                ctx.fillText(mod1.electronView ? '-' : '+', px, py + 3);
+            });
+
+            // Direction Arrow Header
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = '600 12px Inter';
+            ctx.fillText(
+                mod1.voltage === 0
+                    ? '0 V: Random thermal jitter only (Net Current = 0 A)'
+                    : (mod1.electronView ? 'Electrons drift from Negative (−) to Positive (+) terminal →' : 'Conventional Current flows from Positive (+) to Negative (−) →'),
+                w / 2,
+                pipeTop - 14
+            );
+        }
+
+        // =========================================================================
+        // MODULE 2: RESISTANCE & FACTORS LAB
+        // =========================================================================
+        const mod2 = {
+            material: 'copper',
+            rho: 1.0,
+            length: 2.0,
+            area: 1.0,
+            particles: []
+        };
+
+        function initMod2Particles() {
+            mod2.particles = [];
+            for (let i = 0; i < 32; i++) {
+                mod2.particles.push({
+                    x: Math.random(),
+                    y: (Math.random() - 0.5) * 0.75,
+                    vx: 1,
+                    vy: (Math.random() - 0.5) * 0.4
+                });
+            }
+        }
+
+        function setMaterial(name, rhoVal) {
+            mod2.material = name;
+            mod2.rho = rhoVal;
+            document.querySelectorAll('.mat-btn').forEach(btn => {
+                btn.className = 'mat-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-800 text-xs font-bold text-slate-300 hover:bg-slate-700 transition';
+            });
+            const activeBtn = document.getElementById(`mat-${name}`);
+            activeBtn.className = 'mat-btn py-2 px-2 rounded-xl border-2 border-emerald-400 bg-emerald-500/10 text-xs font-bold text-emerald-300 transition';
+            updateMod2Params();
+        }
+
+        function updateMod2Params() {
+            mod2.length = parseFloat(document.getElementById('m2-len-slider').value);
+            mod2.area = parseFloat(document.getElementById('m2-area-slider').value);
+
+            document.getElementById('m2-len-val').textContent = `${mod2.length.toFixed(1)} m`;
+            document.getElementById('m2-area-val').textContent = `${mod2.area.toFixed(1)} mm²`;
+
+            const R = mod2.rho * (mod2.length / mod2.area);
+            document.getElementById('m2-res-output').textContent = `${R.toFixed(2)} Ω`;
+            document.getElementById('m2-formula-breakdown').textContent =
+                `R = ${mod2.rho.toFixed(1)} × (${mod2.length.toFixed(1)} / ${mod2.area.toFixed(1)}) = ${R.toFixed(2)} Ω`;
+
+            const colBadge = document.getElementById('m2-collision-rate');
+            if (R < 1.5) {
+                colBadge.textContent = 'Collisions: Very Low (Smooth Flow)';
+                colBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300';
+            } else if (R <= 5.0) {
+                colBadge.textContent = 'Collisions: Moderate';
+                colBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300';
+            } else {
+                colBadge.textContent = 'Collisions: High (High Heating)';
+                colBadge.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-red-500/20 text-red-300';
+            }
+        }
+
+        function checkMission2() {
+            const R = mod2.rho * (mod2.length / mod2.area);
+            if (Math.abs(R - 6.0) < 0.05) {
+                if (!gameState.completedMissions[2]) {
+                    gameState.completedMissions[2] = true;
+                    addXP(125, 'Exact 6.00 Ω Heating Coil Engineered!');
+                    document.getElementById('m2-status').textContent = 'Completed';
+                    document.getElementById('m2-status').className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
+                    document.getElementById('badge-2').classList.remove('hidden');
+                } else {
+                    showToast('Mission 2 already completed! Try Ohm’s Law Sandbox.', 'info');
+                }
+            } else {
+                showToast(`Current Resistance is ${R.toFixed(2)} Ω. Target is 6.00 Ω!`, 'error');
+                document.getElementById('mission-2-card').classList.add('shake-anim');
+                setTimeout(() => document.getElementById('mission-2-card').classList.remove('shake-anim'), 600);
+            }
+        }
+
+        function drawMod2(dt) {
+            const canvas = document.getElementById('canvas-mod2');
+            if (!canvas || gameState.activeTab !== 2) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Visual dimensions scaled by Length and Area
+            const maxWireW = w - 60;
+            const wireW = (mod2.length / 5) * (maxWireW - 140) + 140;
+            const wireH = 44 + (mod2.area / 2.5) * 130;
+            const startX = (w - wireW) / 2;
+            const startY = (h - wireH) / 2;
+
+            // Wire Body
+            const matColors = {
+                silver: '#334155',
+                copper: '#451a03',
+                nichrome: '#3f1d2e'
+            };
+            ctx.fillStyle = matColors[mod2.material] || '#1e293b';
+            ctx.fillRect(startX, startY, wireW, wireH);
+            ctx.strokeStyle = mod2.material === 'copper' ? '#d97706' : (mod2.material === 'silver' ? '#94a3b8' : '#f43f5e');
+            ctx.lineWidth = 3;
+            ctx.strokeRect(startX, startY, wireW, wireH);
+
+            // Fixed Lattice Atoms (Density increases with rho)
+            const cols = Math.floor(mod2.length * (mod2.rho === 4.0 ? 4.5 : (mod2.rho === 1.0 ? 3 : 2)));
+            const rows = Math.max(2, Math.floor(mod2.area * 2.2));
+            for (let c = 0; c < cols; c++) {
+                for (let r = 0; r < rows; r++) {
+                    const ax = startX + ((c + 0.5) / cols) * wireW;
+                    const ay = startY + ((r + 0.5) / rows) * wireH;
+                    ctx.beginPath();
+                    ctx.arc(ax, ay, 5.5, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(245, 158, 11, 0.75)';
+                    ctx.fill();
+                }
+            }
+
+            // Drifting Electrons
+            const R = mod2.rho * (mod2.length / mod2.area);
+            const driftSpeed = Math.max(0.06, 0.45 / Math.sqrt(R));
+
+            mod2.particles.forEach(p => {
+                p.x += driftSpeed * dt;
+                p.y += p.vy * dt * (R * 0.4);
+                if (Math.abs(p.y) > 0.42) p.vy *= -1;
+                if (p.x > 1) p.x -= 1;
+
+                const px = startX + 8 + p.x * (wireW - 16);
+                const py = h / 2 + p.y * (wireH - 14);
+
+                ctx.beginPath();
+                ctx.arc(px, py, 3.5, 0, Math.PI * 2);
+                ctx.fillStyle = '#38bdf8';
+                ctx.fill();
+            });
+
+            // Dimension Labels
+            ctx.fillStyle = '#cbd5e1';
+            ctx.font = 'bold 12px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText(`Length L = ${mod2.length.toFixed(1)} m`, w / 2, startY - 12);
+            ctx.fillText(`Area A = ${mod2.area.toFixed(1)} mm²`, w / 2, startY + wireH + 22);
+        }
+
+        // =========================================================================
+        // MODULE 3: OHM'S LAW SANDBOX & V-I GRAPH
+        // =========================================================================
+        const mod3 = {
+            voltage: 6,
+            resistance: 4,
+            fuseBlown: false,
+            phase: 0,
+            plottedPoints: [{ v: 0, i: 0 }, { v: 6, i: 1.5 }]
+        };
+
+        function updateMod3Params() {
+            mod3.voltage = parseFloat(document.getElementById('m3-volt-slider').value);
+            mod3.resistance = parseFloat(document.getElementById('m3-res-slider').value);
+
+            document.getElementById('m3-volt-val').textContent = `${mod3.voltage} V`;
+            document.getElementById('m3-res-val').textContent = `${mod3.resistance} Ω`;
+
+            const current = mod3.voltage / mod3.resistance;
+
+            if (current > 4.0 && !mod3.fuseBlown) {
+                mod3.fuseBlown = true;
+                document.getElementById('fuse-blown-overlay').classList.remove('hidden');
+                const ind = document.getElementById('fuse-indicator');
+                ind.className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-500/20 text-red-300 border border-red-500/40';
+                ind.innerHTML = '<i class="fa-solid fa-fire mr-1"></i> FUSE BLOWN!';
+                showToast('Safety Fuse Blown! Current exceeded 4.0 A.', 'error');
+            }
+
+            if (mod3.fuseBlown) {
+                document.getElementById('m3-v-read').textContent = `${mod3.voltage.toFixed(1)} V`;
+                document.getElementById('m3-i-read').textContent = `0.00 A`;
+                document.getElementById('m3-r-read').textContent = `${mod3.resistance.toFixed(1)} Ω`;
+            } else {
+                document.getElementById('m3-v-read').textContent = `${mod3.voltage.toFixed(1)} V`;
+                document.getElementById('m3-i-read').textContent = `${current.toFixed(2)} A`;
+                document.getElementById('m3-r-read').textContent = `${mod3.resistance.toFixed(1)} Ω`;
+            }
+
+            drawVIGraph();
+        }
+
+        function resetFuse() {
+            const current = mod3.voltage / mod3.resistance;
+            if (current > 4.0) {
+                // Auto-adjust to safe voltage so user isn't stuck
+                mod3.voltage = Math.floor(4 * mod3.resistance);
+                document.getElementById('m3-volt-slider').value = mod3.voltage;
+            }
+            mod3.fuseBlown = false;
+            document.getElementById('fuse-blown-overlay').classList.add('hidden');
+            const ind = document.getElementById('fuse-indicator');
+            ind.className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            ind.innerHTML = '<i class="fa-solid fa-shield-halved mr-1"></i> 4.0A Safety Fuse: OK';
+            updateMod3Params();
+            showToast('Fuse replaced! Circuit operational.', 'success');
+        }
+
+        function plotDataPoint() {
+            if (mod3.fuseBlown) {
+                showToast('Cannot plot while fuse is blown!', 'error');
+                return;
+            }
+            const current = mod3.voltage / mod3.resistance;
+            mod3.plottedPoints.push({ v: mod3.voltage, i: current });
+            if (mod3.plottedPoints.length > 12) mod3.plottedPoints.shift();
+            drawVIGraph();
+            showToast(`Plotted (${current.toFixed(2)} A, ${mod3.voltage} V) on graph`, 'info');
+        }
+
+        function checkMission3() {
+            if (mod3.fuseBlown) {
+                showToast('Replace the blown fuse first!', 'error');
+                return;
+            }
+            const current = mod3.voltage / mod3.resistance;
+            if (mod3.voltage === 15 && Math.abs(current - 2.5) < 0.02) {
+                if (!gameState.completedMissions[3]) {
+                    gameState.completedMissions[3] = true;
+                    addXP(125, 'Ohm’s Law Calibrated (15V / 6Ω = 2.5A)!');
+                    document.getElementById('m3-status').textContent = 'Completed';
+                    document.getElementById('m3-status').className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
+                    document.getElementById('badge-3').classList.remove('hidden');
+                } else {
+                    showToast('Mission 3 already completed! Ready for Boss Battle.', 'info');
+                }
+            } else {
+                showToast(`Need V = 15 V and I = 2.50 A (Hint: Set R = 6 Ω).`, 'error');
+                document.getElementById('mission-3-card').classList.add('shake-anim');
+                setTimeout(() => document.getElementById('mission-3-card').classList.remove('shake-anim'), 600);
+            }
+        }
+
+        function drawMod3(dt) {
+            const canvas = document.getElementById('canvas-mod3');
+            if (!canvas || gameState.activeTab !== 3) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+
+            const current = mod3.fuseBlown ? 0 : (mod3.voltage / mod3.resistance);
+            mod3.phase = (mod3.phase + current * dt * 45) % 24;
+
+            // Circuit Loop Coordinates
+            const left = 70, right = w - 70, top = 48, bottom = h - 48;
+
+            // Main Circuit Wire
+            ctx.strokeStyle = '#475569';
+            ctx.lineWidth = 6;
+            ctx.strokeRect(left, top, right - left, bottom - top);
+
+            // Animated Current Dots along loop
+            if (current > 0) {
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 3;
+                ctx.setLineDash([6, 18]);
+                ctx.lineDashOffset = -mod3.phase;
+                ctx.strokeRect(left, top, right - left, bottom - top);
+                ctx.setLineDash([]);
+            }
+
+            // 1. Battery on Left Branch
+            const midY = (top + bottom) / 2;
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(left - 18, midY - 26, 36, 52);
+            // Long + line
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 4;
+            ctx.beginPath();
+            ctx.moveTo(left - 16, midY - 10);
+            ctx.lineTo(left + 16, midY - 10);
+            ctx.stroke();
+            // Short - line
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 6;
+            ctx.beginPath();
+            ctx.moveTo(left - 9, midY + 10);
+            ctx.lineTo(left + 9, midY + 10);
+            ctx.stroke();
+
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 12px Inter';
+            ctx.textAlign = 'right';
+            ctx.fillText(`${mod3.voltage}V`, left - 24, midY + 4);
+
+            // 2. Ammeter on Top Branch
+            const amX = left + (right - left) * 0.35;
+            ctx.beginPath();
+            ctx.arc(amX, top, 20, 0, Math.PI * 2);
+            ctx.fillStyle = '#0f172a';
+            ctx.fill();
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 3;
+            ctx.stroke();
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = 'bold 14px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText('A', amX, top + 5);
+
+            // 3. Glowing Bulb / Load on Right Branch
+            const bulbY = midY;
+            const brightness = Math.min(1, current / 3.5);
+            if (brightness > 0) {
+                const glow = ctx.createRadialGradient(right, bulbY, 4, right, bulbY, 48 * brightness + 10);
+                glow.addColorStop(0, `rgba(250, 204, 21, ${0.85 * brightness})`);
+                glow.addColorStop(1, 'rgba(250, 204, 21, 0)');
+                ctx.fillStyle = glow;
+                ctx.beginPath();
+                ctx.arc(right, bulbY, 48 * brightness + 10, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.beginPath();
+            ctx.arc(right, bulbY, 20, 0, Math.PI * 2);
+            ctx.fillStyle = brightness > 0.05 ? `rgba(253, 224, 71, ${0.25 + brightness * 0.75})` : '#1e293b';
+            ctx.fill();
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+
+            // 4. Zigzag Resistor on Bottom Branch
+            const resCenterX = (left + right) / 2;
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(resCenterX - 42, bottom - 14, 84, 28);
+            ctx.strokeStyle = '#34d399';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(resCenterX - 42, bottom);
+            const zigPts = [-30, -18, -6, 6, 18, 30];
+            zigPts.forEach((zx, idx) => {
+                ctx.lineTo(resCenterX + zx, bottom + (idx % 2 === 0 ? -10 : 10));
+            });
+            ctx.lineTo(resCenterX + 42, bottom);
+            ctx.stroke();
+
+            // Parallel Voltmeter across Resistor
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 1.5;
+            ctx.setLineDash([3, 3]);
+            ctx.strokeRect(resCenterX - 48, bottom - 36, 96, 36);
+            ctx.setLineDash([]);
+            ctx.beginPath();
+            ctx.arc(resCenterX, bottom - 36, 14, 0, Math.PI * 2);
+            ctx.fillStyle = '#0f172a';
+            ctx.fill();
+            ctx.strokeStyle = '#fbbf24';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.fillStyle = '#fbbf24';
+            ctx.font = 'bold 11px Inter';
+            ctx.fillText('V', resCenterX, bottom - 32);
+
+            ctx.fillStyle = '#34d399';
+            ctx.font = 'bold 12px Inter';
+            ctx.fillText(`R = ${mod3.resistance} Ω`, resCenterX, bottom + 26);
+        }
+
+        function drawVIGraph() {
+            const canvas = document.getElementById('canvas-vi-graph');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+
+            const padL = 48, padR = 20, padT = 18, padB = 32;
+            const gW = w - padL - padR;
+            const gH = h - padT - padB;
+
+            // Grid Lines
+            ctx.strokeStyle = '#1e293b';
+            ctx.lineWidth = 1;
+            for (let i = 0; i <= 4; i++) {
+                const y = padT + (gH * i) / 4;
+                ctx.beginPath();
+                ctx.moveTo(padL, y);
+                ctx.lineTo(w - padR, y);
+                ctx.stroke();
+
+                const x = padL + (gW * i) / 4;
+                ctx.beginPath();
+                ctx.moveTo(x, padT);
+                ctx.lineTo(x, h - padB);
+                ctx.stroke();
+            }
+
+            // Axes
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.moveTo(padL, padT);
+            ctx.lineTo(padL, h - padB);
+            ctx.lineTo(w - padR, h - padB);
+            ctx.stroke();
+
+            // Labels
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = 'bold 11px Inter';
+            ctx.textAlign = 'center';
+            ctx.fillText('Current I (Amperes) → [0 to 4 A]', padL + gW / 2, h - 8);
+            ctx.save();
+            ctx.translate(14, padT + gH / 2);
+            ctx.rotate(-Math.PI / 2);
+            ctx.fillText('Voltage V (Volts)', 0, 0);
+            ctx.restore();
+
+            // Theoretical Ohm's Law Line for current R (V = I * R)
+            // Max X = 4A, Max Y = 24V
+            ctx.strokeStyle = '#34d399';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.moveTo(padL, h - padB);
+            const maxI = 4.0;
+            const vAtMaxI = maxI * mod3.resistance;
+            let endI = maxI, endV = vAtMaxI;
+            if (vAtMaxI > 24) {
+                endV = 24;
+                endI = 24 / mod3.resistance;
+            }
+            const endX = padL + (endI / 4.0) * gW;
+            const endY = (h - padB) - (endV / 24.0) * gH;
+            ctx.lineTo(endX, endY);
+            ctx.stroke();
+
+            // Plotted User Points
+            mod3.plottedPoints.forEach(pt => {
+                if (pt.i <= 4.0 && pt.v <= 24.0) {
+                    const px = padL + (pt.i / 4.0) * gW;
+                    const py = (h - padB) - (pt.v / 24.0) * gH;
+                    ctx.beginPath();
+                    ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+                    ctx.fillStyle = '#38bdf8';
+                    ctx.fill();
+                }
+            });
+
+            // Live Operating Point
+            const curI = mod3.fuseBlown ? 0 : mod3.voltage / mod3.resistance;
+            if (curI <= 4.0) {
+                const cx = padL + (curI / 4.0) * gW;
+                const cy = (h - padB) - (mod3.voltage / 24.0) * gH;
+                ctx.beginPath();
+                ctx.arc(cx, cy, 6, 0, Math.PI * 2);
+                ctx.fillStyle = '#fbbf24';
+                ctx.fill();
+                ctx.strokeStyle = '#ffffff';
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+            }
+        }
+
+        // =========================================================================
+        // MODULE 4: BOSS BATTLE QUIZ ENGINE
+        // =========================================================================
+        const quizQuestions = [
+            {
+                q: "A current of 0.5 A is drawn by a filament of an electric bulb for 10 minutes. Find the amount of electric charge that flows through the circuit.",
+                options: ["5 C", "300 C", "30 C", "500 C"],
+                correct: 1,
+                hint: "Convert time into seconds first: t = 10 × 60 = 600 s. Then use Q = I × t.",
+                explanation: "Correct! Time t = 10 min = 600 s. Charge Q = I × t = 0.5 A × 600 s = 300 Coulombs."
+            },
+            {
+                q: "How much work is done in moving a charge of 2 C across two points having a potential difference of 12 V?",
+                options: ["6 J", "14 J", "24 J", "0.16 J"],
+                correct: 2,
+                hint: "Recall the definition of Potential Difference: V = W / Q.",
+                explanation: "Spot on! Work Done W = V × Q = 12 V × 2 C = 24 Joules."
+            },
+            {
+                q: "A cylindrical copper wire of length L and cross-sectional area A has resistance R. If it is stretched so its length becomes 2L (and area becomes A/2), what is its new resistance?",
+                options: ["R", "2R", "4R", "R/2"],
+                correct: 2,
+                hint: "Use R' = ρ(L'/A'). Substitute L' = 2L and A' = A/2.",
+                explanation: "Brilliant! R' = ρ(2L / (A/2)) = 4 × ρ(L/A) = 4R. Stretching doubles length and halves area, quadrupling resistance!"
+            },
+            {
+                q: "According to Ohm's Law, what happens to the current through a fixed resistor if the potential difference across its ends is halved?",
+                options: ["Current doubles", "Current is halved", "Current remains unchanged", "Current becomes four times"],
+                correct: 1,
+                hint: "At constant resistance R, current I is directly proportional to voltage V (I = V/R).",
+                explanation: "Correct! Since I ∝ V at constant temperature and resistance, halving V directly halves the current I."
+            },
+            {
+                q: "Which pair of instruments and connections is ALWAYS used to verify Ohm's Law in a Class 10 physics lab?",
+                options: [
+                    "Ammeter in parallel, Voltmeter in series",
+                    "Ammeter in series, Voltmeter in parallel",
+                    "Both Ammeter and Voltmeter in series",
+                    "Both Ammeter and Voltmeter in parallel"
+                ],
+                correct: 1,
+                hint: "An ammeter measures flow through a path; a voltmeter measures potential difference across two ends.",
+                explanation: "Masterful! Low-resistance Ammeter goes in series to measure full current, while high-resistance Voltmeter goes in parallel across the resistor."
+            }
+        ];
+
+        let qIdx = 0;
+        let qScore = 0;
+        let qAnswered = false;
+
+        function renderQuestion() {
+            qAnswered = false;
+            const item = quizQuestions[qIdx];
+            document.getElementById('q-progress').textContent = `Question ${qIdx + 1} of ${quizQuestions.length}`;
+            document.getElementById('q-bar').style.width = `${((qIdx + 1) / quizQuestions.length) * 100}%`;
+            document.getElementById('q-text').textContent = item.q;
+            document.getElementById('q-feedback').classList.add('hidden');
+            document.getElementById('q-next-btn').classList.add('hidden');
+
+            const optContainer = document.getElementById('q-options');
+            optContainer.innerHTML = '';
+
+            item.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-200 font-medium text-sm sm:text-base transition flex items-center gap-3';
+                btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-slate-800 text-sky-400 font-bold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + i)}</span><span>${opt}</span>`;
+                btn.onclick = () => selectAnswer(i, btn);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function showQuizHint() {
+            const fb = document.getElementById('q-feedback');
+            fb.className = 'mt-5 p-4 rounded-xl border border-amber-500/40 bg-amber-950/40 text-amber-200 text-sm';
+            fb.innerHTML = `<i class="fa-solid fa-lightbulb text-amber-400 mr-1.5"></i> <strong>Hint:</strong> ${quizQuestions[qIdx].hint}`;
+            fb.classList.remove('hidden');
+        }
+
+        function selectAnswer(selectedIdx, btnEl) {
+            if (qAnswered) return;
+            qAnswered = true;
+
+            const item = quizQuestions[qIdx];
+            const allBtns = document.getElementById('q-options').children;
+            const fb = document.getElementById('q-feedback');
+
+            if (selectedIdx === item.correct) {
+                qScore++;
+                btnEl.className = 'w-full text-left p-4 rounded-xl bg-emerald-950/70 border-2 border-emerald-400 text-emerald-200 font-bold text-sm sm:text-base flex items-center gap-3';
+                fb.className = 'mt-5 p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/50 text-emerald-200 text-sm';
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> ${item.explanation}`;
+            } else {
+                btnEl.className = 'w-full text-left p-4 rounded-xl bg-red-950/70 border-2 border-red-500 text-red-200 font-bold text-sm sm:text-base flex items-center gap-3';
+                allBtns[item.correct].className = 'w-full text-left p-4 rounded-xl bg-emerald-950/60 border border-emerald-400 text-emerald-200 font-bold text-sm sm:text-base flex items-center gap-3';
+                fb.className = 'mt-5 p-4 rounded-xl border border-red-500/40 bg-red-950/50 text-red-200 text-sm';
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-red-400 mr-1.5"></i> ${item.explanation}`;
+            }
+
+            document.getElementById('q-score-pill').textContent = `Score: ${qScore} / 5`;
+            fb.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('q-next-btn');
+            nextBtn.innerHTML = qIdx === quizQuestions.length - 1
+                ? 'Finish Gauntlet <i class="fa-solid fa-flag-checkered ml-1.5"></i>'
+                : 'Next Challenge <i class="fa-solid fa-arrow-right ml-1.5"></i>';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (qIdx < quizQuestions.length - 1) {
+                qIdx++;
+                renderQuestion();
+            } else {
+                document.getElementById('quiz-container').classList.add('hidden');
+                document.getElementById('quiz-complete-card').classList.remove('hidden');
+                document.getElementById('final-summary-text').textContent =
+                    `You scored ${qScore} out of ${quizQuestions.length} in the Boss Battle!`;
+
+                if (!gameState.completedMissions[4]) {
+                    gameState.completedMissions[4] = true;
+                    const earned = qScore * 30;
+                    if (earned > 0) addXP(earned, `Boss Battle Completed (${qScore}/5)!`);
+                    document.getElementById('badge-4').classList.remove('hidden');
+                }
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            qScore = 0;
+            document.getElementById('q-score-pill').textContent = 'Score: 0 / 5';
+            document.getElementById('quiz-complete-card').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderQuestion();
+        }
+
+        function openCertificate() {
+            const nameVal = document.getElementById('student-name-input').value.trim() || 'Class 10 Physicist';
+            document.getElementById('cert-student-name').textContent = nameVal;
+            document.getElementById('cert-xp').textContent = `${gameState.xp} XP`;
+            document.getElementById('cert-rank').textContent = document.getElementById('rank-title').textContent;
+            document.getElementById('cert-score').textContent = `${qScore} / 5`;
+            document.getElementById('certificate-modal').classList.remove('hidden');
+        }
+
+        function closeCertificate() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+        }
+
+        // =========================================================================
+        // RESPONSIVE CANVAS RESIZING & MAIN ANIMATION LOOP
+        // =========================================================================
+        function resizeAllCanvases() {
+            const ids = ['canvas-mod1', 'canvas-mod2', 'canvas-mod3', 'canvas-vi-graph'];
+            ids.forEach(id => {
+                const c = document.getElementById(id);
+                if (c && c.parentElement) {
+                    const rect = c.parentElement.getBoundingClientRect();
+                    if (rect.width > 0 && rect.height > 0) {
+                        c.width = rect.width;
+                        c.height = rect.height;
+                    }
+                }
+            });
+            drawVIGraph();
+        }
+
+        let lastTimestamp = 0;
+        function mainLoop(timestamp) {
+            if (!lastTimestamp) lastTimestamp = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastTimestamp) / 1000);
+            lastTimestamp = timestamp;
+
+            drawMod1(dt);
+            drawMod2(dt);
+            drawMod3(dt);
+
+            requestAnimationFrame(mainLoop);
+        }
+
+        window.addEventListener('resize', resizeAllCanvases);
+
+        window.onload = function () {
+            initMod1Electrons();
+            initMod2Particles();
+            updateMod1Params();
+            updateMod2Params();
+            updateMod3Params();
+            renderQuestion();
+            resizeAllCanvases();
+            requestAnimationFrame(mainLoop);
+        };
+    </script>
+</body>
+</html>
