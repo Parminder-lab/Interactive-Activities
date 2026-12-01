@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Algebra Arena: Class 8 Polynomial Quest</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #090d16;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .font-math {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom Range Slider */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 22px;
+            width: 22px;
+            border-radius: 50%;
+            background: #a855f7;
+            cursor: pointer;
+            margin-top: -8px;
+            box-shadow: 0 0 12px rgba(168, 85, 247, 0.8);
+            border: 2px solid #ffffff;
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #1e293b;
+            border-radius: 999px;
+        }
+        /* Animations */
+        @keyframes popIn {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .pop-in {
+            animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .shake-anim {
+            animation: shake 0.3s ease-in-out 2;
+        }
+        @keyframes floatGlow {
+            0%, 100% { box-shadow: 0 0 18px rgba(168, 85, 247, 0.25); }
+            50% { box-shadow: 0 0 30px rgba(236, 72, 153, 0.45); }
+        }
+        .glow-panel {
+            animation: floatGlow 3.5s infinite;
+        }
+        /* Print Styles for Certificate */
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-modal, #certificate-modal * { visibility: visible; }
+            #certificate-modal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-fuchsia-500 selection:text-white">
+
+    <!-- ===================================================================== -->
+    <!-- GAMIFIED STUDENT HUD HEADER                                           -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-fuchsia-500 via-purple-600 to-indigo-600 flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-purple-500/30">
+                    <span class="font-math">x²</span>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-lg sm:text-xl tracking-tight bg-gradient-to-r from-fuchsia-300 via-purple-200 to-sky-300 bg-clip-text text-transparent">
+                        ALGEBRA ARENA
+                    </h1>
+                    <p class="text-xs text-slate-400 font-medium">NCERT Class 8 • Expressions & Polynomials</p>
+                </div>
+            </div>
+
+            <!-- Rank & XP Progress HUD -->
+            <div class="flex items-center gap-3 sm:gap-4 bg-slate-800/90 px-3.5 py-2 rounded-2xl border border-slate-700/80">
+                <div class="flex items-center gap-2">
+                    <span id="rank-icon" class="text-amber-400 text-lg"><i class="fa-solid fa-compass"></i></span>
+                    <div>
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Student Rank</div>
+                        <div id="rank-title" class="text-xs sm:text-sm font-extrabold text-amber-300">Algebra Apprentice</div>
+                    </div>
+                </div>
+                <div class="h-8 w-[1px] bg-slate-700"></div>
+                <div class="w-24 sm:w-36">
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                        <span class="text-fuchsia-400">XP</span>
+                        <span id="xp-text" class="font-math text-slate-200">0 / 500</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-700">
+                        <div id="xp-bar" class="h-full bg-gradient-to-r from-fuchsia-500 via-purple-500 to-sky-400 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+                <button onclick="toggleCheatSheet()" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-purple-500/20 hover:bg-purple-500/30 text-purple-300 border border-purple-500/40 transition text-xs font-bold flex items-center gap-1.5" title="Class 8 Cheat Sheet">
+                    <i class="fa-solid fa-scroll"></i>
+                    <span class="hidden md:inline">Cheat Sheet</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Stage Navigation Tabs -->
+        <nav class="max-w-7xl mx-auto px-4 pb-2.5 pt-1 overflow-x-auto">
+            <div class="flex space-x-2 min-w-max">
+                <button onclick="switchStage(1)" id="tab-1" class="stage-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white shadow-md shadow-purple-500/25">
+                    <span class="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center text-xs">1</span>
+                    Variable vs. Constant Vault
+                    <i id="badge-1" class="fa-solid fa-circle-check hidden text-emerald-300"></i>
+                </button>
+                <button onclick="switchStage(2)" id="tab-2" class="stage-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs">2</span>
+                    Polynomial Classifier Arena
+                    <i id="badge-2" class="fa-solid fa-circle-check hidden text-emerald-400"></i>
+                </button>
+                <button onclick="switchStage(3)" id="tab-3" class="stage-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs">3</span>
+                    Expression Builder Forge
+                    <i id="badge-3" class="fa-solid fa-circle-check hidden text-emerald-400"></i>
+                </button>
+                <button onclick="switchStage(4)" id="tab-4" class="stage-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs"><i class="fa-solid fa-trophy"></i></span>
+                    Boss Battle & Certificate
+                    <i id="badge-4" class="fa-solid fa-circle-check hidden text-emerald-400"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Non-blocking Toast Banner Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN STAGE CONTENT CONTAINER                                          -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
+
+        <!-- ================================================================= -->
+        <!-- STAGE 1: VARIABLE VS. CONSTANT VAULT                              -->
+        <!-- ================================================================= -->
+        <section id="stage-1" class="stage-section space-y-6">
+            <!-- Concept Intro Banner -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-fuchsia-500/15 text-fuchsia-300 border border-fuchsia-500/30 mb-2">
+                            STAGE 1 • BUILDING BLOCKS OF ALGEBRA
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Variables, Constants & Coefficients</h2>
+                        <p class="text-slate-400 text-sm sm:text-base mt-1 max-w-3xl">
+                            A <strong class="text-sky-300">Variable</strong> (like <span class="font-math text-sky-300">x, y, z</span>) is a symbol that can take various numerical values. A <strong class="text-amber-300">Constant</strong> (like <span class="font-math text-amber-300">9, -5, 12</span>) has a fixed numerical value that never changes!
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2.5 shrink-0 text-center">
+                        <div class="bg-slate-950 p-3 rounded-xl border border-sky-500/30">
+                            <div class="font-math text-lg font-extrabold text-sky-400">x, y</div>
+                            <div class="text-[11px] font-bold text-slate-400">Variables</div>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-amber-500/30">
+                            <div class="font-math text-lg font-extrabold text-amber-400">+9, -5</div>
+                            <div class="text-[11px] font-bold text-slate-400">Constants</div>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-emerald-500/30">
+                            <div class="font-math text-lg font-extrabold text-emerald-400">7 in 7x²</div>
+                            <div class="text-[11px] font-bold text-slate-400">Coefficient</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Interactive Mystery Box Machine -->
+                <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col justify-between space-y-5">
+                    <div>
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-extrabold text-lg text-white flex items-center gap-2">
+                                <i class="fa-solid fa-box-open text-fuchsia-400"></i> Mystery Box Evaluator
+                            </h3>
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-sky-300">Interactive Machine</span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-400 mb-4">
+                            Slide the value of variable <strong class="text-sky-300 font-math">x</strong> below. Watch how the variable term changes while the <strong class="text-amber-300">constant (+5)</strong> stays locked!
+                        </p>
+
+                        <!-- Visual Machine Diagram -->
+                        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-5 space-y-4">
+                            <div class="flex items-center justify-between text-xs font-bold uppercase tracking-wider text-slate-400">
+                                <span>Expression Inside Machine</span>
+                                <span class="text-fuchsia-400 font-math text-sm">3x + 5</span>
+                            </div>
+
+                            <!-- Visual Blocks -->
+                            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center text-center">
+                                <!-- Variable Box -->
+                                <div class="bg-sky-950/60 border-2 border-sky-500/60 rounded-xl p-3">
+                                    <div class="text-[11px] font-bold text-sky-300 uppercase mb-1"><i class="fa-solid fa-shuffle mr-1"></i> Variable Part (3x)</div>
+                                    <div id="vbox-formula" class="font-math text-sm text-slate-300">3 × (2)</div>
+                                    <div id="vbox-val" class="font-math text-2xl font-extrabold text-sky-400 mt-1">= 6</div>
+                                </div>
+
+                                <!-- Locked Constant Vault -->
+                                <div class="bg-amber-950/50 border-2 border-amber-500/60 rounded-xl p-3 relative">
+                                    <div class="text-[11px] font-bold text-amber-300 uppercase mb-1"><i class="fa-solid fa-lock mr-1"></i> Constant Vault</div>
+                                    <div class="font-math text-sm text-slate-300">Fixed Value</div>
+                                    <div class="font-math text-2xl font-extrabold text-amber-400 mt-1">+ 5</div>
+                                </div>
+
+                                <!-- Total Output -->
+                                <div class="bg-emerald-950/50 border-2 border-emerald-500/60 rounded-xl p-3">
+                                    <div class="text-[11px] font-bold text-emerald-300 uppercase mb-1"><i class="fa-solid fa-bolt mr-1"></i> Total Value</div>
+                                    <div id="vbox-sum-eq" class="font-math text-sm text-slate-300">6 + 5</div>
+                                    <div id="vbox-total" class="font-math text-2xl font-extrabold text-emerald-400 mt-1">= 11</div>
+                                </div>
+                            </div>
+
+                            <!-- Slider & Quick Preset Buttons -->
+                            <div class="pt-2">
+                                <div class="flex justify-between text-sm font-bold mb-2">
+                                    <span class="text-sky-300">Set Variable <span class="font-math">x</span>:</span>
+                                    <span id="x-slider-label" class="font-math text-sky-400 bg-sky-500/15 px-3 py-0.5 rounded-lg border border-sky-500/30">x = 2</span>
+                                </div>
+                                <input type="range" id="x-val-slider" min="0" max="15" step="1" value="2" class="w-full" oninput="updateMysteryBox(this.value)">
+                                <div class="flex flex-wrap gap-2 mt-3">
+                                    <span class="text-xs text-slate-400 self-center mr-1">Quick Test:</span>
+                                    <button onclick="setSliderX(2)" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-sky-500/20 hover:text-sky-300 text-xs font-math font-bold border border-slate-700 transition">x = 2</button>
+                                    <button onclick="setSliderX(5)" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-sky-500/20 hover:text-sky-300 text-xs font-math font-bold border border-slate-700 transition">x = 5</button>
+                                    <button onclick="setSliderX(10)" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-sky-500/20 hover:text-sky-300 text-xs font-math font-bold border border-slate-700 transition">x = 10</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950/80 p-3.5 rounded-xl border border-slate-800 text-xs text-slate-300 flex items-start gap-2.5">
+                        <i class="fa-solid fa-lightbulb text-amber-400 text-base mt-0.5"></i>
+                        <p><strong>Key Takeaway:</strong> Notice how <span class="font-math text-sky-300">3x</span> jumped from <span class="font-math">6</span> to <span class="font-math">15</span> to <span class="font-math">30</span>, while <span class="font-math text-amber-300">+5</span> remained locked at <span class="font-math">5</span> every single time!</p>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Drag-or-Tap Term Sorter Challenge -->
+                <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-crosshairs text-amber-400"></i> Vault Mission (+125 XP)
+                            </span>
+                            <span id="s1-progress" class="text-xs font-math font-bold px-2.5 py-1 rounded-full bg-slate-800 text-emerald-400">Sorted: 0 / 6</span>
+                        </div>
+                        <h3 class="font-extrabold text-lg text-white">Expression Anatomy Sorter</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                            Examine the expression <span class="font-math font-bold text-white bg-slate-800 px-2 py-0.5 rounded">7x² − 4y + 9</span>. Tap (or drag) each item below, then place it into its matching vault bin!
+                        </p>
+
+                        <!-- Token Pool -->
+                        <div id="sorter-pool" class="mt-4 p-4 rounded-xl bg-slate-950 border border-slate-800 min-h-[82px] flex flex-wrap gap-2.5 items-center justify-center">
+                            <!-- Populated by JS -->
+                        </div>
+
+                        <!-- 3 Target Vault Bins -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-4">
+                            <!-- Bin 1: Variables -->
+                            <div onclick="placeInBin('variable')" ondragover="allowDrop(event)" ondrop="dropInBin(event, 'variable')" class="cursor-pointer bg-sky-950/30 hover:bg-sky-950/50 border-2 border-dashed border-sky-500/50 rounded-xl p-3 min-h-[125px] flex flex-col justify-between transition">
+                                <div class="text-center">
+                                    <div class="text-xs font-extrabold uppercase text-sky-400"><i class="fa-solid fa-x mr-1"></i> Variables</div>
+                                    <div class="text-[10px] text-slate-400">Letters / unknowns</div>
+                                </div>
+                                <div id="bin-variable" class="flex flex-wrap gap-1.5 justify-center my-2"></div>
+                                <div class="text-[10px] text-center text-sky-300/70 font-semibold">Tap or Drop Here</div>
+                            </div>
+
+                            <!-- Bin 2: Constants -->
+                            <div onclick="placeInBin('constant')" ondragover="allowDrop(event)" ondrop="dropInBin(event, 'constant')" class="cursor-pointer bg-amber-950/30 hover:bg-amber-950/50 border-2 border-dashed border-amber-500/50 rounded-xl p-3 min-h-[125px] flex flex-col justify-between transition">
+                                <div class="text-center">
+                                    <div class="text-xs font-extrabold uppercase text-amber-400"><i class="fa-solid fa-lock mr-1"></i> Constants</div>
+                                    <div class="text-[10px] text-slate-400">Fixed standalone numbers</div>
+                                </div>
+                                <div id="bin-constant" class="flex flex-wrap gap-1.5 justify-center my-2"></div>
+                                <div class="text-[10px] text-center text-amber-300/70 font-semibold">Tap or Drop Here</div>
+                            </div>
+
+                            <!-- Bin 3: Numerical Coefficients -->
+                            <div onclick="placeInBin('coefficient')" ondragover="allowDrop(event)" ondrop="dropInBin(event, 'coefficient')" class="cursor-pointer bg-emerald-950/30 hover:bg-emerald-950/50 border-2 border-dashed border-emerald-500/50 rounded-xl p-3 min-h-[125px] flex flex-col justify-between transition">
+                                <div class="text-center">
+                                    <div class="text-xs font-extrabold uppercase text-emerald-400"><i class="fa-solid fa-hashtag mr-1"></i> Coefficients</div>
+                                    <div class="text-[10px] text-slate-400">Number factors of terms</div>
+                                </div>
+                                <div id="bin-coefficient" class="flex flex-wrap gap-1.5 justify-center my-2"></div>
+                                <div class="text-[10px] text-center text-emerald-300/70 font-semibold">Tap or Drop Here</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-2">
+                        <span id="selected-token-hint" class="text-xs text-slate-400 italic">Select a tile above to sort it.</span>
+                        <button onclick="resetStage1Sorter()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 transition">
+                            <i class="fa-solid fa-rotate-right mr-1"></i> Reset Tiles
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STAGE 2: POLYNOMIAL CLASSIFIER ARENA                              -->
+        <!-- ================================================================= -->
+        <section id="stage-2" class="stage-section hidden space-y-6">
+            <!-- Concept Header -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500/15 text-sky-300 border border-sky-500/30 mb-2">
+                            STAGE 2 • TERM SPLITTER & TRAP DETECTOR
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Monomials, Binomials, Trinomials & Polynomials</h2>
+                        <p class="text-slate-400 text-sm sm:text-base mt-1 max-w-3xl">
+                            Terms are separated by <strong class="text-sky-300">+</strong> or <strong class="text-rose-300">−</strong> signs. Watch out! A valid <strong class="text-emerald-300">Polynomial</strong> must have only <strong>non-negative integer powers</strong> (0, 1, 2, 3...) on its variables.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 shrink-0 text-center text-xs">
+                        <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+                            <div class="font-extrabold text-sky-400">Monomial</div>
+                            <div class="text-slate-400 mt-0.5">1 Term</div>
+                        </div>
+                        <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+                            <div class="font-extrabold text-purple-400">Binomial</div>
+                            <div class="text-slate-400 mt-0.5">2 Unlike Terms</div>
+                        </div>
+                        <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+                            <div class="font-extrabold text-amber-400">Trinomial</div>
+                            <div class="text-slate-400 mt-0.5">3 Unlike Terms</div>
+                        </div>
+                        <div class="bg-slate-950 p-2.5 rounded-xl border border-slate-800">
+                            <div class="font-extrabold text-emerald-400">Polynomial</div>
+                            <div class="text-slate-400 mt-0.5">1 or more terms</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Arena Station -->
+            <div class="max-w-4xl mx-auto bg-slate-900 border-2 border-sky-500/40 rounded-2xl p-6 sm:p-8 shadow-2xl glow-panel space-y-6">
+                <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500/20 text-sky-300">
+                            CHALLENGE <span id="s2-num">1</span> OF 8
+                        </span>
+                        <span class="text-xs font-bold text-amber-300">+125 XP Reward</span>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="s2-streak" class="text-xs font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300">
+                            <i class="fa-solid fa-fire mr-1"></i> Streak: 0
+                        </span>
+                        <span id="s2-score" class="text-xs font-math font-bold px-3 py-1 rounded-full bg-slate-800 text-emerald-400">
+                            Solved: 0 / 8
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Expression Scanner Screen -->
+                <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 sm:p-8 text-center space-y-4">
+                    <div class="text-xs uppercase tracking-widest font-bold text-slate-400">Analyze This Expression</div>
+                    <div id="s2-expression" class="font-math text-3xl sm:text-5xl font-extrabold text-white tracking-wide py-2">
+                        5x² − 3x + 8
+                    </div>
+
+                    <!-- Term Splitter Visualization -->
+                    <div class="pt-2">
+                        <button onclick="toggleTermSplit()" id="s2-split-btn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold border border-slate-700 transition">
+                            <i class="fa-solid fa-scissors mr-1.5"></i> Use Term-Splitter Scanner
+                        </button>
+                        <div id="s2-split-result" class="hidden mt-4 flex flex-wrap justify-center gap-2.5 pop-in"></div>
+                    </div>
+                </div>
+
+                <!-- Classification Action Buttons -->
+                <div>
+                    <div class="text-xs font-bold uppercase text-slate-400 text-center mb-3">Select the Exact Classification:</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+                        <button onclick="submitClassification('Monomial')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-sky-500/20 hover:border-sky-400 border border-slate-700 text-center transition group">
+                            <div class="font-extrabold text-sky-300 text-sm group-hover:scale-105 transition">Monomial</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">1 Term</div>
+                        </button>
+                        <button onclick="submitClassification('Binomial')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-purple-500/20 hover:border-purple-400 border border-slate-700 text-center transition group">
+                            <div class="font-extrabold text-purple-300 text-sm group-hover:scale-105 transition">Binomial</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">2 Unlike Terms</div>
+                        </button>
+                        <button onclick="submitClassification('Trinomial')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-amber-500/20 hover:border-amber-400 border border-slate-700 text-center transition group">
+                            <div class="font-extrabold text-amber-300 text-sm group-hover:scale-105 transition">Trinomial</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">3 Unlike Terms</div>
+                        </button>
+                        <button onclick="submitClassification('Polynomial (4+ terms)')" class="p-3.5 rounded-xl bg-slate-800 hover:bg-emerald-500/20 hover:border-emerald-400 border border-slate-700 text-center transition group">
+                            <div class="font-extrabold text-emerald-300 text-sm group-hover:scale-105 transition">Polynomial</div>
+                            <div class="text-[11px] text-slate-400 mt-0.5">4 or More Terms</div>
+                        </button>
+                        <button onclick="submitClassification('Not a Polynomial')" class="p-3.5 rounded-xl bg-rose-950/40 hover:bg-rose-500/25 hover:border-rose-400 border border-rose-500/40 text-center transition group">
+                            <div class="font-extrabold text-rose-300 text-sm group-hover:scale-105 transition"><i class="fa-solid fa-triangle-exclamation mr-1"></i>Not a Polynomial</div>
+                            <div class="text-[11px] text-rose-300/70 mt-0.5">Negative / Fractional Power</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Feedback Banner -->
+                <div id="s2-feedback" class="hidden p-4 rounded-xl border text-sm font-medium"></div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STAGE 3: EXPRESSION BUILDER FORGE                                 -->
+        <!-- ================================================================= -->
+        <section id="stage-3" class="stage-section hidden space-y-6">
+            <!-- Concept Header -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 mb-2">
+                            STAGE 3 • ALGEBRAIC CRAFTING LAB
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Expression Builder Forge</h2>
+                        <p class="text-slate-400 text-sm sm:text-base mt-1 max-w-3xl">
+                            Assemble custom algebraic expressions from term tiles to satisfy each blueprint clue! Remember: <strong class="text-amber-300">Degree</strong> is the highest power of the variable in the polynomial.
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-xs space-y-1 shrink-0">
+                        <div class="font-bold text-emerald-300">Quick Crafting Rules:</div>
+                        <div>• Like terms combine (e.g., <span class="font-math">2x + 3x = 5x</span>)</div>
+                        <div>• Unlike terms stay separate to form Binomials/Trinomials</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Target Blueprint Clue -->
+                <div class="lg:col-span-5 bg-gradient-to-br from-emerald-950/70 to-slate-900 border-2 border-emerald-500/40 rounded-2xl p-6 shadow-xl flex flex-col justify-between space-y-5">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">
+                                <i class="fa-solid fa-hammer mr-1.5"></i> Blueprint <span id="s3-num">1</span> / 4
+                            </span>
+                            <span id="s3-status" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">+125 XP Quest</span>
+                        </div>
+
+                        <div class="bg-slate-950/90 border border-emerald-500/30 rounded-xl p-4 space-y-2">
+                            <div class="text-[11px] uppercase font-bold text-slate-400">Target Specification:</div>
+                            <h3 id="s3-clue-title" class="text-lg sm:text-xl font-extrabold text-white leading-snug">
+                                Build a Binomial with variable y² and constant −5
+                            </h3>
+                            <p id="s3-clue-hint" class="text-xs text-emerald-300/90 pt-1">
+                                Hint: Pick one term containing y² and the constant tile −5.
+                            </p>
+                        </div>
+
+                        <!-- Checklist Indicators -->
+                        <div id="s3-checklist" class="space-y-2 text-xs"></div>
+                    </div>
+
+                    <div class="flex gap-2.5 pt-2">
+                        <button onclick="verifyForgedExpression()" class="flex-grow py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-emerald-500/25 transition">
+                            <i class="fa-solid fa-check-double mr-1.5"></i> Forge & Verify
+                        </button>
+                        <button onclick="clearForgeSlot()" class="py-3 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 transition" title="Clear Assembly Slot">
+                            <i class="fa-solid fa-trash-can"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right: Assembly Anvil & Tile Inventory -->
+                <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-extrabold text-white text-base flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group text-sky-400"></i> Assembly Anvil (Tap a tile to remove)
+                            </h3>
+                            <span id="s3-live-type" class="text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300">Empty</span>
+                        </div>
+
+                        <!-- Drop / Assembly Area -->
+                        <div id="forge-anvil" ondragover="allowDrop(event)" ondrop="dropOnAnvil(event)" class="min-h-[104px] bg-slate-950 border-2 border-dashed border-sky-500/40 rounded-2xl p-4 flex flex-wrap items-center justify-center gap-3">
+                            <span class="text-xs text-slate-500">Tap or drag term tiles below to assemble your expression...</span>
+                        </div>
+                    </div>
+
+                    <!-- Available Tile Rack -->
+                    <div>
+                        <div class="text-xs font-bold uppercase text-slate-400 mb-2.5">Term Tile Inventory (Tap or Drag to Add):</div>
+                        <div id="forge-inventory" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STAGE 4: BOSS BATTLE QUIZ & MASTERY CERTIFICATE                   -->
+        <!-- ================================================================= -->
+        <section id="stage-4" class="stage-section hidden space-y-6">
+            <div class="max-w-3xl mx-auto">
+                <!-- Boss Header -->
+                <div class="bg-gradient-to-r from-fuchsia-950 via-slate-900 to-indigo-950 border border-fuchsia-500/40 rounded-2xl p-6 shadow-2xl mb-6 text-center">
+                    <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-400/20 text-amber-300 border border-amber-400/30 mb-2">
+                        STAGE 4 • FINAL BOSS CHALLENGE (+125 XP)
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">The Polynomial Master's Gauntlet</h2>
+                    <p class="text-slate-300 text-sm mt-1">
+                        Complete 5 NCERT Class 8 diagnostic questions to prove your mastery and claim your official Certificate!
+                    </p>
+                </div>
+
+                <!-- Quiz Card -->
+                <div id="quiz-container" class="bg-slate-900 border border-slate-800 rounded-2xl p-6 sm:p-8 shadow-xl">
+                    <div class="flex items-center justify-between mb-4">
+                        <span id="q-progress" class="text-xs font-extrabold uppercase tracking-wider text-fuchsia-400">Question 1 of 5</span>
+                        <span id="q-score-pill" class="text-xs font-math font-bold px-3 py-1 rounded-full bg-slate-800 text-emerald-400">Score: 0 / 5</span>
+                    </div>
+
+                    <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden mb-6">
+                        <div id="q-bar" class="h-full bg-gradient-to-r from-fuchsia-500 to-sky-400 transition-all duration-300" style="width: 20%"></div>
+                    </div>
+
+                    <h3 id="q-text" class="text-lg sm:text-xl font-bold text-white leading-snug mb-6">
+                        Loading question...
+                    </h3>
+
+                    <div id="q-options" class="space-y-3"></div>
+
+                    <div id="q-feedback" class="hidden mt-5 p-4 rounded-xl border text-sm"></div>
+
+                    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="showQuizHint()" id="q-hint-btn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold border border-slate-700 transition">
+                            <i class="fa-solid fa-lightbulb mr-1.5"></i> Need a Hint?
+                        </button>
+                        <button onclick="nextQuestion()" id="q-next-btn" class="hidden px-6 py-2.5 rounded-xl bg-gradient-to-r from-fuchsia-500 to-purple-600 hover:opacity-95 text-white font-extrabold text-sm shadow-lg transition">
+                            Next Challenge <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Completion & Certificate Generator -->
+                <div id="quiz-complete-card" class="hidden bg-slate-900 border-2 border-emerald-500/50 rounded-2xl p-8 text-center shadow-2xl space-y-5">
+                    <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto border border-emerald-500/40">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Gauntlet Conquered!</h3>
+                    <p id="final-summary-text" class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto"></p>
+
+                    <div class="max-w-sm mx-auto pt-2">
+                        <label class="block text-xs font-bold uppercase text-slate-400 mb-1.5 text-left">Student Name for Certificate</label>
+                        <input type="text" id="student-name-input" placeholder="e.g., Ananya Verma" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-fuchsia-400 text-sm">
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="openCertificate()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-fuchsia-500 via-purple-500 to-sky-400 hover:opacity-95 text-white font-extrabold text-sm shadow-lg transition">
+                            <i class="fa-solid fa-certificate mr-2"></i> Claim Mastery Certificate
+                        </button>
+                        <button onclick="restartQuiz()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 transition">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Retake Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- CLASS 8 CHEAT SHEET MODAL                                             -->
+    <!-- ===================================================================== -->
+    <div id="cheatsheet-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-extrabold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-scroll text-fuchsia-400"></i> NCERT Class 8 Algebra Cheat Sheet
+                </h3>
+                <button onclick="toggleCheatSheet()" class="text-slate-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="space-y-3 text-xs sm:text-sm">
+                <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                    <div class="font-extrabold text-sky-300">1. Variable vs. Constant</div>
+                    <p class="text-slate-400 mt-0.5"><strong>Variable:</strong> Symbol with changing numerical value (<span class="font-math text-white">x, y, a, b</span>).<br><strong>Constant:</strong> Symbol with fixed numerical value (<span class="font-math text-white">7, −4, 100</span>).</p>
+                </div>
+                <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                    <div class="font-extrabold text-emerald-300">2. Terms, Factors & Coefficients</div>
+                    <p class="text-slate-400 mt-0.5">In <span class="font-math text-white">5xy − 3z</span>, the terms are <span class="font-math text-white">5xy</span> and <span class="font-math text-white">−3z</span>. The numerical coefficient of <span class="font-math text-white">−3z</span> is <span class="font-math text-white">−3</span>.</p>
+                </div>
+                <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                    <div class="font-extrabold text-purple-300">3. Polynomial Rule (Crucial!)</div>
+                    <p class="text-slate-400 mt-0.5">An algebraic expression is a <strong>Polynomial</strong> only if all variable exponents are <strong>whole numbers (0, 1, 2, 3...)</strong>. Expressions like <span class="font-math text-rose-400">1/x (x⁻¹)</span> or <span class="font-math text-rose-400">√x (x¹/²)</span> are <strong>NOT</strong> polynomials.</p>
+                </div>
+                <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                    <div class="font-extrabold text-amber-300">4. Classification by Number of Unlike Terms</div>
+                    <ul class="text-slate-400 mt-1 space-y-1">
+                        <li>• <strong>Monomial:</strong> Exactly 1 non-zero term (e.g., <span class="font-math text-white">4x²</span>, <span class="font-math text-white">−9ab</span>)</li>
+                        <li>• <strong>Binomial:</strong> Exactly 2 unlike terms (e.g., <span class="font-math text-white">a + b</span>, <span class="font-math text-white">3y² − 5</span>)</li>
+                        <li>• <strong>Trinomial:</strong> Exactly 3 unlike terms (e.g., <span class="font-math text-white">x² + 2x + 1</span>)</li>
+                        <li>• <strong>Polynomial:</strong> Any valid expression with 1, 2, 3, or more terms!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PRINTABLE CERTIFICATE OF ACHIEVEMENT MODAL                            -->
+    <!-- ===================================================================== -->
+    <div id="certificate-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white text-slate-900 rounded-2xl max-w-2xl w-full p-8 border-8 border-double border-purple-600 shadow-2xl relative text-center space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-purple-600 text-white font-math font-extrabold text-2xl flex items-center justify-center mx-auto shadow-md">
+                x²
+            </div>
+            <div class="uppercase tracking-widest text-xs font-extrabold text-slate-500">NCERT Class 8 Mathematics • Certificate of Mastery</div>
+            <h2 class="text-3xl font-extrabold text-slate-900">POLYNOMIAL GRANDMASTER</h2>
+            <p class="text-sm text-slate-600">This award is proudly presented to</p>
+            <div id="cert-student-name" class="text-2xl sm:text-3xl font-extrabold text-purple-700 border-b-2 border-slate-300 inline-block px-8 pb-1">
+                Student Name
+            </div>
+            <p class="text-sm text-slate-700 max-w-md mx-auto leading-relaxed">
+                for demonstrating excellence in <strong>Variables, Constants, Terms, and Classification of Polynomials (Monomials, Binomials & Trinomials)</strong> in Algebra Arena.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 pt-2 text-xs font-bold text-slate-600">
+                <div class="bg-slate-100 px-4 py-2 rounded-lg">XP Earned: <span id="cert-xp" class="text-purple-600">500 XP</span></div>
+                <div class="bg-slate-100 px-4 py-2 rounded-lg">Rank: <span id="cert-rank" class="text-emerald-600">Polynomial Master</span></div>
+                <div class="bg-slate-100 px-4 py-2 rounded-lg">Boss Quiz: <span id="cert-score" class="text-amber-600">5/5</span></div>
+            </div>
+            <div class="pt-4 flex justify-center gap-3 no-print">
+                <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-bold text-sm transition">
+                    <i class="fa-solid fa-print mr-1.5"></i> Print / Save PDF
+                </button>
+                <button onclick="closeCertificate()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // GLOBAL GAMIFICATION HUD & NAVIGATION
+        // =====================================================================
+        const gameState = {
+            xp: 0,
+            maxXp: 500,
+            completedStages: { 1: false, 2: false, 3: false, 4: false },
+            activeStage: 1
+        };
+
+        function addXP(points, message) {
+            gameState.xp = Math.min(gameState.maxXp, gameState.xp + points);
+            updateHUD();
+            showToast(`+${points} XP — ${message}`, 'success');
+        }
+
+        function updateHUD() {
+            document.getElementById('xp-text').textContent = `${gameState.xp} / ${gameState.maxXp}`;
+            const pct = (gameState.xp / gameState.maxXp) * 100;
+            document.getElementById('xp-bar').style.width = `${pct}%`;
+
+            const rankEl = document.getElementById('rank-title');
+            const iconEl = document.getElementById('rank-icon');
+
+            if (gameState.xp < 125) {
+                rankEl.textContent = 'Algebra Apprentice';
+                iconEl.innerHTML = '<i class="fa-solid fa-compass"></i>';
+            } else if (gameState.xp < 250) {
+                rankEl.textContent = 'Expression Explorer';
+                iconEl.innerHTML = '<i class="fa-solid fa-binoculars"></i>';
+            } else if (gameState.xp < 400) {
+                rankEl.textContent = 'Term Tactician';
+                iconEl.innerHTML = '<i class="fa-solid fa-chess-knight"></i>';
+            } else {
+                rankEl.textContent = 'Polynomial Master';
+                iconEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+            }
+        }
+
+        function showToast(text, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'bg-emerald-950/95 border-emerald-500 text-emerald-200',
+                error: 'bg-rose-950/95 border-rose-500 text-rose-200',
+                info: 'bg-slate-900/95 border-purple-500 text-purple-200'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                info: 'fa-sparkles text-purple-400'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl backdrop-blur-md text-xs sm:text-sm font-bold flex items-center gap-2.5 transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type]}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-base"></i><span>${text}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function switchStage(num) {
+            gameState.activeStage = num;
+            document.querySelectorAll('.stage-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`stage-${num}`).classList.remove('hidden');
+
+            document.querySelectorAll('.stage-tab').forEach((tab, i) => {
+                const idx = i + 1;
+                if (idx === num) {
+                    tab.className = 'stage-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-gradient-to-r from-fuchsia-500 to-purple-600 text-white shadow-md shadow-purple-500/25';
+                } else {
+                    tab.className = 'stage-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700';
+                }
+            });
+        }
+
+        function toggleCheatSheet() {
+            document.getElementById('cheatsheet-modal').classList.toggle('hidden');
+        }
+
+        // =====================================================================
+        // STAGE 1: MYSTERY BOX & EXPRESSION ANATOMY SORTER
+        // =====================================================================
+        function setSliderX(val) {
+            document.getElementById('x-val-slider').value = val;
+            updateMysteryBox(val);
+        }
+
+        function updateMysteryBox(xVal) {
+            const x = parseInt(xVal, 10);
+            const varPart = 3 * x;
+            const total = varPart + 5;
+
+            document.getElementById('x-slider-label').textContent = `x = ${x}`;
+            document.getElementById('vbox-formula').textContent = `3 × (${x})`;
+            document.getElementById('vbox-val').textContent = `= ${varPart}`;
+            document.getElementById('vbox-sum-eq').textContent = `${varPart} + 5`;
+            document.getElementById('vbox-total').textContent = `= ${total}`;
+        }
+
+        // Sorter Challenge Data for expression: 7x² - 4y + 9
+        const sorterTokensData = [
+            { id: 't1', label: 'x', type: 'variable', desc: 'Variable x' },
+            { id: 't2', label: 'y', type: 'variable', desc: 'Variable y' },
+            { id: 't3', label: '+9', type: 'constant', desc: 'Constant +9' },
+            { id: 't4', label: '7 (in 7x²)', type: 'coefficient', desc: 'Coefficient 7' },
+            { id: 't5', label: '−4 (in −4y)', type: 'coefficient', desc: 'Coefficient −4' },
+            { id: 't6', label: '0 (added)', type: 'constant', desc: 'Constant 0' }
+        ];
+
+        let selectedTokenId = null;
+        let sortedCount = 0;
+
+        function initStage1Sorter() {
+            selectedTokenId = null;
+            sortedCount = 0;
+            document.getElementById('s1-progress').textContent = 'Sorted: 0 / 6';
+            document.getElementById('selected-token-hint').textContent = 'Select a tile above to sort it.';
+            document.getElementById('bin-variable').innerHTML = '';
+            document.getElementById('bin-constant').innerHTML = '';
+            document.getElementById('bin-coefficient').innerHTML = '';
+
+            const pool = document.getElementById('sorter-pool');
+            pool.innerHTML = '';
+
+            // Shuffle order slightly for variety
+            const shuffled = [...sorterTokensData].sort(() => Math.random() - 0.5);
+            shuffled.forEach(item => {
+                const btn = document.createElement('button');
+                btn.id = item.id;
+                btn.draggable = true;
+                btn.className = 'token-chip px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border-2 border-slate-600 font-math font-bold text-sm text-white shadow transition cursor-grab active:cursor-grabbing';
+                btn.textContent = item.label;
+                btn.onclick = () => selectToken(item.id);
+                btn.ondragstart = (e) => {
+                    selectedTokenId = item.id;
+                    e.dataTransfer.setData('text/plain', item.id);
+                };
+                pool.appendChild(btn);
+            });
+        }
+
+        function selectToken(id) {
+            selectedTokenId = id;
+            document.querySelectorAll('.token-chip').forEach(el => {
+                el.classList.remove('border-fuchsia-400', 'bg-fuchsia-950/60', 'scale-105');
+                el.classList.add('border-slate-600', 'bg-slate-800');
+            });
+            const active = document.getElementById(id);
+            if (active) {
+                active.classList.remove('border-slate-600', 'bg-slate-800');
+                active.classList.add('border-fuchsia-400', 'bg-fuchsia-950/60', 'scale-105');
+                const item = sorterTokensData.find(t => t.id === id);
+                document.getElementById('selected-token-hint').innerHTML =
+                    `Selected: <strong class="text-fuchsia-300 font-math">${item.label}</strong> → Now tap its matching vault bin!`;
+            }
+        }
+
+        function allowDrop(e) {
+            e.preventDefault();
+        }
+
+        function dropInBin(e, binType) {
+            e.preventDefault();
+            const id = e.dataTransfer.getData('text/plain') || selectedTokenId;
+            if (id) {
+                selectedTokenId = id;
+                placeInBin(binType);
+            }
+        }
+
+        function placeInBin(binType) {
+            if (!selectedTokenId) {
+                showToast('Tap or drag a tile from the pool first!', 'info');
+                return;
+            }
+            const item = sorterTokensData.find(t => t.id === selectedTokenId);
+            if (!item) return;
+
+            if (item.type === binType) {
+                const chip = document.getElementById(item.id);
+                if (chip) chip.remove();
+
+                const badge = document.createElement('span');
+                badge.className = 'pop-in px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-700 font-math text-xs font-bold text-white';
+                badge.textContent = item.label;
+                document.getElementById(`bin-${binType}`).appendChild(badge);
+
+                selectedTokenId = null;
+                sortedCount++;
+                document.getElementById('s1-progress').textContent = `Sorted: ${sortedCount} / 6`;
+                document.getElementById('selected-token-hint').textContent = 'Great match! Pick the next tile.';
+
+                if (sortedCount === sorterTokensData.length) {
+                    document.getElementById('sorter-pool').innerHTML =
+                        '<span class="text-emerald-400 font-extrabold text-sm"><i class="fa-solid fa-circle-check mr-1.5"></i> All 6 items sorted into their vaults!</span>';
+                    if (!gameState.completedStages[1]) {
+                        gameState.completedStages[1] = true;
+                        addXP(125, 'Variable vs. Constant Vault Unlocked!');
+                        document.getElementById('badge-1').classList.remove('hidden');
+                    }
+                }
+            } else {
+                showToast(`Not quite! Think: Is "${item.label}" a variable letter, a fixed constant, or a number multiplying a variable?`, 'error');
+                const chip = document.getElementById(item.id);
+                if (chip) {
+                    chip.classList.add('shake-anim');
+                    setTimeout(() => chip.classList.remove('shake-anim'), 500);
+                }
+            }
+        }
+
+        function resetStage1Sorter() {
+            initStage1Sorter();
+        }
+
+        // =====================================================================
+        // STAGE 2: POLYNOMIAL CLASSIFIER ARENA
+        // =====================================================================
+        const classifierChallenges = [
+            {
+                expr: '7x²',
+                terms: ['7x²'],
+                answer: 'Monomial',
+                reason: '7x² has only 1 term with whole-number exponent 2, so it is a Monomial.'
+            },
+            {
+                expr: '4a − 9b',
+                terms: ['4a', '−9b'],
+                answer: 'Binomial',
+                reason: '4a and −9b are 2 unlike terms separated by a minus sign → Binomial.'
+            },
+            {
+                expr: 'x² + 5x − 6',
+                terms: ['x²', '+5x', '−6'],
+                answer: 'Trinomial',
+                reason: 'It has 3 unlike terms (x², +5x, and −6) → Trinomial.'
+            },
+            {
+                expr: '3/x + 4',
+                terms: ['3x⁻¹ (Exponent = −1)', '+4'],
+                answer: 'Not a Polynomial',
+                reason: 'Trap spotted! 3/x equals 3x⁻¹. Because the exponent (−1) is negative, it is NOT a polynomial.'
+            },
+            {
+                expr: 'a³ + b² + c + 7',
+                terms: ['a³', '+b²', '+c', '+7'],
+                answer: 'Polynomial (4+ terms)',
+                reason: 'It has 4 unlike terms with non-negative integer powers → Polynomial (4+ terms).'
+            },
+            {
+                expr: '√y + 2y',
+                terms: ['y¹/² (Exponent = 1/2)', '+2y'],
+                answer: 'Not a Polynomial',
+                reason: 'Trap spotted! √y equals y¹/². Fractional exponents are not allowed in polynomials!'
+            },
+            {
+                expr: '−12pqr',
+                terms: ['−12pqr'],
+                answer: 'Monomial',
+                reason: 'Even with three variables multiplied together, −12pqr has no + or − splitting it → 1 term (Monomial).'
+            },
+            {
+                expr: 'm²n − mn²',
+                terms: ['m²n', '−mn²'],
+                answer: 'Binomial',
+                reason: 'm²n and −mn² are unlike terms (different variable powers), giving 2 terms → Binomial.'
+            }
+        ];
+
+        let s2Idx = 0;
+        let s2Solved = 0;
+        let s2Streak = 0;
+        let s2Locked = false;
+
+        function loadStage2Challenge() {
+            s2Locked = false;
+            const current = classifierChallenges[s2Idx];
+            document.getElementById('s2-num').textContent = s2Idx + 1;
+            document.getElementById('s2-expression').textContent = current.expr;
+            document.getElementById('s2-split-result').classList.add('hidden');
+            document.getElementById('s2-split-result').innerHTML = '';
+            document.getElementById('s2-feedback').classList.add('hidden');
+        }
+
+        function toggleTermSplit() {
+            const current = classifierChallenges[s2Idx];
+            const box = document.getElementById('s2-split-result');
+            box.innerHTML = '';
+            current.terms.forEach((term, i) => {
+                const pill = document.createElement('div');
+                pill.className = 'px-3.5 py-2 rounded-xl bg-slate-900 border border-sky-500/40 font-math text-sm font-bold text-sky-300';
+                pill.innerHTML = `<span class="text-[10px] uppercase text-slate-400 block">Term ${i + 1}</span>${term}`;
+                box.appendChild(pill);
+            });
+            box.classList.remove('hidden');
+        }
+
+        function submitClassification(choice) {
+            if (s2Locked) return;
+            const current = classifierChallenges[s2Idx];
+            const fb = document.getElementById('s2-feedback');
+
+            if (choice === current.answer) {
+                s2Locked = true;
+                s2Solved++;
+                s2Streak++;
+                document.getElementById('s2-streak').innerHTML = `<i class="fa-solid fa-fire mr-1"></i> Streak: ${s2Streak}`;
+                document.getElementById('s2-score').textContent = `Solved: ${s2Solved} / 8`;
+
+                fb.className = 'p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/50 text-emerald-200 text-sm font-medium pop-in';
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> <strong>Correct!</strong> ${current.reason}`;
+                fb.classList.remove('hidden');
+
+                if (s2Solved === classifierChallenges.length) {
+                    if (!gameState.completedStages[2]) {
+                        gameState.completedStages[2] = true;
+                        addXP(125, 'Polynomial Classifier Arena Mastered!');
+                        document.getElementById('badge-2').classList.remove('hidden');
+                    }
+                    fb.innerHTML += `<div class="mt-2 font-extrabold text-amber-300">Arena Complete! Advance to Stage 3: Expression Builder Forge.</div>`;
+                } else {
+                    setTimeout(() => {
+                        s2Idx = (s2Idx + 1) % classifierChallenges.length;
+                        loadStage2Challenge();
+                    }, 1800);
+                }
+            } else {
+                s2Streak = 0;
+                document.getElementById('s2-streak').innerHTML = `<i class="fa-solid fa-fire mr-1"></i> Streak: 0`;
+                fb.className = 'p-4 rounded-xl border border-rose-500/40 bg-rose-950/50 text-rose-200 text-sm font-medium shake-anim';
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-400 mr-1.5"></i> <strong>Try Again!</strong> Count the unlike terms separated by + or −, and check for negative/fractional powers.`;
+                fb.classList.remove('hidden');
+            }
+        }
+
+        // =====================================================================
+        // STAGE 3: EXPRESSION BUILDER FORGE
+        // =====================================================================
+        const forgeTileInventory = [
+            { id: 'f1', text: '3y²', signText: '+ 3y²', varBase: 'y²', degree: 2, isConst: false },
+            { id: 'f2', text: '−5', signText: '− 5', varBase: 'const', degree: 0, isConst: true },
+            { id: 'f3', text: '4x²', signText: '+ 4x²', varBase: 'x²', degree: 2, isConst: false },
+            { id: 'f4', text: '−2x', signText: '− 2x', varBase: 'x', degree: 1, isConst: false },
+            { id: 'f5', text: '+7', signText: '+ 7', varBase: 'const', degree: 0, isConst: true },
+            { id: 'f6', text: '6ab', signText: '+ 6ab', varBase: 'ab', degree: 2, isConst: false },
+            { id: 'f7', text: '−y', signText: '− y', varBase: 'y', degree: 1, isConst: false },
+            { id: 'f8', text: '+9x³', signText: '+ 9x³', varBase: 'x³', degree: 3, isConst: false }
+        ];
+
+        const forgeBlueprints = [
+            {
+                title: 'Build a Binomial with variable y² and constant −5',
+                hint: 'Select two unlike tiles: one containing y² and the constant −5.',
+                validate: (tiles) => {
+                    const bases = new Set(tiles.map(t => t.varBase));
+                    return tiles.length === 2 && bases.size === 2 &&
+                           tiles.some(t => t.varBase === 'y²') &&
+                           tiles.some(t => t.text === '−5');
+                }
+            },
+            {
+                title: 'Construct a Trinomial of Degree 2 in variable x',
+                hint: 'Pick 3 unlike terms using only x (e.g., an x² term, an x term, and a constant).',
+                validate: (tiles) => {
+                    const bases = new Set(tiles.map(t => t.varBase));
+                    const maxDeg = Math.max(0, ...tiles.map(t => t.degree));
+                    const onlyXOrConst = tiles.every(t => t.varBase === 'x²' || t.varBase === 'x' || t.isConst);
+                    return tiles.length === 3 && bases.size === 3 && maxDeg === 2 && onlyXOrConst;
+                }
+            },
+            {
+                title: 'Forge a Monomial of Degree 2 with two variables (a and b)',
+                hint: 'A monomial has only 1 term! Look for the tile containing ab (degree 1 + 1 = 2).',
+                validate: (tiles) => {
+                    return tiles.length === 1 && tiles[0].varBase === 'ab';
+                }
+            },
+            {
+                title: 'Assemble a Binomial of Degree 3 with constant +7',
+                hint: 'Combine the cubic term (+9x³) with the constant (+7).',
+                validate: (tiles) => {
+                    const bases = new Set(tiles.map(t => t.varBase));
+                    return tiles.length === 2 && bases.size === 2 &&
+                           tiles.some(t => t.degree === 3) &&
+                           tiles.some(t => t.text === '+7');
+                }
+            }
+        ];
+
+        let s3Idx = 0;
+        let forgedTiles = [];
+
+        function initStage3Forge() {
+            const inv = document.getElementById('forge-inventory');
+            inv.innerHTML = '';
+            forgeTileInventory.forEach(tile => {
+                const btn = document.createElement('button');
+                btn.draggable = true;
+                btn.className = 'p-3 rounded-xl bg-slate-800 hover:bg-sky-500/20 hover:border-sky-400 border border-slate-700 font-math font-extrabold text-base text-white shadow transition';
+                btn.textContent = tile.text;
+                btn.onclick = () => addTileToAnvil(tile.id);
+                btn.ondragstart = (e) => e.dataTransfer.setData('text/plain', tile.id);
+                inv.appendChild(btn);
+            });
+            loadBlueprint();
+        }
+
+        function loadBlueprint() {
+            forgedTiles = [];
+            const bp = forgeBlueprints[s3Idx];
+            document.getElementById('s3-num').textContent = s3Idx + 1;
+            document.getElementById('s3-clue-title').textContent = bp.title;
+            document.getElementById('s3-clue-hint').textContent = bp.hint;
+            renderAnvil();
+        }
+
+        function dropOnAnvil(e) {
+            e.preventDefault();
+            const id = e.dataTransfer.getData('text/plain');
+            if (id) addTileToAnvil(id);
+        }
+
+        function addTileToAnvil(tileId) {
+            if (forgedTiles.length >= 4) {
+                showToast('Anvil full (max 4 tiles). Tap a tile on the anvil to remove it.', 'info');
+                return;
+            }
+            const tile = forgeTileInventory.find(t => t.id === tileId);
+            if (tile) {
+                forgedTiles.push(tile);
+                renderAnvil();
+            }
+        }
+
+        function removeTileFromAnvil(index) {
+            forgedTiles.splice(index, 1);
+            renderAnvil();
+        }
+
+        function clearForgeSlot() {
+            forgedTiles = [];
+            renderAnvil();
+        }
+
+        function renderAnvil() {
+            const anvil = document.getElementById('forge-anvil');
+            const liveType = document.getElementById('s3-live-type');
+            anvil.innerHTML = '';
+
+            if (forgedTiles.length === 0) {
+                anvil.innerHTML = '<span class="text-xs text-slate-500">Tap or drag term tiles below to assemble your expression...</span>';
+                liveType.textContent = 'Empty';
+                liveType.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-slate-800 text-slate-400';
+                return;
+            }
+
+            forgedTiles.forEach((tile, idx) => {
+                const chip = document.createElement('button');
+                chip.className = 'pop-in px-4 py-2.5 rounded-xl bg-gradient-to-br from-sky-500/20 to-purple-500/20 border-2 border-sky-400 font-math font-extrabold text-lg text-white hover:border-rose-400 transition flex items-center gap-2';
+                const display = idx === 0 ? tile.text.replace(/^\+\s*/, '') : tile.signText;
+                chip.innerHTML = `<span>${display}</span><i class="fa-solid fa-xmark text-xs text-slate-400"></i>`;
+                chip.onclick = () => removeTileFromAnvil(idx);
+                anvil.appendChild(chip);
+            });
+
+            const uniqueBases = new Set(forgedTiles.map(t => t.varBase));
+            if (uniqueBases.size < forgedTiles.length) {
+                liveType.textContent = 'Contains Like Terms (Can Simplify!)';
+                liveType.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300';
+            } else {
+                const names = { 1: 'Monomial (1 Term)', 2: 'Binomial (2 Terms)', 3: 'Trinomial (3 Terms)', 4: 'Polynomial (4 Terms)' };
+                liveType.textContent = names[forgedTiles.length] || 'Polynomial';
+                liveType.className = 'text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300';
+            }
+        }
+
+        function verifyForgedExpression() {
+            const bp = forgeBlueprints[s3Idx];
+            if (bp.validate(forgedTiles)) {
+                showToast(`Blueprint ${s3Idx + 1} Forged Successfully!`, 'success');
+                if (s3Idx < forgeBlueprints.length - 1) {
+                    s3Idx++;
+                    loadBlueprint();
+                } else {
+                    if (!gameState.completedStages[3]) {
+                        gameState.completedStages[3] = true;
+                        addXP(125, 'All 4 Blueprints Forged!');
+                        document.getElementById('badge-3').classList.remove('hidden');
+                        document.getElementById('s3-status').textContent = 'Completed';
+                        document.getElementById('s3-status').className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
+                    } else {
+                        showToast('All blueprints complete! Head to Stage 4 Boss Battle.', 'info');
+                    }
+                }
+            } else {
+                showToast('Expression does not match all blueprint requirements. Check term count, degree, and tiles!', 'error');
+                document.getElementById('forge-anvil').classList.add('shake-anim');
+                setTimeout(() => document.getElementById('forge-anvil').classList.remove('shake-anim'), 500);
+            }
+        }
+
+        // =====================================================================
+        // STAGE 4: BOSS BATTLE QUIZ ENGINE
+        // =====================================================================
+        const bossQuestions = [
+            {
+                q: 'Identify the numerical coefficient of the term −7x²y in the expression 4x³ − 7x²y + 9.',
+                options: ['7', '−7', '2', '9'],
+                correct: 1,
+                hint: 'Look at the number (including its + or − sign) multiplying the variables x²y.',
+                explanation: 'Correct! The numerical factor multiplying x²y is −7.'
+            },
+            {
+                q: 'Which of the following algebraic expressions is NOT a polynomial?',
+                options: ['x² + 3x − 1', '5', 'y + 2/y', '3a² − 4b + 7'],
+                correct: 2,
+                hint: 'Rewrite 2/y using a negative exponent: 2y⁻¹.',
+                explanation: 'Spot on! y + 2/y = y + 2y⁻¹. Since −1 is not a whole number, it is NOT a polynomial.'
+            },
+            {
+                q: 'Classify the expression 5p²q − 3pq² + 8 after checking for like terms.',
+                options: ['Monomial', 'Binomial', 'Trinomial', 'Not a Polynomial'],
+                correct: 2,
+                hint: 'Are p²q and pq² like terms? Compare the powers of p and q in both terms.',
+                explanation: 'Well done! p²q and pq² are unlike terms, so there are 3 distinct terms → Trinomial.'
+            },
+            {
+                q: 'What is the value of the constant term in the polynomial 6m³ − 4m² + m − 11?',
+                options: ['6', '1', '11', '−11'],
+                correct: 3,
+                hint: 'Find the term with no variable attached, and keep its sign.',
+                explanation: 'Exact! The standalone constant term is −11.'
+            },
+            {
+                q: 'When simplified, what type of polynomial is (4x + 7y) + (3x − 2y)?',
+                options: ['Monomial', 'Binomial', 'Trinomial', 'Polynomial with 4 terms'],
+                correct: 1,
+                hint: 'Combine like terms first: (4x + 3x) and (7y − 2y).',
+                explanation: 'Masterful! Combining like terms gives 7x + 5y, which has 2 unlike terms → Binomial!'
+            }
+        ];
+
+        let qIdx = 0;
+        let qScore = 0;
+        let qAnswered = false;
+
+        function renderBossQuestion() {
+            qAnswered = false;
+            const item = bossQuestions[qIdx];
+            document.getElementById('q-progress').textContent = `Question ${qIdx + 1} of ${bossQuestions.length}`;
+            document.getElementById('q-bar').style.width = `${((qIdx + 1) / bossQuestions.length) * 100}%`;
+            document.getElementById('q-text').textContent = item.q;
+            document.getElementById('q-feedback').classList.add('hidden');
+            document.getElementById('q-next-btn').classList.add('hidden');
+
+            const optContainer = document.getElementById('q-options');
+            optContainer.innerHTML = '';
+
+            item.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-200 font-semibold text-sm sm:text-base transition flex items-center gap-3';
+                btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-slate-800 text-fuchsia-400 font-bold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + i)}</span><span class="font-math">${opt}</span>`;
+                btn.onclick = () => selectBossAnswer(i, btn);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function showQuizHint() {
+            const fb = document.getElementById('q-feedback');
+            fb.className = 'mt-5 p-4 rounded-xl border border-amber-500/40 bg-amber-950/40 text-amber-200 text-sm';
+            fb.innerHTML = `<i class="fa-solid fa-lightbulb text-amber-400 mr-1.5"></i> <strong>Hint:</strong> ${bossQuestions[qIdx].hint}`;
+            fb.classList.remove('hidden');
+        }
+
+        function selectBossAnswer(selectedIdx, btnEl) {
+            if (qAnswered) return;
+            qAnswered = true;
+
+            const item = bossQuestions[qIdx];
+            const allBtns = document.getElementById('q-options').children;
+            const fb = document.getElementById('q-feedback');
+
+            if (selectedIdx === item.correct) {
+                qScore++;
+                btnEl.className = 'w-full text-left p-4 rounded-xl bg-emerald-950/70 border-2 border-emerald-400 text-emerald-200 font-bold text-sm sm:text-base flex items-center gap-3';
+                fb.className = 'mt-5 p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/50 text-emerald-200 text-sm';
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> ${item.explanation}`;
+            } else {
+                btnEl.className = 'w-full text-left p-4 rounded-xl bg-rose-950/70 border-2 border-rose-500 text-rose-200 font-bold text-sm sm:text-base flex items-center gap-3';
+                allBtns[item.correct].className = 'w-full text-left p-4 rounded-xl bg-emerald-950/60 border border-emerald-400 text-emerald-200 font-bold text-sm sm:text-base flex items-center gap-3';
+                fb.className = 'mt-5 p-4 rounded-xl border border-rose-500/40 bg-rose-950/50 text-rose-200 text-sm';
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-400 mr-1.5"></i> ${item.explanation}`;
+            }
+
+            document.getElementById('q-score-pill').textContent = `Score: ${qScore} / 5`;
+            fb.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('q-next-btn');
+            nextBtn.innerHTML = qIdx === bossQuestions.length - 1
+                ? 'Finish Gauntlet <i class="fa-solid fa-flag-checkered ml-1.5"></i>'
+                : 'Next Challenge <i class="fa-solid fa-arrow-right ml-1.5"></i>';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (qIdx < bossQuestions.length - 1) {
+                qIdx++;
+                renderBossQuestion();
+            } else {
+                document.getElementById('quiz-container').classList.add('hidden');
+                document.getElementById('quiz-complete-card').classList.remove('hidden');
+                document.getElementById('final-summary-text').textContent =
+                    `You scored ${qScore} out of ${bossQuestions.length} in the Polynomial Master's Gauntlet!`;
+
+                if (!gameState.completedStages[4]) {
+                    gameState.completedStages[4] = true;
+                    const earned = qScore * 25;
+                    if (earned > 0) addXP(earned, `Boss Battle Completed (${qScore}/5)!`);
+                    document.getElementById('badge-4').classList.remove('hidden');
+                }
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            qScore = 0;
+            document.getElementById('q-score-pill').textContent = 'Score: 0 / 5';
+            document.getElementById('quiz-complete-card').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderBossQuestion();
+        }
+
+        function openCertificate() {
+            const nameVal = document.getElementById('student-name-input').value.trim() || 'Class 8 Mathematician';
+            document.getElementById('cert-student-name').textContent = nameVal;
+            document.getElementById('cert-xp').textContent = `${gameState.xp} XP`;
+            document.getElementById('cert-rank').textContent = document.getElementById('rank-title').textContent;
+            document.getElementById('cert-score').textContent = `${qScore} / 5`;
+            document.getElementById('certificate-modal').classList.remove('hidden');
+        }
+
+        function closeCertificate() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+        }
+
+        // =====================================================================
+        // INITIALIZATION
+        // =====================================================================
+        window.onload = function () {
+            updateMysteryBox(2);
+            initStage1Sorter();
+            loadStage2Challenge();
+            initStage3Forge();
+            renderBossQuestion();
+        };
+    </script>
+</body>
+</html>
