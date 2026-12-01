@@ -1,0 +1,1960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nature's Fury & Sparks: Class 8 Science Lab</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #060b16;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
+        .font-mono-tech {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom Range Sliders */
+        input[type=range] {
+            -webkit-appearance: none;
+            background: transparent;
+        }
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            height: 20px;
+            width: 20px;
+            border-radius: 50%;
+            background: #38bdf8;
+            cursor: pointer;
+            margin-top: -7px;
+            box-shadow: 0 0 12px rgba(56, 189, 248, 0.8);
+            border: 2px solid #ffffff;
+            transition: transform 0.15s ease;
+        }
+        input[type=range]::-webkit-slider-thumb:hover {
+            transform: scale(1.15);
+        }
+        input[type=range]::-webkit-slider-runnable-track {
+            width: 100%;
+            height: 6px;
+            cursor: pointer;
+            background: #1e293b;
+            border-radius: 999px;
+        }
+        /* Animations */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .cyclone-spin {
+            transform-origin: center;
+            animation: spinSlow 8s linear infinite;
+        }
+        @keyframes pulseRing {
+            0% { transform: scale(0.95); opacity: 0.85; }
+            70% { transform: scale(1.45); opacity: 0; }
+            100% { transform: scale(1.45); opacity: 0; }
+        }
+        .pulse-node {
+            transform-origin: center;
+            animation: pulseRing 2s infinite;
+        }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            75% { transform: translateX(6px); }
+        }
+        .shake-anim {
+            animation: shake 0.3s ease-in-out 2;
+        }
+        @keyframes stormGlow {
+            0%, 100% { box-shadow: 0 0 16px rgba(56, 189, 248, 0.25); }
+            50% { box-shadow: 0 0 28px rgba(251, 191, 36, 0.45); }
+        }
+        .glow-card {
+            animation: stormGlow 3.5s infinite;
+        }
+        canvas {
+            display: block;
+            width: 100%;
+            border-radius: 0.75rem;
+        }
+        /* Print Styles for Certificate */
+        @media print {
+            body * { visibility: hidden; }
+            #certificate-modal, #certificate-modal * { visibility: visible; }
+            #certificate-modal {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: white !important;
+                color: black !important;
+            }
+            .no-print { display: none !important; }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-950 text-slate-100 selection:bg-sky-500 selection:text-slate-950">
+
+    <!-- Confetti / Spark Overlay Canvas -->
+    <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+    <!-- ===================================================================== -->
+    <!-- TOP GAMIFIED STUDENT HUD HEADER                                       -->
+    <!-- ===================================================================== -->
+    <header class="sticky top-0 z-40 bg-slate-900/90 backdrop-blur-md border-b border-slate-800 shadow-xl">
+        <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+            <!-- Brand Title -->
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-blue-600 to-amber-500 flex items-center justify-center text-white font-extrabold text-xl shadow-lg shadow-sky-500/30">
+                    <i class="fa-solid fa-cloud-bolt"></i>
+                </div>
+                <div>
+                    <h1 class="font-extrabold text-base sm:text-xl tracking-tight bg-gradient-to-r from-sky-300 via-cyan-200 to-amber-300 bg-clip-text text-transparent">
+                        NATURE'S FURY & SPARKS
+                    </h1>
+                    <p class="text-xs text-slate-400 font-medium">Class 8 Science Lab • Phenomena, Cyclones & Electrostatics</p>
+                </div>
+            </div>
+
+            <!-- HUD Controls: Sound Toggle, Rank, XP Bar, Quick Notes -->
+            <div class="flex items-center gap-2.5 sm:gap-3 bg-slate-800/90 px-3 py-2 rounded-2xl border border-slate-700/80">
+                <!-- Sound Toggle -->
+                <button onclick="toggleSound()" id="sound-btn" class="p-2 rounded-xl bg-slate-900 hover:bg-slate-700 text-sky-400 border border-slate-700 transition text-xs font-bold" title="Toggle Sound Effects">
+                    <i id="sound-icon" class="fa-solid fa-volume-high"></i>
+                </button>
+
+                <!-- Player Rank -->
+                <div class="flex items-center gap-2">
+                    <span id="rank-icon" class="text-amber-400 text-base sm:text-lg"><i class="fa-solid fa-binoculars"></i></span>
+                    <div>
+                        <div class="text-[10px] uppercase tracking-wider text-slate-400 font-bold">Lab Rank</div>
+                        <div id="rank-title" class="text-xs sm:text-sm font-extrabold text-amber-300">Storm Scout</div>
+                    </div>
+                </div>
+
+                <div class="h-8 w-[1px] bg-slate-700 hidden sm:block"></div>
+
+                <!-- XP Progress Bar -->
+                <div class="w-24 sm:w-36">
+                    <div class="flex justify-between text-xs font-bold mb-1">
+                        <span class="text-sky-400">XP</span>
+                        <span id="xp-text" class="font-mono-tech text-slate-200">0 / 500</span>
+                    </div>
+                    <div class="w-full h-2.5 bg-slate-950 rounded-full overflow-hidden border border-slate-700">
+                        <div id="xp-bar" class="h-full bg-gradient-to-r from-sky-400 via-cyan-400 to-amber-400 transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Quick Notes Modal Trigger -->
+                <button onclick="toggleNotesModal()" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 transition text-xs font-bold flex items-center gap-1.5" title="Class 8 Quick Notes">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                    <span class="hidden md:inline">Quick Notes</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Stage Navigation Stepper -->
+        <nav class="max-w-7xl mx-auto px-4 pb-2.5 pt-1 overflow-x-auto">
+            <div class="flex space-x-2 min-w-max">
+                <button onclick="switchStage(1)" id="tab-1" class="stage-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-sky-500 text-slate-950 shadow-md shadow-sky-500/25">
+                    <span class="w-5 h-5 rounded-full bg-slate-950/20 flex items-center justify-center text-xs">1</span>
+                    Outbreak Radar (Epidemic vs. Pandemic)
+                    <i id="badge-1" class="fa-solid fa-circle-check hidden text-emerald-950"></i>
+                </button>
+                <button onclick="switchStage(2)" id="tab-2" class="stage-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs">2</span>
+                    Wind Tunnel & Cyclone Eye
+                    <i id="badge-2" class="fa-solid fa-circle-check hidden text-emerald-400"></i>
+                </button>
+                <button onclick="switchStage(3)" id="tab-3" class="stage-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    <span class="w-5 h-5 rounded-full bg-slate-700 flex items-center justify-center text-xs">3</span>
+                    Spark & Induction Lab
+                    <i id="badge-3" class="fa-solid fa-circle-check hidden text-emerald-400"></i>
+                </button>
+                <button onclick="switchStage(4)" id="tab-4" class="stage-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700">
+                    <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xs"><i class="fa-solid fa-bolt"></i></span>
+                    Lightning & Boss Quiz
+                    <i id="badge-4" class="fa-solid fa-circle-check hidden text-emerald-400"></i>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Non-blocking Toast Banner -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+    <!-- ===================================================================== -->
+    <!-- MAIN STAGE CONTAINER                                                  -->
+    <!-- ===================================================================== -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 py-6">
+
+        <!-- ================================================================= -->
+        <!-- STAGE 1: OUTBREAK RADAR — EPIDEMIC VS. PANDEMIC                   -->
+        <!-- ================================================================= -->
+        <section id="stage-1" class="stage-section space-y-6">
+            <!-- Concept Header -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/15 text-rose-300 border border-rose-500/30 mb-2">
+                            STAGE 1 • PUBLIC HEALTH & DISEASE SPREAD
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Endemic, Epidemic vs. Pandemic</h2>
+                        <p class="text-slate-400 text-sm sm:text-base mt-1 max-w-3xl">
+                            When an infectious disease spreads rapidly among people, scientists classify it by its <strong class="text-sky-300">geographic scale</strong> and <strong class="text-amber-300">rate of transmission</strong>.
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2.5 shrink-0 text-center text-xs">
+                        <div class="bg-slate-950 p-3 rounded-xl border border-emerald-500/30">
+                            <div class="font-extrabold text-emerald-400">Endemic</div>
+                            <div class="text-slate-400 mt-0.5">Baseline in 1 area</div>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-amber-500/30">
+                            <div class="font-extrabold text-amber-400">Epidemic</div>
+                            <div class="text-slate-400 mt-0.5">Sudden surge in 1 region</div>
+                        </div>
+                        <div class="bg-slate-950 p-3 rounded-xl border border-rose-500/30">
+                            <div class="font-extrabold text-rose-400">Pandemic</div>
+                            <div class="text-slate-400 mt-0.5">Spreads across continents</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Interactive Outbreak Radar Simulator -->
+                <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <h3 class="font-extrabold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-satellite-dish text-rose-400"></i> Global Outbreak Radar Simulator
+                        </h3>
+                        <!-- Mode Toggles -->
+                        <div class="flex rounded-xl bg-slate-950 p-1 border border-slate-800">
+                            <button onclick="setOutbreakMode('endemic')" id="ob-btn-endemic" class="ob-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">Endemic</button>
+                            <button onclick="setOutbreakMode('epidemic')" id="ob-btn-epidemic" class="ob-mode-btn px-3 py-1 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition">Epidemic</button>
+                            <button onclick="setOutbreakMode('pandemic')" id="ob-btn-pandemic" class="ob-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition">Pandemic</button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive SVG World Region Map -->
+                    <div class="relative bg-slate-950 rounded-xl border border-slate-800 p-3 overflow-hidden">
+                        <svg id="radar-svg" viewBox="0 0 600 280" class="w-full h-auto">
+                            <!-- Grid Lines -->
+                            <g stroke="#1e293b" stroke-width="1">
+                                <line x1="0" y1="70" x2="600" y2="70"/>
+                                <line x1="0" y1="140" x2="600" y2="140"/>
+                                <line x1="0" y1="210" x2="600" y2="210"/>
+                                <line x1="150" y1="0" x2="150" y2="280"/>
+                                <line x1="300" y1="0" x2="300" y2="280"/>
+                                <line x1="450" y1="0" x2="450" y2="280"/>
+                            </g>
+
+                            <!-- Stylized Continent Silhouettes -->
+                            <!-- North & South America -->
+                            <path d="M70,45 L145,45 L165,95 L130,125 L155,165 L140,235 L110,235 L105,165 L80,120 Z" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                            <text x="115" y="95" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">AMERICAS</text>
+
+                            <!-- Europe & Africa -->
+                            <path d="M255,40 L335,40 L345,95 L360,145 L330,225 L290,225 L275,150 L250,100 Z" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                            <text x="302" y="90" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">EUROPE & AFRICA</text>
+
+                            <!-- Asia & Oceania (Origin Epicenter) -->
+                            <path d="M380,45 L520,45 L540,125 L485,155 L535,205 L495,230 L455,195 L410,145 L380,105 Z" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+                            <text x="455" y="90" fill="#94a3b8" font-size="11" font-weight="bold" text-anchor="middle">ASIA & OCEANIA</text>
+
+                            <!-- Travel / Spread Routes (Shown in Pandemic) -->
+                            <g id="pandemic-routes" stroke="#f43f5e" stroke-width="2" stroke-dasharray="6,4" fill="none" opacity="0">
+                                <path d="M430,115 Q365,65 310,105"/>
+                                <path d="M310,105 Q215,65 125,110"/>
+                                <path d="M430,115 Q465,165 505,205"/>
+                            </g>
+
+                            <!-- Infection Nodes Group (Populated dynamically by JS) -->
+                            <g id="infection-nodes-layer"></g>
+                        </svg>
+
+                        <!-- Radar Status Overlay -->
+                        <div class="mt-2 flex flex-wrap items-center justify-between gap-2 bg-slate-900/90 px-3 py-2 rounded-lg border border-slate-800 text-xs">
+                            <span id="radar-status-text" class="font-bold text-amber-300">
+                                EPIDEMIC: Rapid outbreak concentrated in 1 region (Asia).
+                            </span>
+                            <span id="radar-cases-pill" class="font-math font-bold text-rose-400">Active Cases: 18,500</span>
+                        </div>
+                    </div>
+
+                    <!-- Sliders for R0 and Containment -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1.5">
+                                <span class="text-rose-300">Transmission Rate ($R_0$)</span>
+                                <span id="r0-val" class="font-math text-rose-400">2.5</span>
+                            </div>
+                            <input type="range" id="r0-slider" min="0.8" max="5.0" step="0.2" value="2.5" class="w-full" oninput="updateOutbreakSim()">
+                            <p class="text-[10px] text-slate-400 mt-1">Average people infected by 1 sick person.</p>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold mb-1.5">
+                                <span class="text-emerald-300">Containment & Vaccination</span>
+                                <span id="contain-val" class="font-math text-emerald-400">30%</span>
+                            </div>
+                            <input type="range" id="contain-slider" min="0" max="90" step="10" value="30" class="w-full" oninput="updateOutbreakSim()">
+                            <p class="text-[10px] text-slate-400 mt-1">Quarantine, hygiene, masks & vaccines slow spread.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Scenario Classifier Mission (+100 XP) -->
+                <div class="lg:col-span-5 bg-slate-900 border-2 border-amber-500/40 rounded-2xl p-5 sm:p-6 shadow-xl glow-card flex flex-col justify-between space-y-4">
+                    <div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-crosshairs text-rose-400"></i> Radar Mission (+100 XP)
+                            </span>
+                            <span id="s1-score-pill" class="text-xs font-math font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-emerald-400">Classified: 0 / 4</span>
+                        </div>
+                        <h3 class="font-extrabold text-lg text-white">Epidemic vs. Pandemic Case Files</h3>
+                        <p class="text-xs sm:text-sm text-slate-400 mt-1">
+                            Read each real-world health scenario and classify whether it is an <strong class="text-amber-300">Epidemic</strong> or a <strong class="text-rose-300">Pandemic</strong>!
+                        </p>
+
+                        <!-- Active Case Card -->
+                        <div class="mt-4 bg-slate-950 border border-slate-800 rounded-xl p-4 space-y-3">
+                            <div class="flex items-center justify-between text-[11px] font-bold text-slate-400 uppercase">
+                                <span id="case-num">Case File 1 of 4</span>
+                                <span class="text-sky-400"><i class="fa-solid fa-file-medical mr-1"></i>WHO Report</span>
+                            </div>
+                            <p id="case-text" class="text-sm sm:text-base font-bold text-white leading-relaxed">
+                                Loading case file...
+                            </p>
+                        </div>
+
+                        <!-- Choice Buttons -->
+                        <div class="grid grid-cols-2 gap-3 mt-4">
+                            <button onclick="classifyCase('Epidemic')" class="py-3.5 px-4 rounded-xl bg-amber-500/15 hover:bg-amber-500/30 border-2 border-amber-500/50 text-amber-300 font-extrabold text-sm transition flex flex-col items-center gap-1">
+                                <i class="fa-solid fa-location-dot text-lg"></i>
+                                <span>EPIDEMIC</span>
+                                <span class="text-[10px] font-normal text-slate-300">Localized Region</span>
+                            </button>
+                            <button onclick="classifyCase('Pandemic')" class="py-3.5 px-4 rounded-xl bg-rose-500/15 hover:bg-rose-500/30 border-2 border-rose-500/50 text-rose-300 font-extrabold text-sm transition flex flex-col items-center gap-1">
+                                <i class="fa-solid fa-earth-americas text-lg"></i>
+                                <span>PANDEMIC</span>
+                                <span class="text-[10px] font-normal text-slate-300">Global / Multi-Continent</span>
+                            </button>
+                        </div>
+
+                        <div id="case-feedback" class="hidden mt-4 p-3.5 rounded-xl border text-xs sm:text-sm font-medium"></div>
+                    </div>
+
+                    <div class="bg-slate-950/80 p-3 rounded-xl border border-slate-800 text-xs text-slate-400">
+                        <strong class="text-sky-300">Memory Trick:</strong> <strong>Pan</strong> = All/Everywhere (like <em>Pan-India</em> or <em>Panorama</em>) → A <strong>Pan</strong>demic affects people all across the globe!
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STAGE 2: WIND TUNNEL & CYCLONE EYE LAB                            -->
+        <!-- ================================================================= -->
+        <section id="stage-2" class="stage-section hidden space-y-6">
+            <!-- Concept Header -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-sky-500/15 text-sky-300 border border-sky-500/30 mb-2">
+                            STAGE 2 • ATMOSPHERIC PRESSURE & STORMS
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Air, Wind, Storms & Cyclones</h2>
+                        <p class="text-slate-400 text-sm sm:text-base mt-1 max-w-3xl">
+                            <strong>Golden Rule of Wind:</strong> Air always moves from a region of <strong class="text-sky-300">High Air Pressure</strong> to a region of <strong class="text-rose-300">Low Air Pressure</strong>. Greater the pressure difference, faster the wind!
+                        </p>
+                    </div>
+                    <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-xs space-y-1 shrink-0">
+                        <div class="font-extrabold text-amber-300">High-Speed Winds = Low Pressure</div>
+                        <div>• Warm air expands, becomes lighter & rises up</div>
+                        <div>• Cooler, denser air rushes in to take its place</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Interactive Wind Tunnel & Pressure Simulator -->
+                <div class="lg:col-span-6 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl flex flex-col justify-between space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-extrabold text-white flex items-center gap-2">
+                            <i class="fa-solid fa-wind text-sky-400"></i> Convection & Wind Speed Tunnel
+                        </h3>
+                        <span id="wind-category-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                            Gentle Breeze (25 km/h)
+                        </span>
+                    </div>
+
+                    <!-- Simulation Canvas -->
+                    <div class="relative bg-slate-950 rounded-xl border border-slate-800 overflow-hidden" style="height: 250px;">
+                        <canvas id="canvas-wind"></canvas>
+                    </div>
+
+                    <!-- Temperature / Pressure Difference Controls -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-3">
+                        <div class="flex justify-between text-xs sm:text-sm font-bold">
+                            <span class="text-amber-300">Solar Heating / Pressure Difference ($\Delta P$)</span>
+                            <span id="temp-diff-label" class="font-math text-amber-400">ΔT = 8°C (Low)</span>
+                        </div>
+                        <input type="range" id="wind-heat-slider" min="2" max="30" step="2" value="8" class="w-full" oninput="updateWindParams()">
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs pt-1">
+                            <div class="bg-slate-900 p-2 rounded-lg border border-slate-800">
+                                <div class="text-slate-400 text-[10px]">Sea (Cool / High P)</div>
+                                <div id="sea-pressure-val" class="font-math font-bold text-sky-400">1018 hPa</div>
+                            </div>
+                            <div class="bg-slate-900 p-2 rounded-lg border border-slate-800">
+                                <div class="text-slate-400 text-[10px]">Anemometer Speed</div>
+                                <div id="wind-speed-val" class="font-math font-bold text-white">32 km/h</div>
+                            </div>
+                            <div class="bg-slate-900 p-2 rounded-lg border border-slate-800">
+                                <div class="text-slate-400 text-[10px]">Land (Warm / Low P)</div>
+                                <div id="land-pressure-val" class="font-math font-bold text-rose-400">1010 hPa</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Interactive Cyclone Anatomy Explorer + Mission (+125 XP) -->
+                <div class="lg:col-span-6 bg-slate-900 border-2 border-sky-500/40 rounded-2xl p-5 shadow-xl glow-card flex flex-col justify-between space-y-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-sky-300 flex items-center gap-1.5">
+                            <i class="fa-solid fa-hurricane text-amber-400"></i> Cyclone Anatomy & Mission (+125 XP)
+                        </span>
+                        <span id="s2-mission-status" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">Inspect All 3 Zones</span>
+                    </div>
+
+                    <!-- Interactive Spinning Cyclone SVG -->
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center bg-slate-950 p-4 rounded-xl border border-slate-800">
+                        <div class="sm:col-span-6 flex justify-center">
+                            <svg viewBox="0 0 220 220" class="w-48 h-48">
+                                <!-- Outer Spiral Rainbands -->
+                                <g class="cyclone-spin">
+                                    <circle cx="110" cy="110" r="95" fill="none" stroke="#1e3a8a" stroke-width="14" stroke-dasharray="45 20" opacity="0.7"/>
+                                    <path d="M110,15 A95,95 0 0,1 205,110" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+                                    <path d="M110,205 A95,95 0 0,1 15,110" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+                                    <!-- Eye Wall Ring -->
+                                    <circle cx="110" cy="110" r="52" fill="none" stroke="#f59e0b" stroke-width="16" stroke-dasharray="30 10" opacity="0.85"/>
+                                </g>
+                                <!-- Clickable Zones -->
+                                <circle onclick="inspectCycloneZone('rainbands')" cx="110" cy="110" r="95" fill="transparent" stroke="transparent" stroke-width="25" class="cursor-pointer"/>
+                                <circle onclick="inspectCycloneZone('eyewall')" cx="110" cy="110" r="52" fill="transparent" stroke="transparent" stroke-width="20" class="cursor-pointer"/>
+                                <!-- Calm Eye Center -->
+                                <circle onclick="inspectCycloneZone('eye')" cx="110" cy="110" r="24" fill="#0f172a" stroke="#38bdf8" stroke-width="3" class="cursor-pointer hover:fill-slate-800 transition"/>
+                                <text onclick="inspectCycloneZone('eye')" x="110" y="114" fill="#e2e8f0" font-size="11" font-weight="bold" text-anchor="middle" class="cursor-pointer">EYE</text>
+                            </svg>
+                        </div>
+
+                        <!-- Zone Buttons & Details -->
+                        <div class="sm:col-span-6 space-y-2">
+                            <div class="text-[11px] font-bold uppercase text-slate-400">Tap a Cyclone Zone to Inspect:</div>
+                            <button onclick="inspectCycloneZone('eye')" id="cz-btn-eye" class="w-full text-left px-3 py-2 rounded-lg bg-slate-900 hover:bg-sky-500/20 border border-slate-700 text-xs font-bold text-sky-300 flex justify-between items-center transition">
+                                <span>1. The Calm Eye</span>
+                                <i id="cz-chk-eye" class="fa-regular fa-circle text-slate-500"></i>
+                            </button>
+                            <button onclick="inspectCycloneZone('eyewall')" id="cz-btn-eyewall" class="w-full text-left px-3 py-2 rounded-lg bg-slate-900 hover:bg-amber-500/20 border border-slate-700 text-xs font-bold text-amber-300 flex justify-between items-center transition">
+                                <span>2. The Eye Wall</span>
+                                <i id="cz-chk-eyewall" class="fa-regular fa-circle text-slate-500"></i>
+                            </button>
+                            <button onclick="inspectCycloneZone('rainbands')" id="cz-btn-rainbands" class="w-full text-left px-3 py-2 rounded-lg bg-slate-900 hover:bg-indigo-500/20 border border-slate-700 text-xs font-bold text-indigo-300 flex justify-between items-center transition">
+                                <span>3. Spiral Rainbands</span>
+                                <i id="cz-chk-rainbands" class="fa-regular fa-circle text-slate-500"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Zone Inspector Readout Box -->
+                    <div id="cyclone-info-box" class="bg-slate-950/90 border border-slate-800 rounded-xl p-4 text-xs sm:text-sm space-y-1">
+                        <div class="font-extrabold text-sky-300">Tap any of the 3 zones above!</div>
+                        <p class="text-slate-400">Discover why the center of a cyclone is eerily calm while the ring surrounding it has the most destructive winds (150–250 km/h).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STAGE 3: SPARK & INDUCTION LAB (CHARGE TRANSFER & INDUCTION)      -->
+        <!-- ================================================================= -->
+        <section id="stage-3" class="stage-section hidden space-y-6">
+            <!-- Concept Header -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-purple-500/15 text-purple-300 border border-purple-500/30 mb-2">
+                            STAGE 3 • STATIC ELECTRICITY & ELECTROSCOPE
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Transfer of Charge & Electrostatic Induction</h2>
+                        <p class="text-slate-400 text-sm sm:text-base mt-1 max-w-3xl">
+                            <strong>Like charges repel (+ and +, or − and −)</strong> while <strong class="text-sky-300">unlike charges attract (+ and −)</strong>. Explore the 3 ways an object becomes electrically charged!
+                        </p>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 shrink-0 text-center text-xs">
+                        <div class="bg-slate-950 p-2.5 rounded-xl border border-amber-500/30">
+                            <div class="font-extrabold text-amber-400">1. Friction</div>
+                            <div class="text-slate-400 mt-0.5">Rubbing transfers $e^-$</div>
+                        </div>
+                        <div class="bg-slate-950 p-2.5 rounded-xl border border-sky-500/30">
+                            <div class="font-extrabold text-sky-400">2. Conduction</div>
+                            <div class="text-slate-400 mt-0.5">Direct touch shares charge</div>
+                        </div>
+                        <div class="bg-slate-950 p-2.5 rounded-xl border border-purple-500/30">
+                            <div class="font-extrabold text-purple-400">3. Induction</div>
+                            <div class="text-slate-400 mt-0.5">No contact! Rearranges $e^-$</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Interactive Mode Selector Tabs -->
+            <div class="flex flex-wrap gap-2">
+                <button onclick="setChargeLabMode('friction')" id="cl-tab-friction" class="cl-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-500 text-slate-950 transition">
+                    <i class="fa-solid fa-hand-sparkles mr-1.5"></i> Mode A: Charging by Rubbing (Friction)
+                </button>
+                <button onclick="setChargeLabMode('conduction')" id="cl-tab-conduction" class="cl-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <i class="fa-solid fa-bolt mr-1.5"></i> Mode B: Gold-Leaf Electroscope (Conduction)
+                </button>
+                <button onclick="setChargeLabMode('induction')" id="cl-tab-induction" class="cl-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700 transition">
+                    <i class="fa-solid fa-magnet mr-1.5"></i> Mode C: Electrostatic Induction (No Contact!)
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left: Interactive Electrostatics Bench -->
+                <div class="lg:col-span-7 bg-slate-900 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-4">
+                    <!-- MODE A: FRICTION -->
+                    <div id="cl-panel-friction" class="cl-panel space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-white">Rub Plastic Rod with Wool Cloth</h3>
+                            <span id="friction-charge-badge" class="text-xs font-math font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-300">Net Charge: 0 (Neutral)</span>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 text-center space-y-4">
+                            <svg viewBox="0 0 460 170" class="w-full max-w-md mx-auto h-auto">
+                                <!-- Wool Cloth -->
+                                <rect id="wool-rect" x="45" y="45" width="130" height="80" rx="14" fill="#334155" stroke="#94a3b8" stroke-width="2"/>
+                                <text x="110" y="75" fill="#f8fafc" font-size="13" font-weight="bold" text-anchor="middle">WOOL CLOTH</text>
+                                <text id="wool-charge-txt" x="110" y="102" fill="#fbbf24" font-size="14" font-weight="bold" text-anchor="middle">Neutral (0)</text>
+
+                                <!-- Electron Transfer Arrow -->
+                                <g id="e-transfer-arrow" opacity="0.2">
+                                    <line x1="185" y1="85" x2="245" y2="85" stroke="#38bdf8" stroke-width="3" stroke-dasharray="4,4"/>
+                                    <polygon points="245,80 255,85 245,90" fill="#38bdf8"/>
+                                    <text x="218" y="74" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">e⁻</text>
+                                </g>
+
+                                <!-- Plastic / Ebonite Rod -->
+                                <rect id="rod-rect" x="265" y="65" width="155" height="40" rx="10" fill="#1e293b" stroke="#64748b" stroke-width="2"/>
+                                <text x="342" y="83" fill="#f8fafc" font-size="12" font-weight="bold" text-anchor="middle">PLASTIC ROD</text>
+                                <text id="rod-charge-txt" x="342" y="99" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">Neutral (0)</text>
+                            </svg>
+
+                            <div class="flex flex-wrap justify-center gap-3">
+                                <button onclick="rubRodAction()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm shadow-lg transition">
+                                    <i class="fa-solid fa-hand-sparkles mr-1.5"></i> Rub Rod with Wool
+                                </button>
+                                <button onclick="resetFrictionLab()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-xs border border-slate-700 transition">
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400">
+                            <strong>NCERT Rule:</strong> When a plastic refill/rod is rubbed with wool or polythene, electrons ($e^-$) move from wool to plastic. Plastic becomes <strong>negatively charged (−)</strong> and wool becomes equally <strong>positively charged (+)</strong>.
+                        </p>
+                    </div>
+
+                    <!-- MODE B: GOLD-LEAF ELECTROSCOPE -->
+                    <div id="cl-panel-conduction" class="cl-panel hidden space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-white">Gold-Leaf Electroscope (Conduction)</h3>
+                            <span id="elec-leaf-status" class="text-xs font-math font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-300">Leaves: Closed (0°)</span>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-center space-y-3">
+                            <svg viewBox="0 0 360 220" class="w-full max-w-sm mx-auto h-auto">
+                                <!-- Glass Jar -->
+                                <rect x="105" y="75" width="150" height="130" rx="16" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+                                <!-- Insulating Cork -->
+                                <rect x="155" y="65" width="50" height="18" rx="4" fill="#92400e"/>
+                                <!-- Metal Brass Disc at Top -->
+                                <ellipse cx="180" cy="45" rx="34" ry="8" fill="#fbbf24" stroke="#f59e0b" stroke-width="2"/>
+                                <!-- Metal Rod inside Jar -->
+                                <line x1="180" y1="45" x2="180" y2="140" stroke="#fbbf24" stroke-width="4"/>
+
+                                <!-- Left Gold Foil Leaf -->
+                                <line id="leaf-left" x1="180" y1="140" x2="176" y2="188" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
+                                <!-- Right Gold Foil Leaf -->
+                                <line id="leaf-right" x1="180" y1="140" x2="184" y2="188" stroke="#fde047" stroke-width="3.5" stroke-linecap="round"/>
+
+                                <!-- Charge Labels on Leaves -->
+                                <text id="leaf-charges-txt" x="180" y="198" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle"></text>
+                            </svg>
+
+                            <div class="flex flex-wrap justify-center gap-2.5">
+                                <button onclick="touchElectroscope('negative')" class="px-4 py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs shadow transition">
+                                    Touch with (−) Plastic Rod
+                                </button>
+                                <button onclick="touchElectroscope('positive')" class="px-4 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs shadow transition">
+                                    Touch with (+) Glass Rod
+                                </button>
+                                <button onclick="touchElectroscope('earth')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs shadow transition">
+                                    <i class="fa-solid fa-hand mr-1"></i> Touch Disc (Earthing)
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400">
+                            <strong>Why do the foil leaves diverge?</strong> Both gold leaves receive the <strong>same type of charge</strong> through the metal rod, and <strong>like charges repel</strong> each other! Touching the disc with your hand transfers charge to the Earth (<strong>Earthing</strong>), collapsing the leaves.
+                        </p>
+                    </div>
+
+                    <!-- MODE C: ELECTROSTATIC INDUCTION -->
+                    <div id="cl-panel-induction" class="cl-panel hidden space-y-4">
+                        <div class="flex items-center justify-between">
+                            <h3 class="font-extrabold text-white">Electrostatic Induction (No Touching!)</h3>
+                            <span id="ind-state-badge" class="text-xs font-math font-bold px-3 py-1 rounded-full bg-purple-500/20 text-purple-300">Step 1: Rod Far Away</span>
+                        </div>
+                        <div class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-center space-y-3">
+                            <svg viewBox="0 0 460 185" class="w-full max-w-md mx-auto h-auto">
+                                <!-- Charged Rod (Moves closer when button clicked) -->
+                                <g id="ind-rod-group" transform="translate(0, 0)">
+                                    <rect x="25" y="65" width="115" height="34" rx="8" fill="#0284c7" stroke="#38bdf8" stroke-width="2"/>
+                                    <text x="82" y="86" fill="#ffffff" font-size="13" font-weight="bold" text-anchor="middle">− − − − −</text>
+                                    <text x="82" y="55" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">Charged Rod (−)</text>
+                                </g>
+
+                                <!-- Insulated Stand -->
+                                <rect x="275" y="135" width="20" height="35" fill="#475569"/>
+                                <rect x="250" y="165" width="70" height="10" rx="3" fill="#64748b"/>
+
+                                <!-- Neutral Metal Sphere -->
+                                <circle cx="285" cy="82" r="54" fill="#1e293b" stroke="#94a3b8" stroke-width="3"/>
+                                <text x="285" y="20" fill="#cbd5e1" font-size="11" font-weight="bold" text-anchor="middle">Metal Sphere on Insulating Stand</text>
+
+                                <!-- Induced Charges inside Sphere -->
+                                <g id="ind-charges-neutral">
+                                    <text x="285" y="86" fill="#94a3b8" font-size="12" font-weight="bold" text-anchor="middle">+ − + − (Neutral)</text>
+                                </g>
+                                <g id="ind-charges-polarized" opacity="0">
+                                    <text x="250" y="72" fill="#f43f5e" font-size="15" font-weight="bold" text-anchor="middle">+</text>
+                                    <text x="246" y="92" fill="#f43f5e" font-size="15" font-weight="bold" text-anchor="middle">+</text>
+                                    <text x="252" y="110" fill="#f43f5e" font-size="15" font-weight="bold" text-anchor="middle">+</text>
+                                    <text x="320" y="72" fill="#38bdf8" font-size="16" font-weight="bold" text-anchor="middle">−</text>
+                                    <text x="324" y="92" fill="#38bdf8" font-size="16" font-weight="bold" text-anchor="middle">−</text>
+                                    <text x="318" y="110" fill="#38bdf8" font-size="16" font-weight="bold" text-anchor="middle">−</text>
+                                </g>
+                                <g id="ind-charges-positive-locked" opacity="0">
+                                    <text x="285" y="86" fill="#f43f5e" font-size="14" font-weight="bold" text-anchor="middle">+ + + + + (+)</text>
+                                </g>
+
+                                <!-- Ground Wire (Shown when earthed) -->
+                                <g id="ind-ground-wire" opacity="0">
+                                    <polyline points="339,82 395,82 395,150" fill="none" stroke="#10b981" stroke-width="3"/>
+                                    <line x1="380" y1="150" x2="410" y2="150" stroke="#10b981" stroke-width="3"/>
+                                    <line x1="386" y1="157" x2="404" y2="157" stroke="#10b981" stroke-width="2"/>
+                                    <text x="405" y="72" fill="#10b981" font-size="10" font-weight="bold" text-anchor="middle">e⁻ flow to Earth</text>
+                                </g>
+                            </svg>
+
+                            <div class="flex flex-wrap justify-center gap-2">
+                                <button onclick="stepInduction(1)" class="px-3.5 py-2 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-extrabold text-xs transition">
+                                    1. Bring (−) Rod Near
+                                </button>
+                                <button onclick="stepInduction(2)" class="px-3.5 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition">
+                                    2. Earth Far Side
+                                </button>
+                                <button onclick="stepInduction(3)" class="px-3.5 py-2 rounded-xl bg-rose-500 hover:bg-rose-400 text-white font-extrabold text-xs transition">
+                                    3. Remove Earth & Rod
+                                </button>
+                                <button onclick="stepInduction(0)" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold text-xs border border-slate-700 transition">
+                                    Reset
+                                </button>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-400">
+                            <strong>Electrostatic Induction:</strong> Bringing a negatively charged rod <em>near</em> a neutral conductor repels free electrons to the far side without touching! Earthing drains those electrons, leaving a permanent <strong>opposite (+) charge</strong>.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Right: Hands-On Electroscope Lab Mission (+125 XP) -->
+                <div class="lg:col-span-5 bg-slate-900 border-2 border-purple-500/40 rounded-2xl p-5 sm:p-6 shadow-xl glow-card flex flex-col justify-between space-y-4">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-purple-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-flask text-amber-400"></i> Lab Practical (+125 XP)
+                            </span>
+                            <span id="s3-badge-status" class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300">In Progress</span>
+                        </div>
+
+                        <h3 class="font-extrabold text-lg text-white">3-Step Electrostatics Practical</h3>
+                        <p class="text-xs sm:text-sm text-slate-400">
+                            Complete all three hands-on experiments in the bench on the left to unlock your Charge Tracker badge:
+                        </p>
+
+                        <div class="space-y-2.5 text-xs sm:text-sm">
+                            <div id="prac-step-1" class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                                <span><strong>Task 1:</strong> Rub the Plastic Rod with Wool (Mode A)</span>
+                                <i class="fa-regular fa-circle text-slate-500"></i>
+                            </div>
+                            <div id="prac-step-2" class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                                <span><strong>Task 2:</strong> Diverge & Earth the Electroscope (Mode B)</span>
+                                <i class="fa-regular fa-circle text-slate-500"></i>
+                            </div>
+                            <div id="prac-step-3" class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                                <span><strong>Task 3:</strong> Induce a (+) Charge without Contact (Mode C)</span>
+                                <i class="fa-regular fa-circle text-slate-500"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800 text-xs text-slate-300 space-y-1">
+                        <div class="font-bold text-amber-300">NCERT Exam Checkpoint:</div>
+                        <p>• Repulsion is the <strong>surest test</strong> of electrification (since a charged object can attract both oppositely charged and neutral objects via induction!).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================= -->
+        <!-- STAGE 4: LIGHTNING STRIKE LAB, BOSS QUIZ & CERTIFICATE            -->
+        <!-- ================================================================= -->
+        <section id="stage-4" class="stage-section hidden space-y-6">
+            <!-- Interactive Lightning & Lightning Conductor Simulator -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-xl">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-4">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/15 text-amber-300 border border-amber-500/30 mb-2">
+                            STAGE 4 • THUNDERCLOUDS, LIGHTNING & PROTECTION
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Lightning Strike & Lightning Conductor Simulator</h2>
+                        <p class="text-slate-400 text-sm mt-1 max-w-3xl">
+                            Inside a thundercloud, rising air currents and falling water droplets separate <strong class="text-rose-300">positive charges (+)</strong> to the top and <strong class="text-sky-300">negative charges (−)</strong> to the bottom. When charge builds up, air breaks down and a massive electric spark (<strong class="text-amber-300">Lightning</strong>) strikes!
+                        </p>
+                    </div>
+                    <div class="flex flex-wrap gap-2 shrink-0">
+                        <button onclick="toggleLightningRod()" id="lrod-toggle-btn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 text-xs font-extrabold transition">
+                            <i class="fa-solid fa-shield-halved mr-1.5"></i> Lightning Conductor: OFF
+                        </button>
+                        <button onclick="triggerLightningBolt()" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold shadow-lg shadow-amber-500/25 transition">
+                            <i class="fa-solid fa-bolt mr-1.5"></i> Trigger Discharge Strike
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+                    <div class="lg:col-span-8 relative bg-slate-950 rounded-xl border border-slate-800 overflow-hidden" style="height: 250px;">
+                        <canvas id="canvas-lightning"></canvas>
+                    </div>
+                    <div class="lg:col-span-4 bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-2.5 text-xs">
+                        <div class="font-extrabold text-amber-300 text-sm"><i class="fa-solid fa-triangle-exclamation mr-1"></i> Lightning Safety Rules (NCERT)</div>
+                        <ul class="space-y-1.5 text-slate-300">
+                            <li><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i> <strong>Indoors:</strong> Unplug TVs/computers; avoid wired phones & bathing in running water.</li>
+                            <li><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i> <strong>Outdoors:</strong> Never shelter under tall isolated trees or carry metal-handled umbrellas.</li>
+                            <li><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i> <strong>Open Field:</strong> Squat low on the ground (hands on knees, head between hands)—do NOT lie flat!</li>
+                            <li><i class="fa-solid fa-check text-emerald-400 mr-1.5"></i> <strong>Buildings:</strong> A metallic <strong>Lightning Conductor</strong> provides an easy path for charge into the Earth.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5-Question Boss Battle Quiz -->
+            <div class="max-w-3xl mx-auto">
+                <div id="quiz-container" class="bg-slate-900 border-2 border-amber-500/40 rounded-2xl p-6 sm:p-8 shadow-2xl">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span id="q-progress" class="text-xs font-extrabold uppercase tracking-wider text-amber-400">Boss Question 1 of 5 (+150 XP)</span>
+                        <span id="q-score-pill" class="text-xs font-mono-tech font-bold px-3 py-1 rounded-full bg-slate-800 text-emerald-400">Score: 0 / 5</span>
+                    </div>
+
+                    <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden mb-6">
+                        <div id="q-bar" class="h-full bg-gradient-to-r from-sky-400 to-amber-400 transition-all duration-300" style="width: 20%"></div>
+                    </div>
+
+                    <h3 id="q-text" class="text-lg sm:text-xl font-bold text-white leading-snug mb-6">
+                        Loading question...
+                    </h3>
+
+                    <div id="q-options" class="space-y-3"></div>
+
+                    <div id="q-feedback" class="hidden mt-5 p-4 rounded-xl border text-sm"></div>
+
+                    <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+                        <button onclick="showQuizHint()" id="q-hint-btn" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold border border-slate-700 transition">
+                            <i class="fa-solid fa-lightbulb mr-1.5"></i> Need a Hint?
+                        </button>
+                        <button onclick="nextQuestion()" id="q-next-btn" class="hidden px-6 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-sm shadow-lg transition">
+                            Next Question <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Complete & Certificate Generator -->
+                <div id="quiz-complete-card" class="hidden bg-slate-900 border-2 border-emerald-500/50 rounded-2xl p-8 text-center shadow-2xl space-y-5">
+                    <div class="w-16 h-16 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-3xl mx-auto border border-emerald-500/40">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-extrabold text-white">Class 8 Lab Conquered!</h3>
+                    <p id="final-summary-text" class="text-slate-300 text-sm sm:text-base max-w-lg mx-auto"></p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-md mx-auto pt-2 text-left">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">Student Name</label>
+                            <input type="text" id="student-name-input" placeholder="e.g., Kabir Singh" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-sky-400 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-slate-400 mb-1">School Name</label>
+                            <input type="text" id="student-school-input" placeholder="e.g., DAV Public School" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-white focus:outline-none focus:border-sky-400 text-sm">
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap justify-center gap-3 pt-2">
+                        <button onclick="openCertificate()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-sky-400 to-amber-400 hover:opacity-95 text-slate-950 font-extrabold text-sm shadow-lg transition">
+                            <i class="fa-solid fa-certificate mr-2"></i> Generate Mastery Certificate
+                        </button>
+                        <button onclick="restartQuiz()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 transition">
+                            <i class="fa-solid fa-rotate-right mr-1.5"></i> Retake Quiz
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===================================================================== -->
+    <!-- CLASS 8 QUICK NOTES MODAL                                             -->
+    <!-- ===================================================================== -->
+    <div id="notes-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-extrabold text-lg text-white flex items-center gap-2">
+                    <i class="fa-solid fa-book-bookmark text-amber-400"></i> Class 8 Science Quick Notes
+                </h3>
+                <button onclick="toggleNotesModal()" class="text-slate-400 hover:text-white text-xl">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                    <div class="font-extrabold text-rose-300">1. Epidemic vs. Pandemic</div>
+                    <p class="text-slate-400 mt-1"><strong>Epidemic:</strong> Sudden outbreak of a disease in a specific community or region.<br><strong>Pandemic:</strong> An epidemic that spreads across multiple countries or continents globally.</p>
+                </div>
+                <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                    <div class="font-extrabold text-sky-300">2. Air, Wind & Cyclones</div>
+                    <p class="text-slate-400 mt-1">Air exerts pressure. High-speed winds are accompanied by <strong>reduced air pressure</strong>. Warm air rises, creating a low-pressure zone into which cool air rushes as wind.</p>
+                </div>
+                <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                    <div class="font-extrabold text-purple-300">3. Transfer of Charge</div>
+                    <p class="text-slate-400 mt-1"><strong>Conduction:</strong> Charging by direct contact.<br><strong>Induction:</strong> Charging an uncharged body by bringing a charged body <em>near</em> it without touching.</p>
+                </div>
+                <div class="bg-slate-950 p-3.5 rounded-xl border border-slate-800">
+                    <div class="font-extrabold text-amber-300">4. Lightning & Earthing</div>
+                    <p class="text-slate-400 mt-1"><strong>Earthing:</strong> Transferring charge from a charged object to the Earth.<br><strong>Lightning:</strong> Massive electric discharge between clouds or between clouds and Earth.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PRINTABLE CERTIFICATE OF MASTERY MODAL                                -->
+    <!-- ===================================================================== -->
+    <div id="certificate-modal" class="hidden fixed inset-0 z-50 bg-slate-950/90 backdrop-blur-md flex items-center justify-center p-4">
+        <div class="bg-white text-slate-900 rounded-2xl max-w-2xl w-full p-8 border-8 border-double border-sky-600 shadow-2xl relative text-center space-y-4">
+            <div class="w-14 h-14 rounded-2xl bg-sky-600 text-white text-2xl flex items-center justify-center mx-auto shadow-md">
+                <i class="fa-solid fa-cloud-bolt"></i>
+            </div>
+            <div class="uppercase tracking-widest text-xs font-extrabold text-slate-500">NCERT Class 8 Science • Official Lab Achievement</div>
+            <h2 class="text-3xl font-extrabold text-slate-900">WEATHER & ELECTRO MASTER</h2>
+            <p class="text-sm text-slate-600">This certifies that</p>
+            <div id="cert-student-name" class="text-2xl sm:text-3xl font-extrabold text-sky-700 border-b-2 border-slate-300 inline-block px-8 pb-1">
+                Student Name
+            </div>
+            <div id="cert-school-name" class="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Class 8 Science Explorer
+            </div>
+            <p class="text-sm text-slate-700 max-w-lg mx-auto leading-relaxed">
+                has successfully mastered <strong>Epidemics & Pandemics, Air Pressure & Cyclones, Transfer of Charge, Electrostatic Induction, and Lightning Safety</strong> in the Class 8 Interactive Science Lab.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4 pt-2 text-xs font-bold text-slate-600">
+                <div class="bg-slate-100 px-4 py-2 rounded-lg">Total XP: <span id="cert-xp" class="text-sky-600">500 XP</span></div>
+                <div class="bg-slate-100 px-4 py-2 rounded-lg">Rank: <span id="cert-rank" class="text-emerald-600">Weather & Electro Master</span></div>
+                <div class="bg-slate-100 px-4 py-2 rounded-lg">Boss Quiz: <span id="cert-score" class="text-amber-600">5/5</span></div>
+            </div>
+            <div class="pt-4 flex justify-center gap-3 no-print">
+                <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">
+                    <i class="fa-solid fa-print mr-1.5"></i> Print / Save PDF
+                </button>
+                <button onclick="closeCertificate()" class="px-5 py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition">
+                    Close
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // WEB AUDIO API SOUND SYNTHESIZER (NO EXTERNAL AUDIO URLS)
+        // =====================================================================
+        const audioState = { enabled: true, ctx: null };
+
+        function initAudio() {
+            if (!audioState.ctx) {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (AudioCtx) audioState.ctx = new AudioCtx();
+            }
+            if (audioState.ctx && audioState.ctx.state === 'suspended') {
+                audioState.ctx.resume();
+            }
+        }
+
+        function toggleSound() {
+            audioState.enabled = !audioState.enabled;
+            const icon = document.getElementById('sound-icon');
+            icon.className = audioState.enabled ? 'fa-solid fa-volume-high' : 'fa-solid fa-volume-xmark text-slate-500';
+            showToast(audioState.enabled ? 'Sound effects enabled' : 'Sound effects muted', 'info');
+        }
+
+        function playSound(type) {
+            if (!audioState.enabled) return;
+            try {
+                initAudio();
+                const ctx = audioState.ctx;
+                if (!ctx) return;
+                const now = ctx.currentTime;
+
+                if (type === 'chime') {
+                    [523.25, 659.25, 783.99].forEach((freq, i) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        osc.type = 'sine';
+                        osc.frequency.setValueAtTime(freq, now + i * 0.08);
+                        gain.gain.setValueAtTime(0.12, now + i * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.35);
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        osc.start(now + i * 0.08);
+                        osc.stop(now + i * 0.08 + 0.36);
+                    });
+                } else if (type === 'buzz') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(140, now);
+                    osc.frequency.linearRampToValueAtTime(95, now + 0.25);
+                    gain.gain.setValueAtTime(0.12, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.27);
+                } else if (type === 'spark') {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'square';
+                    osc.frequency.setValueAtTime(900, now);
+                    osc.frequency.exponentialRampToValueAtTime(180, now + 0.12);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.14);
+                } else if (type === 'thunder') {
+                    // Filtered noise burst for thunder rumble
+                    const bufferSize = ctx.sampleRate * 0.9;
+                    const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+                    const data = buffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        data[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.35));
+                    }
+                    const noise = ctx.createBufferSource();
+                    noise.buffer = buffer;
+                    const filter = ctx.createBiquadFilter();
+                    filter.type = 'lowpass';
+                    filter.frequency.setValueAtTime(220, now);
+                    const gain = ctx.createGain();
+                    gain.gain.setValueAtTime(0.35, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.88);
+                    noise.connect(filter);
+                    filter.connect(gain);
+                    gain.connect(ctx.destination);
+                    noise.start(now);
+                }
+            } catch (e) {
+                // Ignore audio errors on restricted devices
+            }
+        }
+
+        // =====================================================================
+        // CONFETTI PARTICLE BURST
+        // =====================================================================
+        let confettiParticles = [];
+        function triggerConfetti() {
+            const canvas = document.getElementById('confetti-canvas');
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            const colors = ['#38bdf8', '#fbbf24', '#34d399', '#f43f5e', '#a855f7'];
+            for (let i = 0; i < 65; i++) {
+                confettiParticles.push({
+                    x: window.innerWidth * 0.5 + (Math.random() - 0.5) * 200,
+                    y: window.innerHeight * 0.4,
+                    vx: (Math.random() - 0.5) * 12,
+                    vy: -Math.random() * 10 - 3,
+                    size: 5 + Math.random() * 5,
+                    color: colors[Math.floor(Math.random() * colors.length)],
+                    life: 1.0
+                });
+            }
+        }
+
+        function updateConfetti(dt) {
+            const canvas = document.getElementById('confetti-canvas');
+            if (!canvas || confettiParticles.length === 0) return;
+            const ctx = canvas.getContext('2d');
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            confettiParticles.forEach(p => {
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.35; // gravity
+                p.life -= dt * 0.9;
+                ctx.fillStyle = p.color;
+                ctx.globalAlpha = Math.max(0, p.life);
+                ctx.fillRect(p.x, p.y, p.size, p.size);
+            });
+            ctx.globalAlpha = 1;
+            confettiParticles = confettiParticles.filter(p => p.life > 0);
+        }
+
+        // =====================================================================
+        // GLOBAL GAMIFICATION HUD & NAVIGATION
+        // =====================================================================
+        const gameState = {
+            xp: 0,
+            maxXp: 500,
+            completedStages: { 1: false, 2: false, 3: false, 4: false },
+            activeStage: 1
+        };
+
+        function addXP(points, reason) {
+            gameState.xp = Math.min(gameState.maxXp, gameState.xp + points);
+            updateHUD();
+            playSound('chime');
+            triggerConfetti();
+            showToast(`+${points} XP — ${reason}`, 'success');
+        }
+
+        function updateHUD() {
+            document.getElementById('xp-text').textContent = `${gameState.xp} / ${gameState.maxXp}`;
+            const pct = (gameState.xp / gameState.maxXp) * 100;
+            document.getElementById('xp-bar').style.width = `${pct}%`;
+
+            const rankEl = document.getElementById('rank-title');
+            const iconEl = document.getElementById('rank-icon');
+            if (gameState.xp < 100) {
+                rankEl.textContent = 'Storm Scout';
+                iconEl.innerHTML = '<i class="fa-solid fa-binoculars"></i>';
+            } else if (gameState.xp < 225) {
+                rankEl.textContent = 'Charge Tracker';
+                iconEl.innerHTML = '<i class="fa-solid fa-bolt"></i>';
+            } else if (gameState.xp < 375) {
+                rankEl.textContent = 'Cyclone Analyst';
+                iconEl.innerHTML = '<i class="fa-solid fa-hurricane"></i>';
+            } else {
+                rankEl.textContent = 'Weather & Electro Master';
+                iconEl.innerHTML = '<i class="fa-solid fa-crown"></i>';
+            }
+        }
+
+        function showToast(text, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const styles = {
+                success: 'bg-emerald-950/95 border-emerald-500 text-emerald-200',
+                error: 'bg-rose-950/95 border-rose-500 text-rose-200',
+                info: 'bg-slate-900/95 border-sky-500 text-sky-200'
+            };
+            const icons = {
+                success: 'fa-circle-check text-emerald-400',
+                error: 'fa-circle-exclamation text-rose-400',
+                info: 'fa-circle-info text-sky-400'
+            };
+            toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl backdrop-blur-md text-xs sm:text-sm font-bold flex items-center gap-2.5 transition-all duration-300 transform translate-y-2 opacity-0 ${styles[type]}`;
+            toast.innerHTML = `<i class="fa-solid ${icons[type]} text-base"></i><span>${text}</span>`;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3400);
+        }
+
+        function switchStage(num) {
+            gameState.activeStage = num;
+            document.querySelectorAll('.stage-section').forEach(s => s.classList.add('hidden'));
+            document.getElementById(`stage-${num}`).classList.remove('hidden');
+
+            document.querySelectorAll('.stage-tab').forEach((tab, i) => {
+                const idx = i + 1;
+                if (idx === num) {
+                    tab.className = 'stage-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-sky-500 text-slate-950 shadow-md shadow-sky-500/25';
+                } else {
+                    tab.className = 'stage-tab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-slate-800 text-slate-300 hover:bg-slate-700';
+                }
+            });
+            resizeAllCanvases();
+        }
+
+        function toggleNotesModal() {
+            document.getElementById('notes-modal').classList.toggle('hidden');
+        }
+
+        // =====================================================================
+        // STAGE 1: OUTBREAK RADAR (EPIDEMIC VS. PANDEMIC)
+        // =====================================================================
+        let outbreakMode = 'epidemic';
+
+        function setOutbreakMode(mode) {
+            outbreakMode = mode;
+            ['endemic', 'epidemic', 'pandemic'].forEach(m => {
+                const btn = document.getElementById(`ob-btn-${m}`);
+                if (m === mode) {
+                    const bg = m === 'endemic' ? 'bg-emerald-500 text-slate-950' : (m === 'epidemic' ? 'bg-amber-500 text-slate-950' : 'bg-rose-500 text-white');
+                    btn.className = `ob-mode-btn px-3 py-1 rounded-lg text-xs font-bold transition ${bg}`;
+                } else {
+                    btn.className = 'ob-mode-btn px-3 py-1 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition';
+                }
+            });
+            updateOutbreakSim();
+        }
+
+        function updateOutbreakSim() {
+            const r0 = parseFloat(document.getElementById('r0-slider').value);
+            const contain = parseInt(document.getElementById('contain-slider').value, 10);
+            document.getElementById('r0-val').textContent = r0.toFixed(1);
+            document.getElementById('contain-val').textContent = `${contain}%`;
+
+            const effectiveSpread = Math.max(0.2, r0 * (1 - contain / 100));
+            const nodesLayer = document.getElementById('infection-nodes-layer');
+            const routesLayer = document.getElementById('pandemic-routes');
+            nodesLayer.innerHTML = '';
+
+            let nodes = [];
+            let baseCases = 0;
+
+            if (outbreakMode === 'endemic') {
+                routesLayer.setAttribute('opacity', '0');
+                nodes = [{ x: 430, y: 120, color: '#10b981', r: 8 }];
+                baseCases = Math.round(450 * effectiveSpread);
+                document.getElementById('radar-status-text').textContent = 'ENDEMIC: Steady, predictable baseline in one area.';
+                document.getElementById('radar-status-text').className = 'font-bold text-emerald-400';
+            } else if (outbreakMode === 'epidemic') {
+                routesLayer.setAttribute('opacity', '0');
+                nodes = [
+                    { x: 430, y: 115, color: '#f59e0b', r: 12 },
+                    { x: 455, y: 130, color: '#f59e0b', r: 10 },
+                    { x: 415, y: 135, color: '#f59e0b', r: 9 }
+                ];
+                baseCases = Math.round(14000 * effectiveSpread);
+                document.getElementById('radar-status-text').textContent = 'EPIDEMIC: Sudden spike concentrated within ONE region!';
+                document.getElementById('radar-status-text').className = 'font-bold text-amber-300';
+            } else {
+                routesLayer.setAttribute('opacity', '0.85');
+                nodes = [
+                    { x: 430, y: 115, color: '#f43f5e', r: 13 },
+                    { x: 475, y: 145, color: '#f43f5e', r: 10 },
+                    { x: 505, y: 205, color: '#f43f5e', r: 9 },
+                    { x: 310, y: 80, color: '#f43f5e', r: 12 },
+                    { x: 315, y: 165, color: '#f43f5e', r: 10 },
+                    { x: 115, y: 105, color: '#f43f5e', r: 12 },
+                    { x: 130, y: 185, color: '#f43f5e', r: 10 }
+                ];
+                baseCases = Math.round(620000 * effectiveSpread);
+                document.getElementById('radar-status-text').textContent = 'PANDEMIC: Outbreak has crossed borders across MULTIPLE continents!';
+                document.getElementById('radar-status-text').className = 'font-bold text-rose-400';
+            }
+
+            const scaleFactor = Math.min(1.5, Math.max(0.6, effectiveSpread / 2));
+            nodes.forEach(n => {
+                const rad = n.r * scaleFactor;
+                nodesLayer.innerHTML += `
+                    <circle cx="${n.x}" cy="${n.y}" r="${rad * 1.6}" fill="${n.color}" opacity="0.3" class="pulse-node"/>
+                    <circle cx="${n.x}" cy="${n.y}" r="${rad}" fill="${n.color}" stroke="#ffffff" stroke-width="1.5"/>
+                `;
+            });
+
+            document.getElementById('radar-cases-pill').textContent = `Est. Cases: ${baseCases.toLocaleString()}`;
+        }
+
+        // Case Files Mission
+        const caseFiles = [
+            {
+                text: 'After heavy monsoon floods in one coastal district, Dengue cases suddenly jump 10x higher than normal within that single state.',
+                answer: 'Epidemic',
+                explanation: 'Correct! Because the sudden surge is confined to a single state/region, it is an Epidemic.'
+            },
+            {
+                text: 'In 2020, COVID-19 spread rapidly across Asia, Europe, Africa, North America, South America, and Australia simultaneously.',
+                answer: 'Pandemic',
+                explanation: 'Spot on! Spreading across multiple countries and continents makes COVID-19 a Pandemic.'
+            },
+            {
+                text: 'A contaminated water pipeline causes a sudden surge of Cholera cases restricted to three neighboring towns in one valley.',
+                answer: 'Epidemic',
+                explanation: 'Right! It is a localized outbreak in a specific community/valley → Epidemic.'
+            },
+            {
+                text: 'The 1918 Influenza ("Spanish Flu") infected nearly one-third of the entire world’s population across every inhabited continent.',
+                answer: 'Pandemic',
+                explanation: 'Exact! Worldwide, multi-continent transmission defines a Pandemic.'
+            }
+        ];
+
+        let caseIdx = 0;
+        let caseSolved = 0;
+        let caseLocked = false;
+
+        function loadCaseFile() {
+            caseLocked = false;
+            document.getElementById('case-num').textContent = `Case File ${caseIdx + 1} of ${caseFiles.length}`;
+            document.getElementById('case-text').textContent = caseFiles[caseIdx].text;
+            document.getElementById('case-feedback').classList.add('hidden');
+        }
+
+        function classifyCase(choice) {
+            if (caseLocked) return;
+            const current = caseFiles[caseIdx];
+            const fb = document.getElementById('case-feedback');
+
+            if (choice === current.answer) {
+                caseLocked = true;
+                caseSolved++;
+                document.getElementById('s1-score-pill').textContent = `Classified: ${caseSolved} / 4`;
+                fb.className = 'mt-4 p-3.5 rounded-xl border border-emerald-500/40 bg-emerald-950/50 text-emerald-200 text-xs sm:text-sm font-medium';
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> ${current.explanation}`;
+                fb.classList.remove('hidden');
+                playSound('chime');
+
+                if (caseSolved === caseFiles.length) {
+                    if (!gameState.completedStages[1]) {
+                        gameState.completedStages[1] = true;
+                        addXP(100, 'Outbreak Radar Mission Complete!');
+                        document.getElementById('badge-1').classList.remove('hidden');
+                    }
+                } else {
+                    setTimeout(() => {
+                        caseIdx = (caseIdx + 1) % caseFiles.length;
+                        loadCaseFile();
+                    }, 1700);
+                }
+            } else {
+                playSound('buzz');
+                fb.className = 'mt-4 p-3.5 rounded-xl border border-rose-500/40 bg-rose-950/50 text-rose-200 text-xs sm:text-sm font-medium shake-anim';
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-400 mr-1.5"></i> Not quite! Check whether the disease stayed inside ONE region or spread across MULTIPLE continents.`;
+                fb.classList.remove('hidden');
+            }
+        }
+
+        // =====================================================================
+        // STAGE 2: WIND TUNNEL & CYCLONE EYE LAB
+        // =====================================================================
+        const windSim = {
+            deltaT: 8,
+            particles: []
+        };
+
+        function initWindParticles() {
+            windSim.particles = [];
+            for (let i = 0; i < 36; i++) {
+                windSim.particles.push({
+                    x: Math.random(),
+                    y: 0.25 + Math.random() * 0.65,
+                    speedOffset: 0.8 + Math.random() * 0.4
+                });
+            }
+        }
+
+        function updateWindParams() {
+            windSim.deltaT = parseInt(document.getElementById('wind-heat-slider').value, 10);
+            const windSpeed = Math.round(12 + windSim.deltaT * 6.5);
+            const seaP = 1016 + Math.round(windSim.deltaT * 0.3);
+            const landP = 1016 - Math.round(windSim.deltaT * 0.9);
+
+            document.getElementById('temp-diff-label').textContent = `ΔT = ${windSim.deltaT}°C`;
+            document.getElementById('sea-pressure-val').textContent = `${seaP} hPa`;
+            document.getElementById('land-pressure-val').textContent = `${landP} hPa`;
+            document.getElementById('wind-speed-val').textContent = `${windSpeed} km/h`;
+
+            const badge = document.getElementById('wind-category-badge');
+            if (windSpeed < 50) {
+                badge.textContent = `Gentle Breeze (${windSpeed} km/h)`;
+                badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30';
+            } else if (windSpeed < 100) {
+                badge.textContent = `Strong Gale (${windSpeed} km/h)`;
+                badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/30';
+            } else {
+                badge.textContent = `Severe Cyclone (${windSpeed} km/h)`;
+                badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-rose-500/20 text-rose-300 border border-rose-500/40';
+            }
+        }
+
+        function drawWindCanvas(dt) {
+            const canvas = document.getElementById('canvas-wind');
+            if (!canvas || gameState.activeStage !== 2) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Sky Gradient
+            ctx.fillStyle = '#090f1d';
+            ctx.fillRect(0, 0, w, h);
+
+            // Sun over Land (Right side)
+            const sunRadius = 18 + windSim.deltaT * 0.55;
+            ctx.beginPath();
+            ctx.arc(w * 0.82, 42, sunRadius, 0, Math.PI * 2);
+            ctx.fillStyle = '#fbbf24';
+            ctx.shadowBlur = 20;
+            ctx.shadowColor = '#f59e0b';
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            // Left Half: Cool Sea (High Pressure)
+            ctx.fillStyle = '#0284c7';
+            ctx.fillRect(0, h - 38, w * 0.5, 38);
+            ctx.fillStyle = '#e0f2fe';
+            ctx.font = 'bold 12px Plus Jakarta Sans';
+            ctx.textAlign = 'center';
+            ctx.fillText('COOL SEA (HIGH PRESSURE)', w * 0.25, h - 15);
+
+            // Right Half: Warm Land (Low Pressure)
+            ctx.fillStyle = '#92400e';
+            ctx.fillRect(w * 0.5, h - 38, w * 0.5, 38);
+            ctx.fillStyle = '#fef3c7';
+            ctx.fillText('WARM LAND (LOW PRESSURE)', w * 0.75, h - 15);
+
+            // Rising Warm Air Arrows over Land
+            const riseAlpha = Math.min(0.95, 0.25 + windSim.deltaT / 32);
+            ctx.strokeStyle = `rgba(244, 63, 94, ${riseAlpha})`;
+            ctx.lineWidth = 3;
+            [0.65, 0.78, 0.9].forEach(rx => {
+                const ax = w * rx;
+                ctx.beginPath();
+                ctx.moveTo(ax, h - 48);
+                ctx.lineTo(ax, 78);
+                ctx.lineTo(ax - 7, 88);
+                ctx.moveTo(ax, 78);
+                ctx.lineTo(ax + 7, 88);
+                ctx.stroke();
+            });
+            ctx.fillStyle = '#fda4af';
+            ctx.font = 'bold 11px Plus Jakarta Sans';
+            ctx.fillText('Warm Air Rises ↑', w * 0.78, 68);
+
+            // Horizontal Wind Streamlines rushing from Sea -> Land
+            const speedNorm = 0.08 + (windSim.deltaT / 30) * 0.55;
+            windSim.particles.forEach(p => {
+                p.x += speedNorm * p.speedOffset * dt;
+                if (p.x > 1) p.x -= 1;
+
+                const px = p.x * w;
+                const py = 50 + p.y * (h - 100);
+                const streakLen = 10 + windSim.deltaT * 1.1;
+
+                ctx.strokeStyle = '#38bdf8';
+                ctx.lineWidth = 2;
+                ctx.beginPath();
+                ctx.moveTo(px - streakLen, py);
+                ctx.lineTo(px, py);
+                ctx.stroke();
+            });
+        }
+
+        // Cyclone Zone Inspector
+        const inspectedZones = { eye: false, eyewall: false, rainbands: false };
+        const cycloneZoneDetails = {
+            eye: {
+                title: '1. The Calm Eye (Diameter: 10–30 km)',
+                color: 'text-sky-300',
+                desc: 'The center of a cyclone is a calm, cloud-free region with very LOW air pressure and light winds. Never go outside during the Eye—violent winds from the opposite Eye Wall will strike minutes later!'
+            },
+            eyewall: {
+                title: '2. The Eye Wall (Most Destructive Zone)',
+                color: 'text-amber-300',
+                desc: 'Surrounding the calm eye is a dense cloud region (150 km wide) with ferocious winds (150–250 km/h) and torrential rain. This zone causes maximum storm surge and structural damage.'
+            },
+            rainbands: {
+                title: '3. Outer Spiral Rainbands',
+                color: 'text-indigo-300',
+                desc: 'Curved bands of thunderstorms and heavy rain spiraling inward toward the Eye Wall, bringing squally winds and flooding far ahead of the cyclone center.'
+            }
+        };
+
+        function inspectCycloneZone(zone) {
+            const info = cycloneZoneDetails[zone];
+            const box = document.getElementById('cyclone-info-box');
+            box.innerHTML = `<div class="font-extrabold ${info.color}">${info.title}</div><p class="text-slate-300 leading-relaxed">${info.desc}</p>`;
+
+            if (!inspectedZones[zone]) {
+                inspectedZones[zone] = true;
+                const icon = document.getElementById(`cz-chk-${zone}`);
+                icon.className = 'fa-solid fa-circle-check text-emerald-400';
+                playSound('spark');
+            }
+
+            if (inspectedZones.eye && inspectedZones.eyewall && inspectedZones.rainbands) {
+                document.getElementById('s2-mission-status').textContent = 'Completed';
+                document.getElementById('s2-mission-status').className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
+                if (!gameState.completedStages[2]) {
+                    gameState.completedStages[2] = true;
+                    addXP(125, 'Cyclone Eye & Wind Lab Mastered!');
+                    document.getElementById('badge-2').classList.remove('hidden');
+                }
+            }
+        }
+
+        // =====================================================================
+        // STAGE 3: SPARK & INDUCTION LAB
+        // =====================================================================
+        const practicalDone = { 1: false, 2: false, 3: false };
+
+        function markPracticalTask(taskNum) {
+            if (!practicalDone[taskNum]) {
+                practicalDone[taskNum] = true;
+                const el = document.getElementById(`prac-step-${taskNum}`);
+                el.className = 'p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/40 flex items-center justify-between text-emerald-200';
+                el.querySelector('i').className = 'fa-solid fa-circle-check text-emerald-400';
+
+                if (practicalDone[1] && practicalDone[2] && practicalDone[3]) {
+                    document.getElementById('s3-badge-status').textContent = 'Completed';
+                    document.getElementById('s3-badge-status').className = 'text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300';
+                    if (!gameState.completedStages[3]) {
+                        gameState.completedStages[3] = true;
+                        addXP(125, 'Electrostatics Practical Completed!');
+                        document.getElementById('badge-3').classList.remove('hidden');
+                    }
+                }
+            }
+        }
+
+        function setChargeLabMode(mode) {
+            ['friction', 'conduction', 'induction'].forEach(m => {
+                const tab = document.getElementById(`cl-tab-${m}`);
+                const panel = document.getElementById(`cl-panel-${m}`);
+                if (m === mode) {
+                    tab.className = 'cl-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-500 text-slate-950 transition';
+                    panel.classList.remove('hidden');
+                } else {
+                    tab.className = 'cl-tab px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-slate-800 text-slate-300 hover:bg-slate-700 transition';
+                    panel.classList.add('hidden');
+                }
+            });
+        }
+
+        // Mode A: Friction
+        let frictionRubs = 0;
+        function rubRodAction() {
+            frictionRubs = Math.min(5, frictionRubs + 1);
+            playSound('spark');
+            document.getElementById('e-transfer-arrow').setAttribute('opacity', '1');
+            document.getElementById('wool-charge-txt').textContent = `+${frictionRubs}e (Positive)`;
+            document.getElementById('rod-charge-txt').textContent = `−${frictionRubs}e (Negative)`;
+            document.getElementById('rod-rect').setAttribute('stroke', '#38bdf8');
+            document.getElementById('wool-rect').setAttribute('stroke', '#fbbf24');
+            document.getElementById('friction-charge-badge').textContent = `Rod: −${frictionRubs} | Wool: +${frictionRubs}`;
+            document.getElementById('friction-charge-badge').className = 'text-xs font-math font-bold px-3 py-1 rounded-full bg-sky-500/20 text-sky-300';
+            markPracticalTask(1);
+        }
+
+        function resetFrictionLab() {
+            frictionRubs = 0;
+            document.getElementById('e-transfer-arrow').setAttribute('opacity', '0.2');
+            document.getElementById('wool-charge-txt').textContent = 'Neutral (0)';
+            document.getElementById('rod-charge-txt').textContent = 'Neutral (0)';
+            document.getElementById('rod-rect').setAttribute('stroke', '#64748b');
+            document.getElementById('wool-rect').setAttribute('stroke', '#94a3b8');
+            document.getElementById('friction-charge-badge').textContent = 'Net Charge: 0 (Neutral)';
+            document.getElementById('friction-charge-badge').className = 'text-xs font-math font-bold px-3 py-1 rounded-full bg-slate-800 text-slate-300';
+        }
+
+        // Mode B: Gold-Leaf Electroscope
+        let electroscopeCharged = false;
+        function touchElectroscope(action) {
+            const leftLeaf = document.getElementById('leaf-left');
+            const rightLeaf = document.getElementById('leaf-right');
+            const label = document.getElementById('leaf-charges-txt');
+            const status = document.getElementById('elec-leaf-status');
+
+            if (action === 'negative' || action === 'positive') {
+                electroscopeCharged = true;
+                playSound('spark');
+                leftLeaf.setAttribute('x2', '152');
+                leftLeaf.setAttribute('y2', '180');
+                rightLeaf.setAttribute('x2', '208');
+                rightLeaf.setAttribute('y2', '180');
+
+                if (action === 'negative') {
+                    label.textContent = '−  Leaves Repel!  −';
+                    label.setAttribute('fill', '#38bdf8');
+                    status.textContent = 'Leaves: Diverged (− & −)';
+                } else {
+                    label.textContent = '+  Leaves Repel!  +';
+                    label.setAttribute('fill', '#f43f5e');
+                    status.textContent = 'Leaves: Diverged (+ & +)';
+                }
+                status.className = 'text-xs font-math font-bold px-3 py-1 rounded-full bg-amber-500/20 text-amber-300';
+            } else if (action === 'earth') {
+                playSound('chime');
+                leftLeaf.setAttribute('x2', '176');
+                leftLeaf.setAttribute('y2', '188');
+                rightLeaf.setAttribute('x2', '184');
+                rightLeaf.setAttribute('y2', '188');
+                label.textContent = 'Discharged to Earth (0)';
+                label.setAttribute('fill', '#10b981');
+                status.textContent = 'Leaves: Collapsed (Earthed)';
+                status.className = 'text-xs font-math font-bold px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300';
+                if (electroscopeCharged) {
+                    markPracticalTask(2);
+                }
+            }
+        }
+
+        // Mode C: Electrostatic Induction
+        let inductionStep = 0;
+        function stepInduction(step) {
+            inductionStep = step;
+            const rod = document.getElementById('ind-rod-group');
+            const neutralGrp = document.getElementById('ind-charges-neutral');
+            const polGrp = document.getElementById('ind-charges-polarized');
+            const posGrp = document.getElementById('ind-charges-positive-locked');
+            const ground = document.getElementById('ind-ground-wire');
+            const badge = document.getElementById('ind-state-badge');
+
+            playSound('spark');
+            if (step === 0) {
+                rod.setAttribute('transform', 'translate(0, 0)');
+                neutralGrp.setAttribute('opacity', '1');
+                polGrp.setAttribute('opacity', '0');
+                posGrp.setAttribute('opacity', '0');
+                ground.setAttribute('opacity', '0');
+                badge.textContent = 'Step 1: Rod Far Away';
+            } else if (step === 1) {
+                rod.setAttribute('transform', 'translate(75, 0)');
+                neutralGrp.setAttribute('opacity', '0');
+                polGrp.setAttribute('opacity', '1');
+                posGrp.setAttribute('opacity', '0');
+                ground.setAttribute('opacity', '0');
+                badge.textContent = 'Polarized: + near, − repelled';
+            } else if (step === 2) {
+                rod.setAttribute('transform', 'translate(75, 0)');
+                neutralGrp.setAttribute('opacity', '0');
+                polGrp.setAttribute('opacity', '1');
+                posGrp.setAttribute('opacity', '0');
+                ground.setAttribute('opacity', '1');
+                badge.textContent = 'Earthed: Repelled e⁻ escape!';
+            } else if (step === 3) {
+                rod.setAttribute('transform', 'translate(0, 0)');
+                neutralGrp.setAttribute('opacity', '0');
+                polGrp.setAttribute('opacity', '0');
+                posGrp.setAttribute('opacity', '1');
+                ground.setAttribute('opacity', '0');
+                badge.textContent = 'Success: Permanent (+) Induced!';
+                markPracticalTask(3);
+            }
+        }
+
+        // =====================================================================
+        // STAGE 4: LIGHTNING SIMULATOR & BOSS QUIZ
+        // =====================================================================
+        const lightningSim = {
+            conductorOn: false,
+            flashAlpha: 0,
+            boltPath: [],
+            struckConductor: false
+        };
+
+        function toggleLightningRod() {
+            lightningSim.conductorOn = !lightningSim.conductorOn;
+            const btn = document.getElementById('lrod-toggle-btn');
+            if (lightningSim.conductorOn) {
+                btn.innerHTML = '<i class="fa-solid fa-shield-halved mr-1.5"></i> Lightning Conductor: ON (Safe)';
+                btn.className = 'px-4 py-2.5 rounded-xl bg-emerald-500 text-slate-950 text-xs font-extrabold shadow-lg transition';
+                showToast('Copper Lightning Conductor & Earthing Plate installed on building!', 'success');
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-shield-halved mr-1.5"></i> Lightning Conductor: OFF';
+                btn.className = 'px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 text-xs font-extrabold transition';
+            }
+        }
+
+        function triggerLightningBolt() {
+            const canvas = document.getElementById('canvas-lightning');
+            if (!canvas) return;
+            const w = canvas.width;
+            const h = canvas.height;
+
+            playSound('thunder');
+            lightningSim.flashAlpha = 1.0;
+            lightningSim.struckConductor = lightningSim.conductorOn;
+
+            // Generate jagged stepped-leader path from cloud base to building/conductor
+            const startX = w * 0.45;
+            const startY = 85;
+            const targetX = lightningSim.conductorOn ? (w * 0.66) : (w * 0.34);
+            const targetY = lightningSim.conductorOn ? (h - 135) : (h - 95);
+
+            const pts = [{ x: startX, y: startY }];
+            const segments = 9;
+            for (let i = 1; i < segments; i++) {
+                const t = i / segments;
+                const bx = startX + (targetX - startX) * t + (Math.random() - 0.5) * 38;
+                const by = startY + (targetY - startY) * t;
+                pts.push({ x: bx, y: by });
+            }
+            pts.push({ x: targetX, y: targetY });
+            lightningSim.boltPath = pts;
+
+            if (lightningSim.conductorOn) {
+                showToast('Lightning Conductor intercepted the strike & safely earthed it!', 'success');
+            } else {
+                showToast('Unprotected tall tree struck! Turn ON the Lightning Conductor to protect the building.', 'error');
+            }
+        }
+
+        function drawLightningCanvas(dt) {
+            const canvas = document.getElementById('canvas-lightning');
+            if (!canvas || gameState.activeStage !== 4) return;
+            const ctx = canvas.getContext('2d');
+            const w = canvas.width;
+            const h = canvas.height;
+
+            ctx.clearRect(0, 0, w, h);
+
+            // Stormy Sky + Flash illumination
+            ctx.fillStyle = lightningSim.flashAlpha > 0.1
+                ? `rgba(56, 189, 248, ${0.22 * lightningSim.flashAlpha})`
+                : '#070c18';
+            ctx.fillRect(0, 0, w, h);
+
+            if (lightningSim.flashAlpha > 0) {
+                lightningSim.flashAlpha = Math.max(0, lightningSim.flashAlpha - dt * 1.8);
+            }
+
+            // Ground
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(0, h - 30, w, 30);
+            ctx.strokeStyle = '#334155';
+            ctx.beginPath();
+            ctx.moveTo(0, h - 30);
+            ctx.lineTo(w, h - 30);
+            ctx.stroke();
+
+            // Thundercloud
+            ctx.fillStyle = '#1e293b';
+            ctx.beginPath();
+            ctx.arc(w * 0.32, 55, 36, 0, Math.PI * 2);
+            ctx.arc(w * 0.45, 48, 45, 0, Math.PI * 2);
+            ctx.arc(w * 0.58, 56, 36, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Cloud Charges (+ on top, - on bottom)
+            ctx.font = 'bold 13px JetBrains Mono';
+            ctx.textAlign = 'center';
+            ctx.fillStyle = '#f43f5e';
+            ctx.fillText('+   +   +   +   +   +', w * 0.45, 34);
+            ctx.fillStyle = '#38bdf8';
+            ctx.fillText('−   −   −   −   −   −', w * 0.45, 76);
+
+            // Left: Tall Isolated Tree (Unsafe shelter!)
+            const treeX = w * 0.34;
+            ctx.fillStyle = '#78350f';
+            ctx.fillRect(treeX - 6, h - 75, 12, 45);
+            ctx.fillStyle = '#065f46';
+            ctx.beginPath();
+            ctx.arc(treeX, h - 85, 24, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#f43f5e';
+            ctx.font = 'bold 11px JetBrains Mono';
+            ctx.fillText('+ +', treeX, h - 112);
+
+            // Right: Building
+            const bldgX = w * 0.66;
+            ctx.fillStyle = '#334155';
+            ctx.fillRect(bldgX - 35, h - 105, 70, 75);
+            // Windows
+            ctx.fillStyle = '#fbbf24';
+            ctx.fillRect(bldgX - 20, h - 90, 14, 14);
+            ctx.fillRect(bldgX + 6, h - 90, 14, 14);
+            ctx.fillRect(bldgX - 20, h - 65, 14, 14);
+            ctx.fillRect(bldgX + 6, h - 65, 14, 14);
+
+            // Copper Lightning Conductor if ON
+            if (lightningSim.conductorOn) {
+                ctx.strokeStyle = '#10b981';
+                ctx.lineWidth = 3.5;
+                ctx.beginPath();
+                // Spike on roof -> Copper strip down wall -> Earth plate
+                ctx.moveTo(bldgX, h - 135);
+                ctx.lineTo(bldgX, h - 105);
+                ctx.lineTo(bldgX + 42, h - 105);
+                ctx.lineTo(bldgX + 42, h - 14);
+                ctx.stroke();
+
+                // Earth Plate
+                ctx.fillStyle = '#10b981';
+                ctx.fillRect(bldgX + 30, h - 16, 24, 6);
+                ctx.font = 'bold 10px Plus Jakarta Sans';
+                ctx.fillText('Copper Earth Plate', bldgX + 42, h - 4);
+            }
+
+            // Draw Lightning Bolt if active
+            if (lightningSim.flashAlpha > 0.05 && lightningSim.boltPath.length > 0) {
+                ctx.strokeStyle = `rgba(253, 224, 71, ${lightningSim.flashAlpha})`;
+                ctx.lineWidth = 4;
+                ctx.shadowBlur = 18;
+                ctx.shadowColor = '#fbbf24';
+                ctx.beginPath();
+                lightningSim.boltPath.forEach((pt, idx) => {
+                    if (idx === 0) ctx.moveTo(pt.x, pt.y);
+                    else ctx.lineTo(pt.x, pt.y);
+                });
+                ctx.stroke();
+                ctx.shadowBlur = 0;
+
+                // Safe earthing pulse along copper wire
+                if (lightningSim.struckConductor) {
+                    ctx.strokeStyle = `rgba(16, 185, 129, ${lightningSim.flashAlpha})`;
+                    ctx.lineWidth = 5;
+                    ctx.beginPath();
+                    ctx.moveTo(bldgX, h - 135);
+                    ctx.lineTo(bldgX, h - 105);
+                    ctx.lineTo(bldgX + 42, h - 105);
+                    ctx.lineTo(bldgX + 42, h - 14);
+                    ctx.stroke();
+                }
+            }
+        }
+
+        // =====================================================================
+        // BOSS BATTLE 5-QUESTION QUIZ
+        // =====================================================================
+        const bossQuestions = [
+            {
+                q: 'How does a Pandemic differ from an Epidemic?',
+                options: [
+                    'An epidemic spreads globally, while a pandemic stays in one village',
+                    'An epidemic is a sudden outbreak in one region, while a pandemic spreads across multiple countries or continents',
+                    'A pandemic is caused only by bacteria, while an epidemic is caused by viruses',
+                    'There is no difference between the two terms'
+                ],
+                correct: 1,
+                hint: 'Remember the prefix "Pan-" means all or everywhere across the globe.',
+                explanation: 'Correct! An epidemic is a regional surge, whereas a pandemic crosses international borders across continents.'
+            },
+            {
+                q: 'Why does wind blow from the sea toward the land during a hot afternoon (Sea Breeze)?',
+                options: [
+                    'Warm air over land rises creating low pressure, and cooler high-pressure air from the sea rushes in',
+                    'Cool air over land rises creating high pressure',
+                    'Sea water pushes the air mechanically',
+                    'Air always moves from low pressure to high pressure'
+                ],
+                correct: 0,
+                hint: 'Warm air expands, becomes lighter, and rises up, leaving a low-pressure region below.',
+                explanation: 'Spot on! Air always moves from High Pressure (cool sea) to Low Pressure (warm land).'
+            },
+            {
+                q: 'What are the weather conditions inside the "Eye" of a severe cyclone?',
+                options: [
+                    'Violent winds of 250 km/h and heavy hailstorms',
+                    'A calm, cloud-free center with very low air pressure and light winds',
+                    'Extremely high air pressure with freezing snow',
+                    'Continuous lightning strikes every second'
+                ],
+                correct: 1,
+                hint: 'The Eye is surrounded by the violent Eye Wall, but the center itself is surprisingly peaceful.',
+                explanation: 'Right! The Eye (10–30 km wide) is calm with very low pressure, surrounded by the destructive Eye Wall.'
+            },
+            {
+                q: 'When a negatively charged plastic rod is brought NEAR (without touching) a neutral metal sphere, what happens to the free electrons in the sphere?',
+                options: [
+                    'They jump across the air into the plastic rod',
+                    'They are attracted toward the plastic rod',
+                    'They are repelled to the far side of the sphere, leaving the near side positively charged',
+                    'They disappear completely'
+                ],
+                correct: 2,
+                hint: 'Like charges repel! Electrons (−) in the sphere are pushed away by the negative rod.',
+                explanation: 'Masterful! That is Electrostatic Induction—like charges repel electrons to the far side without contact.'
+            },
+            {
+                q: 'Which of the following is the SAFEST action if you are caught in an open field during a thunderstorm with lightning?',
+                options: [
+                    'Stand under the tallest isolated tree for shelter',
+                    'Lie flat on the wet ground',
+                    'Hold a metal-tipped umbrella over your head',
+                    'Squat low on the ground with hands on knees and head between hands'
+                ],
+                correct: 3,
+                hint: 'You want to make yourself as low a target as possible while minimizing ground contact area.',
+                explanation: 'Correct! Squatting low makes you the smallest target without lying flat on the ground.'
+            }
+        ];
+
+        let qIdx = 0;
+        let qScore = 0;
+        let qAnswered = false;
+
+        function renderBossQuestion() {
+            qAnswered = false;
+            const item = bossQuestions[qIdx];
+            document.getElementById('q-progress').textContent = `Boss Question ${qIdx + 1} of ${bossQuestions.length} (+150 XP)`;
+            document.getElementById('q-bar').style.width = `${((qIdx + 1) / bossQuestions.length) * 100}%`;
+            document.getElementById('q-text').textContent = item.q;
+            document.getElementById('q-feedback').classList.add('hidden');
+            document.getElementById('q-next-btn').classList.add('hidden');
+
+            const optContainer = document.getElementById('q-options');
+            optContainer.innerHTML = '';
+
+            item.options.forEach((opt, i) => {
+                const btn = document.createElement('button');
+                btn.className = 'w-full text-left p-4 rounded-xl bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-200 font-semibold text-sm sm:text-base transition flex items-center gap-3';
+                btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-slate-800 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + i)}</span><span>${opt}</span>`;
+                btn.onclick = () => selectBossAnswer(i, btn);
+                optContainer.appendChild(btn);
+            });
+        }
+
+        function showQuizHint() {
+            const fb = document.getElementById('q-feedback');
+            fb.className = 'mt-5 p-4 rounded-xl border border-amber-500/40 bg-amber-950/40 text-amber-200 text-sm';
+            fb.innerHTML = `<i class="fa-solid fa-lightbulb text-amber-400 mr-1.5"></i> <strong>Hint:</strong> ${bossQuestions[qIdx].hint}`;
+            fb.classList.remove('hidden');
+        }
+
+        function selectBossAnswer(selectedIdx, btnEl) {
+            if (qAnswered) return;
+            qAnswered = true;
+
+            const item = bossQuestions[qIdx];
+            const allBtns = document.getElementById('q-options').children;
+            const fb = document.getElementById('q-feedback');
+
+            if (selectedIdx === item.correct) {
+                qScore++;
+                playSound('chime');
+                btnEl.className = 'w-full text-left p-4 rounded-xl bg-emerald-950/70 border-2 border-emerald-400 text-emerald-200 font-bold text-sm sm:text-base flex items-center gap-3';
+                fb.className = 'mt-5 p-4 rounded-xl border border-emerald-500/40 bg-emerald-950/50 text-emerald-200 text-sm';
+                fb.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1.5"></i> ${item.explanation}`;
+            } else {
+                playSound('buzz');
+                btnEl.className = 'w-full text-left p-4 rounded-xl bg-rose-950/70 border-2 border-rose-500 text-rose-200 font-bold text-sm sm:text-base flex items-center gap-3';
+                allBtns[item.correct].className = 'w-full text-left p-4 rounded-xl bg-emerald-950/60 border border-emerald-400 text-emerald-200 font-bold text-sm sm:text-base flex items-center gap-3';
+                fb.className = 'mt-5 p-4 rounded-xl border border-rose-500/40 bg-rose-950/50 text-rose-200 text-sm';
+                fb.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-400 mr-1.5"></i> ${item.explanation}`;
+            }
+
+            document.getElementById('q-score-pill').textContent = `Score: ${qScore} / 5`;
+            fb.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('q-next-btn');
+            nextBtn.innerHTML = qIdx === bossQuestions.length - 1
+                ? 'Complete Lab <i class="fa-solid fa-flag-checkered ml-1.5"></i>'
+                : 'Next Question <i class="fa-solid fa-arrow-right ml-1.5"></i>';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (qIdx < bossQuestions.length - 1) {
+                qIdx++;
+                renderBossQuestion();
+            } else {
+                document.getElementById('quiz-container').classList.add('hidden');
+                document.getElementById('quiz-complete-card').classList.remove('hidden');
+                document.getElementById('final-summary-text').textContent =
+                    `You scored ${qScore} out of ${bossQuestions.length} in the Boss Battle!`;
+
+                if (!gameState.completedStages[4]) {
+                    gameState.completedStages[4] = true;
+                    const earned = qScore * 30;
+                    if (earned > 0) addXP(earned, `Boss Quiz Completed (${qScore}/5)!`);
+                    document.getElementById('badge-4').classList.remove('hidden');
+                }
+            }
+        }
+
+        function restartQuiz() {
+            qIdx = 0;
+            qScore = 0;
+            document.getElementById('q-score-pill').textContent = 'Score: 0 / 5';
+            document.getElementById('quiz-complete-card').classList.add('hidden');
+            document.getElementById('quiz-container').classList.remove('hidden');
+            renderBossQuestion();
+        }
+
+        function openCertificate() {
+            const nameVal = document.getElementById('student-name-input').value.trim() || 'Class 8 Science Scholar';
+            const schoolVal = document.getElementById('student-school-input').value.trim() || 'NCERT Science Interactive Lab';
+            document.getElementById('cert-student-name').textContent = nameVal;
+            document.getElementById('cert-school-name').textContent = schoolVal;
+            document.getElementById('cert-xp').textContent = `${gameState.xp} XP`;
+            document.getElementById('cert-rank').textContent = document.getElementById('rank-title').textContent;
+            document.getElementById('cert-score').textContent = `${qScore} / 5`;
+            document.getElementById('certificate-modal').classList.remove('hidden');
+        }
+
+        function closeCertificate() {
+            document.getElementById('certificate-modal').classList.add('hidden');
+        }
+
+        // =====================================================================
+        // RESPONSIVE CANVAS RESIZING & ANIMATION LOOP
+        // =====================================================================
+        function resizeAllCanvases() {
+            ['canvas-wind', 'canvas-lightning'].forEach(id => {
+                const c = document.getElementById(id);
+                if (c && c.parentElement) {
+                    const rect = c.parentElement.getBoundingClientRect();
+                    if (rect.width > 0 && rect.height > 0) {
+                        c.width = rect.width;
+                        c.height = rect.height;
+                    }
+                }
+            });
+        }
+
+        let lastTime = 0;
+        function animateLoop(timestamp) {
+            if (!lastTime) lastTime = timestamp;
+            const dt = Math.min(0.05, (timestamp - lastTime) / 1000);
+            lastTime = timestamp;
+
+            drawWindCanvas(dt);
+            drawLightningCanvas(dt);
+            updateConfetti(dt);
+
+            requestAnimationFrame(animateLoop);
+        }
+
+        window.addEventListener('resize', resizeAllCanvases);
+
+        window.onload = function () {
+            updateOutbreakSim();
+            loadCaseFile();
+            initWindParticles();
+            updateWindParams();
+            renderBossQuestion();
+            resizeAllCanvases();
+            requestAnimationFrame(animateLoop);
+        };
+    </script>
+</body>
+</html>```
