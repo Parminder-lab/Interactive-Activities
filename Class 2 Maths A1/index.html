@@ -1,0 +1,1141 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Amardeep School - Class 2 Mathematics: Shapes & Patterns</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fredoka & Nunito for child-friendly typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #e0f2fe 0%, #fef3c7 50%, #fce7f3 100%);
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Playful animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        @keyframes wiggle {
+            0%, 100% { transform: rotate(-3deg); }
+            50% { transform: rotate(3deg); }
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.8); opacity: 0; }
+            70% { transform: scale(1.05); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        @keyframes bounceCelebration {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-12px) scale(1.1); }
+        }
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        .animate-wiggle {
+            animation: wiggle 2.5s ease-in-out infinite;
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        .animate-celebrate {
+            animation: bounceCelebration 0.6s ease-in-out 2;
+        }
+        /* Custom scrollbar hiding for sleek mobile look */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Tactile button press effect */
+        .btn-press {
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+        .btn-press:active {
+            transform: scale(0.95);
+        }
+        /* Confetti particle */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: confettiFall 2.2s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body class="flex justify-center items-start sm:py-4">
+
+    <!-- Main Mobile-First Container (Max-width 480px) -->
+    <div id="app-container" class="w-full max-w-[480px] bg-white/95 backdrop-blur-md sm:rounded-3xl shadow-2xl border-x sm:border-4 border-indigo-200 min-h-screen sm:min-h-[850px] flex flex-col overflow-hidden relative">
+
+        <!-- TOP HEADER: Amardeep School Details at Top Left + Sound Toggle at Top Right -->
+        <header class="bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-500 text-white p-4 rounded-b-3xl shadow-lg relative z-10">
+            <div class="flex justify-between items-start gap-2">
+                <!-- Top-Left Required School & Class Metadata -->
+                <div class="text-left flex-1">
+                    <div class="flex items-center gap-2">
+                        <span class="bg-amber-300 text-indigo-950 font-display font-bold text-xs px-2.5 py-0.5 rounded-full shadow-sm uppercase tracking-wider">
+                            🏫 School Activity
+                        </span>
+                    </div>
+                    <h1 class="font-display text-2xl font-bold tracking-wide text-white drop-shadow-sm mt-1 leading-tight">
+                        Amardeep School
+                    </h1>
+                    <div class="mt-1.5 space-y-0.5 text-xs sm:text-sm font-bold text-indigo-100">
+                        <p class="flex items-center gap-1.5">
+                            <span class="bg-white/20 px-2 py-0.5 rounded-md text-white">Class: 2nd | Subject: Mathematics</span>
+                        </p>
+                        <p class="text-amber-200 font-extrabold pt-0.5">
+                            Topic: Shapes and Patterns
+                        </p>
+                        <p class="text-white/90 text-[11px] sm:text-xs flex items-center gap-1">
+                            <span>📅</span> Date: 2 Dec 2026, Wednesday
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Top-Right Sound & Star Counter -->
+                <div class="flex flex-col items-end gap-2 shrink-0">
+                    <button id="sound-toggle-btn" onclick="toggleSound()" aria-label="Toggle Sound" class="btn-press bg-white/20 hover:bg-white/30 active:bg-white/40 border-2 border-white/40 rounded-2xl p-2.5 text-white shadow-md flex items-center justify-center">
+                        <span id="sound-icon" class="text-xl leading-none">🔊</span>
+                    </button>
+                    <div class="bg-amber-400 text-indigo-950 font-display font-bold text-xs px-3 py-1 rounded-full shadow-md flex items-center gap-1 border-2 border-amber-200">
+                        <span>⭐</span>
+                        <span id="total-stars">0</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- NAVIGATION TABS -->
+        <nav class="px-3 pt-3 pb-2 bg-indigo-50/70 border-b border-indigo-100 sticky top-0 z-20 backdrop-blur-sm">
+            <div class="grid grid-cols-3 gap-2 bg-indigo-100/80 p-1.5 rounded-2xl">
+                <button onclick="switchTab('lab')" id="tab-lab" class="tab-btn btn-press py-2.5 px-2 rounded-xl font-display font-bold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 transition-all bg-white text-indigo-700 shadow-md">
+                    <span class="text-base">🎨</span>
+                    <span>Visual Lab</span>
+                </button>
+                <button onclick="switchTab('challenge')" id="tab-challenge" class="tab-btn btn-press py-2.5 px-2 rounded-xl font-display font-bold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 transition-all text-indigo-600/80 hover:text-indigo-800">
+                    <span class="text-base">📊</span>
+                    <span>Polls & Sort</span>
+                </button>
+                <button onclick="switchTab('quiz')" id="tab-quiz" class="tab-btn btn-press py-2.5 px-2 rounded-xl font-display font-bold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 transition-all text-indigo-600/80 hover:text-indigo-800">
+                    <span class="text-base">🏆</span>
+                    <span>Quiz</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-1 p-4 overflow-y-auto space-y-5 pb-10">
+
+            <!-- ========================================== -->
+            <!-- TAB 1: VISUAL LAB (Shapes & Pattern Maker) -->
+            <!-- ========================================== -->
+            <section id="view-lab" class="space-y-5 animate-pop">
+                
+                <!-- Sub-section Filter: 2D vs 3D Shapes -->
+                <div class="bg-gradient-to-br from-amber-50 to-orange-50 border-2 border-amber-200 rounded-3xl p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-3">
+                        <div>
+                            <h2 class="font-display text-lg font-bold text-amber-900 flex items-center gap-1.5">
+                                <span>🧸</span> Shape Friends Gallery
+                            </h2>
+                            <p class="text-xs text-amber-700 font-semibold">Tap any character card to hear & learn!</p>
+                        </div>
+                        <div class="flex bg-amber-200/70 p-1 rounded-xl">
+                            <button onclick="filterShapes('2D')" id="btn-2d" class="btn-press px-3 py-1 rounded-lg font-display font-bold text-xs bg-amber-500 text-white shadow">2D Flat</button>
+                            <button onclick="filterShapes('3D')" id="btn-3d" class="btn-press px-3 py-1 rounded-lg font-display font-bold text-xs text-amber-900">3D Solid</button>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Shape Character Cards Grid -->
+                    <div id="shapes-grid" class="grid grid-cols-2 gap-3">
+                        <!-- Dynamically populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Selected Shape Spotlight Modal / Card -->
+                <div id="shape-spotlight" class="hidden bg-white border-4 border-indigo-400 rounded-3xl p-4 shadow-xl animate-pop relative">
+                    <button onclick="closeSpotlight()" class="btn-press absolute top-3 right-3 bg-rose-100 text-rose-600 w-8 h-8 rounded-full font-bold flex items-center justify-center">✕</button>
+                    <div id="spotlight-content"></div>
+                </div>
+
+                <!-- Interactive Pattern Maker Lab -->
+                <div class="bg-gradient-to-br from-emerald-50 to-teal-50 border-2 border-emerald-200 rounded-3xl p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <div>
+                            <h2 class="font-display text-lg font-bold text-emerald-900 flex items-center gap-1.5">
+                                <span>🧩</span> Pattern Maker Lab
+                            </h2>
+                            <p class="text-xs text-emerald-700 font-semibold">What comes next in the pattern?</p>
+                        </div>
+                        <span id="pattern-type-badge" class="bg-emerald-200 text-emerald-900 font-display font-bold text-[11px] px-2.5 py-1 rounded-full">AB Pattern</span>
+                    </div>
+
+                    <!-- Pattern Display Train -->
+                    <div class="bg-white rounded-2xl p-3 border-2 border-emerald-200 shadow-inner my-3">
+                        <div id="pattern-sequence" class="flex items-center justify-center gap-2 flex-wrap">
+                            <!-- Pattern slots injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Pattern Feedback Mascot -->
+                    <div id="pattern-feedback" class="text-center text-sm font-bold text-emerald-800 min-h-[24px] mb-2">
+                        Tap the missing shape below! 👇
+                    </div>
+
+                    <!-- Pattern Choices -->
+                    <div id="pattern-options" class="grid grid-cols-3 gap-2.5">
+                        <!-- Options injected here -->
+                    </div>
+
+                    <div class="mt-3 flex justify-end">
+                        <button onclick="nextPatternLab()" class="btn-press bg-emerald-600 hover:bg-emerald-700 text-white font-display font-bold text-xs px-4 py-2 rounded-xl shadow flex items-center gap-1">
+                            <span>Next Pattern</span> <span>➡️</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- =================================================== -->
+            <!-- TAB 2: CHALLENGE & POLLS (Classroom Polls & Sorter) -->
+            <!-- =================================================== -->
+            <section id="view-challenge" class="hidden space-y-5 animate-pop">
+
+                <!-- Interactive Classroom Polls -->
+                <div class="bg-gradient-to-br from-purple-50 to-fuchsia-50 border-2 border-purple-200 rounded-3xl p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="bg-purple-600 text-white font-display font-bold text-[11px] px-2.5 py-0.5 rounded-full uppercase">Live Class Poll</span>
+                        <span id="poll-counter" class="text-xs font-bold text-purple-700">Poll 1 of 3</span>
+                    </div>
+                    
+                    <h2 id="poll-question" class="font-display text-lg font-bold text-purple-950 mb-3 leading-snug">
+                        <!-- Poll question injected here -->
+                    </h2>
+
+                    <div id="poll-options" class="space-y-2.5">
+                        <!-- Poll options with animated bars injected here -->
+                    </div>
+
+                    <div id="poll-fun-fact" class="hidden mt-3 bg-white/90 border-2 border-purple-300 rounded-2xl p-3 text-xs font-bold text-purple-900 animate-pop">
+                        <!-- Fun explanation after voting -->
+                    </div>
+
+                    <div class="mt-4 flex justify-between items-center">
+                        <span class="text-[11px] font-bold text-purple-600" id="poll-votes-total">👥 24 classmates voted</span>
+                        <button onclick="nextPoll()" class="btn-press bg-purple-600 hover:bg-purple-700 text-white font-display font-bold text-xs px-4 py-2 rounded-xl shadow">
+                            Next Poll ➡️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Interactive 2D vs 3D Shape Sorter Challenge -->
+                <div class="bg-gradient-to-br from-sky-50 to-blue-50 border-2 border-sky-200 rounded-3xl p-4 shadow-sm">
+                    <div class="flex items-center justify-between mb-2">
+                        <div>
+                            <h2 class="font-display text-lg font-bold text-sky-950 flex items-center gap-1.5">
+                                <span>🧺</span> Shape Basket Challenge
+                            </h2>
+                            <p class="text-xs text-sky-700 font-semibold">Sort each object into Flat (2D) or Solid (3D)!</p>
+                        </div>
+                        <span id="sort-streak" class="bg-sky-200 text-sky-900 font-display font-bold text-xs px-2.5 py-1 rounded-full">Sorted: 0/6</span>
+                    </div>
+
+                    <!-- Current Object Card to Sort -->
+                    <div id="sorter-stage" class="bg-white rounded-2xl p-4 border-2 border-sky-200 text-center my-3 shadow-sm">
+                        <div id="sort-item-visual" class="text-5xl mb-2 animate-float inline-block">🍕</div>
+                        <h3 id="sort-item-name" class="font-display text-lg font-bold text-slate-800">Pizza Slice</h3>
+                        <p id="sort-item-hint" class="text-xs text-slate-500 font-semibold">Flat like a drawing on paper</p>
+                    </div>
+
+                    <!-- Feedback banner -->
+                    <div id="sort-feedback" class="text-center text-xs font-extrabold min-h-[20px] mb-2 text-sky-800">
+                        Choose the right basket below:
+                    </div>
+
+                    <!-- Two Baskets -->
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="checkSort('2D')" id="basket-2d" class="btn-press bg-amber-400 hover:bg-amber-500 text-amber-950 border-b-4 border-amber-600 rounded-2xl p-3 flex flex-col items-center shadow-md">
+                            <span class="text-2xl mb-1">📄</span>
+                            <span class="font-display font-bold text-sm">2D Flat Shape</span>
+                            <span class="text-[10px] font-bold opacity-80">Circle, Square, Triangle</span>
+                        </button>
+                        <button onclick="checkSort('3D')" id="basket-3d" class="btn-press bg-indigo-500 hover:bg-indigo-600 text-white border-b-4 border-indigo-700 rounded-2xl p-3 flex flex-col items-center shadow-md">
+                            <span class="text-2xl mb-1">📦</span>
+                            <span class="font-display font-bold text-sm">3D Solid Shape</span>
+                            <span class="text-[10px] font-bold opacity-90">Cube, Sphere, Cone</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ========================================== -->
+            <!-- TAB 3: GAMIFIED 8-QUESTION QUIZ            -->
+            <!-- ========================================== -->
+            <section id="view-quiz" class="hidden space-y-4 animate-pop">
+                
+                <!-- Quiz Active Container -->
+                <div id="quiz-active-box" class="bg-gradient-to-br from-rose-50 via-amber-50 to-indigo-50 border-2 border-indigo-200 rounded-3xl p-4 shadow-md">
+                    <!-- Progress Bar & Question Counter -->
+                    <div class="flex items-center justify-between mb-2">
+                        <span id="quiz-q-number" class="bg-indigo-600 text-white font-display font-bold text-xs px-3 py-1 rounded-full">Question 1 of 8</span>
+                        <span id="quiz-score-badge" class="bg-amber-300 text-indigo-950 font-display font-bold text-xs px-3 py-1 rounded-full">Score: 0</span>
+                    </div>
+                    
+                    <div class="w-full bg-indigo-100 h-2.5 rounded-full overflow-hidden mb-4">
+                        <div id="quiz-progress-bar" class="bg-gradient-to-r from-indigo-500 to-pink-500 h-full transition-all duration-300" style="width: 12.5%"></div>
+                    </div>
+
+                    <!-- Visual Illustration for Question -->
+                    <div id="quiz-visual-box" class="bg-white rounded-2xl p-4 border-2 border-indigo-100 flex flex-col items-center justify-center mb-3 shadow-inner min-h-[110px]">
+                        <!-- SVG / Emoji graphic injected here -->
+                    </div>
+
+                    <!-- Question Text -->
+                    <h2 id="quiz-question-text" class="font-display text-lg font-bold text-slate-800 text-center mb-4 leading-snug">
+                        <!-- Question text -->
+                    </h2>
+
+                    <!-- 4 Multiple Choice Options -->
+                    <div id="quiz-options-grid" class="grid grid-cols-1 gap-2.5">
+                        <!-- Options buttons -->
+                    </div>
+
+                    <!-- Immediate Feedback Box -->
+                    <div id="quiz-feedback-area" class="hidden mt-4 p-3 rounded-2xl text-center animate-pop">
+                        <p id="quiz-feedback-text" class="font-display font-bold text-sm"></p>
+                        <button onclick="nextQuizQuestion()" id="quiz-next-btn" class="btn-press mt-2.5 bg-indigo-600 text-white font-display font-bold text-sm px-6 py-2 rounded-xl shadow-md">
+                            Next Question ➡️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Completion Celebration Screen -->
+                <div id="quiz-result-box" class="hidden bg-gradient-to-b from-amber-100 via-yellow-50 to-white border-4 border-amber-400 rounded-3xl p-6 text-center shadow-xl animate-pop">
+                    <div class="text-6xl mb-2 animate-celebrate">🏆</div>
+                    <h2 class="font-display text-2xl font-bold text-indigo-950">Awesome Job, Superstar!</h2>
+                    <p class="text-xs font-bold text-indigo-600 mt-0.5">Amardeep School • Class 2nd Mathematics</p>
+                    
+                    <div class="my-4 bg-white rounded-2xl p-4 border-2 border-amber-300 shadow-inner">
+                        <p class="text-xs font-bold text-slate-500 uppercase">Your Final Score</p>
+                        <p id="final-score-text" class="font-display text-4xl font-extrabold text-indigo-600 my-1">8 / 8</p>
+                        <div id="final-stars-row" class="text-2xl tracking-widest mt-1">⭐⭐⭐⭐⭐</div>
+                        <p id="final-encouragement" class="text-sm font-bold text-emerald-700 mt-2">You are a Shapes & Patterns Master!</p>
+                    </div>
+
+                    <button onclick="restartQuiz()" class="btn-press w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-display font-bold text-base py-3.5 rounded-2xl shadow-lg flex items-center justify-center gap-2">
+                        <span>🔄</span> Play Quiz Again
+                    </button>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- Footer Note -->
+        <footer class="bg-slate-50 border-t border-slate-200 py-2.5 px-4 text-center text-[11px] font-bold text-slate-500">
+            Amardeep School • Interactive Learning Lab • Class 2 Mathematics
+        </footer>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC: Web Audio API, SpeechSynthesis, Shapes, Patterns, Polls, Quiz -->
+    <script>
+        // ==========================================
+        // 1. AUDIO ENGINE (Web Audio Chimes + Speech)
+        // ==========================================
+        let soundEnabled = true;
+        let audioCtx = null;
+        let totalStars = 0;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContext = window.AudioContext || window.webkitAudioContext;
+                if (AudioContext) audioCtx = new AudioContext();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('sound-icon');
+            icon.textContent = soundEnabled ? '🔊' : '🔇';
+            if (soundEnabled) {
+                playTone(523.25, 'sine', 0.12); // C5
+            } else if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+            }
+        }
+
+        function playTone(freq, type = 'sine', duration = 0.18, delay = 0) {
+            if (!soundEnabled) return;
+            try {
+                initAudio();
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+                gain.gain.setValueAtTime(0.18, audioCtx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(audioCtx.currentTime + delay);
+                osc.stop(audioCtx.currentTime + delay + duration);
+            } catch (e) {}
+        }
+
+        function playClickSound() {
+            playTone(600, 'triangle', 0.08);
+        }
+
+        function playSuccessSound() {
+            playTone(523.25, 'sine', 0.14, 0);     // C5
+            playTone(659.25, 'sine', 0.14, 0.1);   // E5
+            playTone(783.99, 'sine', 0.25, 0.2);   // G5
+        }
+
+        function playErrorSound() {
+            playTone(260, 'sawtooth', 0.18, 0);
+            playTone(210, 'sawtooth', 0.25, 0.14);
+        }
+
+        function speakText(text) {
+            if (!soundEnabled || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utterance = new SpeechSynthesisUtterance(text);
+                utterance.rate = 0.95;
+                utterance.pitch = 1.15;
+                window.speechSynthesis.speak(utterance);
+            } catch (e) {}
+        }
+
+        function addStars(count) {
+            totalStars += count;
+            const starEl = document.getElementById('total-stars');
+            starEl.textContent = totalStars;
+            starEl.parentElement.classList.add('animate-celebrate');
+            setTimeout(() => starEl.parentElement.classList.remove('animate-celebrate'), 700);
+        }
+
+        function triggerConfetti() {
+            const colors = ['#f59e0b', '#ec4899', '#6366f1', '#10b981', '#3b82f6'];
+            for (let i = 0; i < 28; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.top = '-10px';
+                conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                conf.style.animationDuration = (1.5 + Math.random() * 1.2) + 's';
+                document.body.appendChild(conf);
+                setTimeout(() => conf.remove(), 2800);
+            }
+        }
+
+        // ==========================================
+        // 2. TAB NAVIGATION
+        // ==========================================
+        function switchTab(tabName) {
+            playClickSound();
+            const tabs = ['lab', 'challenge', 'quiz'];
+            tabs.forEach(t => {
+                const view = document.getElementById(`view-${t}`);
+                const btn = document.getElementById(`tab-${t}`);
+                if (t === tabName) {
+                    view.classList.remove('hidden');
+                    btn.className = 'tab-btn btn-press py-2.5 px-2 rounded-xl font-display font-bold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 transition-all bg-white text-indigo-700 shadow-md';
+                } else {
+                    view.classList.add('hidden');
+                    btn.className = 'tab-btn btn-press py-2.5 px-2 rounded-xl font-display font-bold text-xs sm:text-sm flex flex-col sm:flex-row items-center justify-center gap-1 transition-all text-indigo-600/80 hover:text-indigo-800';
+                }
+            });
+        }
+
+        // ==========================================
+        // 3. VISUAL LAB: SHAPES CHARACTERS DATA
+        // ==========================================
+        const shapesData = [
+            // 2D SHAPES
+            {
+                id: 'circle',
+                category: '2D',
+                name: 'Charlie Circle',
+                shapeName: 'Circle',
+                color: 'bg-rose-100 border-rose-300 text-rose-900',
+                badgeColor: 'bg-rose-500',
+                props: '0 Sides • 0 Corners',
+                realEmoji: '🕒',
+                realLabel: 'Wall Clock & Wheel',
+                speech: 'Hi! I am Charlie Circle! I am round and smooth with zero sides and zero corners. I look like a clock or a wheel!',
+                svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto drop-shadow">
+                        <circle cx="50" cy="50" r="40" fill="#fb7185" stroke="#be123c" stroke-width="4"/>
+                        <circle cx="37" cy="43" r="4.5" fill="#1e293b"/>
+                        <circle cx="63" cy="43" r="4.5" fill="#1e293b"/>
+                        <circle cx="38.5" cy="41.5" r="1.5" fill="#ffffff"/>
+                        <circle cx="64.5" cy="41.5" r="1.5" fill="#ffffff"/>
+                        <path d="M 38 60 Q 50 72 62 60" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round"/>
+                        <ellipse cx="29" cy="53" rx="5" ry="3" fill="#fda4af"/>
+                        <ellipse cx="71" cy="53" rx="5" ry="3" fill="#fda4af"/>
+                      </svg>`
+            },
+            {
+                id: 'square',
+                category: '2D',
+                name: 'Sammy Square',
+                shapeName: 'Square',
+                color: 'bg-amber-100 border-amber-300 text-amber-900',
+                badgeColor: 'bg-amber-500',
+                props: '4 Equal Sides • 4 Corners',
+                realEmoji: '🪟',
+                realLabel: 'Window & Chessboard',
+                speech: 'Hello! I am Sammy Square! All 4 of my sides are equal and I have 4 sharp corners. I look like a window!',
+                svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto drop-shadow">
+                        <rect x="16" y="16" width="68" height="68" rx="8" fill="#fbbf24" stroke="#b45309" stroke-width="4"/>
+                        <circle cx="37" cy="44" r="4.5" fill="#1e293b"/>
+                        <circle cx="63" cy="44" r="4.5" fill="#1e293b"/>
+                        <circle cx="38.5" cy="42.5" r="1.5" fill="#ffffff"/>
+                        <circle cx="64.5" cy="42.5" r="1.5" fill="#ffffff"/>
+                        <path d="M 38 62 Q 50 72 62 62" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 'triangle',
+                category: '2D',
+                name: 'Tommy Triangle',
+                shapeName: 'Triangle',
+                color: 'bg-emerald-100 border-emerald-300 text-emerald-900',
+                badgeColor: 'bg-emerald-500',
+                props: '3 Sides • 3 Corners',
+                realEmoji: '🍕',
+                realLabel: 'Pizza Slice & Sandwich',
+                speech: 'Hey there! I am Tommy Triangle! I have 3 straight sides and 3 corners. I look like a yummy pizza slice!',
+                svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto drop-shadow">
+                        <polygon points="50,12 88,84 12,84" stroke-linejoin="round" fill="#34d399" stroke="#047857" stroke-width="4"/>
+                        <circle cx="40" cy="56" r="4" fill="#1e293b"/>
+                        <circle cx="60" cy="56" r="4" fill="#1e293b"/>
+                        <path d="M 41 69 Q 50 77 59 69" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 'rectangle',
+                category: '2D',
+                name: 'Ruby Rectangle',
+                shapeName: 'Rectangle',
+                color: 'bg-sky-100 border-sky-300 text-sky-900',
+                badgeColor: 'bg-sky-500',
+                props: '4 Sides (Opposite Equal) • 4 Corners',
+                realEmoji: '🚪',
+                realLabel: 'Door & Notebook',
+                speech: 'Hi friends! I am Ruby Rectangle! I have 4 sides where opposite sides are equal, and 4 corners, just like a door!',
+                svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto drop-shadow">
+                        <rect x="10" y="25" width="80" height="50" rx="7" fill="#38bdf8" stroke="#0369a1" stroke-width="4"/>
+                        <circle cx="36" cy="46" r="4.5" fill="#1e293b"/>
+                        <circle cx="64" cy="46" r="4.5" fill="#1e293b"/>
+                        <path d="M 40 60 Q 50 69 60 60" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 'oval',
+                category: '2D',
+                name: 'Ollie Oval',
+                shapeName: 'Oval',
+                color: 'bg-purple-100 border-purple-300 text-purple-900',
+                badgeColor: 'bg-purple-500',
+                props: '0 Sides • Stretched Circle',
+                realEmoji: '🥚',
+                realLabel: 'Egg & Watermelon',
+                speech: 'Hello! I am Ollie Oval! I look like a stretched circle with zero corners, just like an egg!',
+                svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto drop-shadow">
+                        <ellipse cx="50" cy="50" rx="30" ry="42" fill="#c084fc" stroke="#7e22ce" stroke-width="4"/>
+                        <circle cx="40" cy="43" r="4" fill="#1e293b"/>
+                        <circle cx="60" cy="43" r="4" fill="#1e293b"/>
+                        <path d="M 40 60 Q 50 70 60 60" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                      </svg>`
+            },
+            // 3D SHAPES
+            {
+                id: 'cube',
+                category: '3D',
+                name: 'Benny Cube',
+                shapeName: 'Cube',
+                color: 'bg-orange-100 border-orange-300 text-orange-900',
+                badgeColor: 'bg-orange-500',
+                props: '6 Flat Square Faces • 8 Corners',
+                realEmoji: '🎁',
+                realLabel: 'Gift Box & Dice',
+                speech: 'Hi! I am Benny Cube! I am a 3D solid shape with 6 flat square faces and 8 corners. I look like a dice or gift box!',
+                svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto drop-shadow">
+                        <polygon points="50,12 85,30 50,48 15,30" fill="#fdba74" stroke="#c2410c" stroke-width="3.5"/>
+                        <polygon points="15,30 50,48 50,88 15,70" fill="#fb923c" stroke="#c2410c" stroke-width="3.5"/>
+                        <polygon points="85,30 50,48 50,88 85,70" fill="#f97316" stroke="#c2410c" stroke-width="3.5"/>
+                        <circle cx="30" cy="54" r="3.5" fill="#1e293b"/>
+                        <circle cx="43" cy="60" r="3.5" fill="#1e293b"/>
+                        <path d="M 28 66 Q 36 74 43 70" stroke="#1e293b" stroke-width="3" fill="none" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 'sphere',
+                category: '3D',
+                name: 'Sonny Sphere',
+                shapeName: 'Sphere',
+                color: 'bg-pink-100 border-pink-300 text-pink-900',
+                badgeColor: 'bg-pink-500',
+                props: '1 Curved Face • Rolls Easily!',
+                realEmoji: '⚽',
+                realLabel: 'Football & Globe',
+                speech: 'Whee! I am Sonny Sphere! I am completely round like a ball with 1 curved face and zero corners. I love to roll!',
+                svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto drop-shadow">
+                        <defs>
+                            <radialGradient id="sphereGrad" cx="35%" cy="30%" r="65%">
+                                <stop offset="0%" stop-color="#fbcfe8"/>
+                                <stop offset="50%" stop-color="#f472b6"/>
+                                <stop offset="100%" stop-color="#be185d"/>
+                            </radialGradient>
+                        </defs>
+                        <circle cx="50" cy="50" r="40" fill="url(#sphereGrad)" stroke="#9d174d" stroke-width="3.5"/>
+                        <circle cx="38" cy="45" r="4.5" fill="#1e293b"/>
+                        <circle cx="62" cy="45" r="4.5" fill="#1e293b"/>
+                        <path d="M 40 62 Q 50 72 60 62" stroke="#1e293b" stroke-width="4" fill="none" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 'cone',
+                category: '3D',
+                name: 'Conny Cone',
+                shapeName: 'Cone',
+                color: 'bg-teal-100 border-teal-300 text-teal-900',
+                badgeColor: 'bg-teal-500',
+                props: '1 Flat Circle Base • 1 Pointed Tip',
+                realEmoji: '🍦',
+                realLabel: 'Ice Cream Cone & Party Hat',
+                speech: 'Yum! I am Conny Cone! I have 1 flat circular bottom and 1 pointed top vertex, just like a birthday party hat or ice cream cone!',
+                svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto drop-shadow">
+                        <path d="M 50 12 L 84 76 A 34 12 0 0 1 16 76 Z" fill="#2dd4bf" stroke="#0f766e" stroke-width="3.5"/>
+                        <ellipse cx="50" cy="76" rx="34" ry="11" fill="#5eead4" stroke="#0f766e" stroke-width="3.5"/>
+                        <circle cx="42" cy="52" r="3.8" fill="#1e293b"/>
+                        <circle cx="58" cy="52" r="3.8" fill="#1e293b"/>
+                        <path d="M 43 62 Q 50 69 57 62" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                      </svg>`
+            },
+            {
+                id: 'cylinder',
+                category: '3D',
+                name: 'Pip Cylinder',
+                shapeName: 'Cylinder',
+                color: 'bg-indigo-100 border-indigo-300 text-indigo-900',
+                badgeColor: 'bg-indigo-500',
+                props: '2 Flat Circle Faces • 1 Curved Face',
+                realEmoji: '🥫',
+                realLabel: 'Soda Can & Drum',
+                speech: 'Hello! I am Pip Cylinder! I have 2 flat circular faces on top and bottom, and 1 curved face in the middle, like a drum or can!',
+                svg: `<svg viewBox="0 0 100 100" class="w-20 h-20 mx-auto drop-shadow">
+                        <path d="M 22 26 L 22 76 A 28 10 0 0 0 78 76 L 78 26 Z" fill="#818cf8" stroke="#3730a3" stroke-width="3.5"/>
+                        <ellipse cx="50" cy="26" rx="28" ry="10" fill="#a5b4fc" stroke="#3730a3" stroke-width="3.5"/>
+                        <circle cx="40" cy="50" r="4" fill="#1e293b"/>
+                        <circle cx="60" cy="50" r="4" fill="#1e293b"/>
+                        <path d="M 42 62 Q 50 70 58 62" stroke="#1e293b" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                      </svg>`
+            }
+        ];
+
+        let currentShapeCategory = '2D';
+
+        function filterShapes(cat) {
+            playClickSound();
+            currentShapeCategory = cat;
+            const btn2d = document.getElementById('btn-2d');
+            const btn3d = document.getElementById('btn-3d');
+            if (cat === '2D') {
+                btn2d.className = 'btn-press px-3 py-1 rounded-lg font-display font-bold text-xs bg-amber-500 text-white shadow';
+                btn3d.className = 'btn-press px-3 py-1 rounded-lg font-display font-bold text-xs text-amber-900';
+            } else {
+                btn3d.className = 'btn-press px-3 py-1 rounded-lg font-display font-bold text-xs bg-amber-500 text-white shadow';
+                btn2d.className = 'btn-press px-3 py-1 rounded-lg font-display font-bold text-xs text-amber-900';
+            }
+            renderShapesGrid();
+        }
+
+        function renderShapesGrid() {
+            const grid = document.getElementById('shapes-grid');
+            const filtered = shapesData.filter(s => s.category === currentShapeCategory);
+            grid.innerHTML = filtered.map(shape => `
+                <button onclick="openShapeSpotlight('${shape.id}')" class="btn-press ${shape.color} border-2 rounded-2xl p-3 text-center shadow-sm hover:shadow-md transition-all flex flex-col items-center justify-between relative overflow-hidden">
+                    <span class="${shape.badgeColor} text-white text-[10px] font-display font-bold px-2 py-0.5 rounded-full self-start mb-1">
+                        ${shape.category}
+                    </span>
+                    <div class="my-1 animate-wiggle">${shape.svg}</div>
+                    <h3 class="font-display font-bold text-sm mt-1 leading-tight">${shape.name}</h3>
+                    <div class="mt-1.5 bg-white/80 rounded-xl px-2 py-1 w-full flex items-center justify-center gap-1 text-[11px] font-bold">
+                        <span>${shape.realEmoji}</span>
+                        <span class="truncate">${shape.realLabel.split('&')[0]}</span>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        function openShapeSpotlight(id) {
+            const shape = shapesData.find(s => s.id === id);
+            if (!shape) return;
+            playSuccessSound();
+            speakText(shape.speech);
+
+            const box = document.getElementById('shape-spotlight');
+            const content = document.getElementById('spotlight-content');
+            content.innerHTML = `
+                <div class="flex items-center gap-4">
+                    <div class="shrink-0 bg-indigo-50 p-2 rounded-2xl border-2 border-indigo-100">
+                        ${shape.svg}
+                    </div>
+                    <div class="text-left">
+                        <span class="${shape.badgeColor} text-white font-display font-bold text-[10px] px-2.5 py-0.5 rounded-full uppercase">
+                            ${shape.category} Shape Friend
+                        </span>
+                        <h3 class="font-display text-xl font-bold text-indigo-950 mt-1">${shape.name}</h3>
+                        <p class="text-xs font-extrabold text-indigo-600 mt-0.5">✨ ${shape.props}</p>
+                        <div class="mt-2 bg-amber-50 border border-amber-200 rounded-xl px-2.5 py-1.5 inline-flex items-center gap-1.5 text-xs font-bold text-amber-900">
+                            <span class="text-lg">${shape.realEmoji}</span>
+                            <span>Real Life: ${shape.realLabel}</span>
+                        </div>
+                    </div>
+                </div>
+                <button onclick="speakText('${shape.speech.replace(/'/g, "\\'")}')" class="btn-press mt-3 w-full bg-indigo-100 hover:bg-indigo-200 text-indigo-800 font-display font-bold text-xs py-2 rounded-xl flex items-center justify-center gap-1.5">
+                    <span>🗣️</span> Hear ${shape.name} Again
+                </button>
+            `;
+            box.classList.remove('hidden');
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeSpotlight() {
+            playClickSound();
+            document.getElementById('shape-spotlight').classList.add('hidden');
+        }
+
+        // ==========================================
+        // 4. VISUAL LAB: PATTERN MAKER LAB
+        // ==========================================
+        const patternChallenges = [
+            {
+                type: 'AB Repeating Pattern',
+                seq: ['🔴', '🟦', '🔴', '🟦', '🔴', '?'],
+                answer: '🟦',
+                options: ['🔺', '🟦', '🟡'],
+                hint: 'Red Circle, Blue Square, Red Circle, Blue Square...'
+            },
+            {
+                type: 'AAB Repeating Pattern',
+                seq: ['⭐', '⭐', '🌙', '⭐', '⭐', '?'],
+                answer: '🌙',
+                options: ['🌙', '⭐', '☀️'],
+                hint: 'Star, Star, Moon, Star, Star...'
+            },
+            {
+                type: 'ABC Shape Pattern',
+                seq: ['🔺', '🟨', '🟣', '🔺', '🟨', '?'],
+                answer: '🟣',
+                options: ['🔺', '🟨', '🟣'],
+                hint: 'Triangle, Square, Circle, Triangle, Square...'
+            },
+            {
+                type: 'Growing Number Pattern',
+                seq: ['1️⃣', '2️⃣', '3️⃣', '4️⃣', '?'],
+                answer: '5️⃣',
+                options: ['2️⃣', '5️⃣', '1️⃣'],
+                hint: 'Counting forward by 1: 1, 2, 3, 4...'
+            },
+            {
+                type: 'Nature Pattern',
+                seq: ['🍎', '🍌', '🍎', '🍌', '?'],
+                answer: '🍎',
+                options: ['🍇', '🍎', '🍌'],
+                hint: 'Apple, Banana, Apple, Banana...'
+            }
+        ];
+
+        let currentPatternIdx = 0;
+        let patternSolved = false;
+
+        function renderPatternLab() {
+            patternSolved = false;
+            const p = patternChallenges[currentPatternIdx];
+            document.getElementById('pattern-type-badge').textContent = p.type;
+            document.getElementById('pattern-feedback').innerHTML = `<span class="text-emerald-800">Tap the missing piece below! 👇</span>`;
+
+            const seqEl = document.getElementById('pattern-sequence');
+            seqEl.innerHTML = p.seq.map((item, idx) => {
+                if (item === '?') {
+                    return `<div id="pattern-missing-slot" class="w-11 h-11 rounded-xl border-2 border-dashed border-emerald-500 bg-emerald-50 flex items-center justify-center font-display font-bold text-xl text-emerald-700 animate-pulse">?</div>`;
+                }
+                return `<div class="w-11 h-11 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center text-2xl shadow-sm">${item}</div>`;
+            }).join('');
+
+            const optEl = document.getElementById('pattern-options');
+            optEl.innerHTML = p.options.map(opt => `
+                <button onclick="checkPatternAnswer('${opt}')" class="btn-press bg-white hover:bg-emerald-100 border-2 border-emerald-300 rounded-2xl py-3 text-2xl shadow-sm flex items-center justify-center">
+                    ${opt}
+                </button>
+            `).join('');
+        }
+
+        function checkPatternAnswer(selected) {
+            const p = patternChallenges[currentPatternIdx];
+            const fb = document.getElementById('pattern-feedback');
+            const slot = document.getElementById('pattern-missing-slot');
+
+            if (selected === p.answer) {
+                if (!patternSolved) {
+                    addStars(1);
+                    patternSolved = true;
+                }
+                playSuccessSound();
+                triggerConfetti();
+                slot.textContent = selected;
+                slot.className = 'w-11 h-11 rounded-xl border-2 border-emerald-600 bg-emerald-200 flex items-center justify-center text-2xl animate-celebrate';
+                fb.innerHTML = `<span class="text-emerald-700">🎉 Yay! ${selected} completes the pattern! (+1 ⭐)</span>`;
+                speakText('Great job! You completed the pattern!');
+            } else {
+                playErrorSound();
+                fb.innerHTML = `<span class="text-rose-600">Oops! Try again. Hint: ${p.hint}</span>`;
+            }
+        }
+
+        function nextPatternLab() {
+            playClickSound();
+            currentPatternIdx = (currentPatternIdx + 1) % patternChallenges.length;
+            renderPatternLab();
+        }
+
+        // ==========================================
+        // 5. CHALLENGE & POLLS TAB
+        // ==========================================
+        const classPolls = [
+            {
+                question: "🛝 Which 3D shape is the BEST for rolling down a playground slide?",
+                options: [
+                    { label: "Sonny Sphere (Football)", emoji: "⚽", votes: 18 },
+                    { label: "Benny Cube (Gift Box)", emoji: "🎁", votes: 3 },
+                    { label: "Ruby Rectangle (Book)", emoji: "📘", votes: 3 }
+                ],
+                fact: "💡 Fun Fact: A Sphere has a curved surface and zero flat corners, so it rolls super fast!"
+            },
+            {
+                question: "🤖 Spot the ODD shape out in our Robot's body parts!",
+                options: [
+                    { label: "Square Head (4 corners)", emoji: "🟨", votes: 4 },
+                    { label: "Circle Wheel (0 corners)", emoji: "🔴", votes: 19 },
+                    { label: "Rectangle Body (4 corners)", emoji: "🟦", votes: 2 }
+                ],
+                fact: "💡 Smart thinking! A Circle has 0 straight sides and 0 corners, while Squares and Rectangles have 4!"
+            },
+            {
+                question: "🎨 Vote for your favorite Class 2 pattern to decorate our classroom!",
+                options: [
+                    { label: "Star - Moon - Star - Moon", emoji: "⭐🌙", votes: 12 },
+                    { label: "Heart - Heart - Rainbow", emoji: "❤️❤️🌈", votes: 10 },
+                    { label: "Sun - Cloud - Flower", emoji: "☀️☁️🌸", votes: 8 }
+                ],
+                fact: "💡 Every repeating pattern follows a neat rule! You can make patterns with shapes, colors, and numbers."
+            }
+        ];
+
+        let currentPollIdx = 0;
+        let votedPolls = {};
+
+        function renderPoll() {
+            const poll = classPolls[currentPollIdx];
+            document.getElementById('poll-counter').textContent = `Poll ${currentPollIdx + 1} of ${classPolls.length}`;
+            document.getElementById('poll-question').textContent = poll.question;
+
+            const hasVoted = votedPolls[currentPollIdx] !== undefined;
+            const totalVotes = poll.options.reduce((sum, o) => sum + o.votes, 0);
+            document.getElementById('poll-votes-total').textContent = `👥 ${totalVotes} classmates voted`;
+
+            const factBox = document.getElementById('poll-fun-fact');
+            if (hasVoted) {
+                factBox.textContent = poll.fact;
+                factBox.classList.remove('hidden');
+            } else {
+                factBox.classList.add('hidden');
+            }
+
+            const optionsEl = document.getElementById('poll-options');
+            optionsEl.innerHTML = poll.options.map((opt, idx) => {
+                const pct = totalVotes > 0 ? Math.round((opt.votes / totalVotes) * 100) : 0;
+                const isSelected = votedPolls[currentPollIdx] === idx;
+
+                if (!hasVoted) {
+                    return `
+                        <button onclick="votePoll(${idx})" class="btn-press w-full bg-white hover:bg-purple-100 border-2 border-purple-200 rounded-2xl p-3 text-left flex items-center justify-between shadow-sm">
+                            <span class="flex items-center gap-2.5 font-bold text-sm text-purple-950">
+                                <span class="text-2xl">${opt.emoji}</span>
+                                <span>${opt.label}</span>
+                            </span>
+                            <span class="bg-purple-100 text-purple-700 font-display font-bold text-xs px-2.5 py-1 rounded-lg">Vote</span>
+                        </button>
+                    `;
+                } else {
+                    return `
+                        <div class="w-full bg-white border-2 ${isSelected ? 'border-purple-600' : 'border-purple-200'} rounded-2xl p-3 relative overflow-hidden shadow-sm">
+                            <div class="absolute inset-y-0 left-0 bg-purple-200/70 transition-all duration-700" style="width: ${pct}%"></div>
+                            <div class="relative z-10 flex items-center justify-between">
+                                <span class="flex items-center gap-2 font-bold text-sm text-purple-950">
+                                    <span class="text-xl">${opt.emoji}</span>
+                                    <span>${opt.label} ${isSelected ? '✅' : ''}</span>
+                                </span>
+                                <span class="font-display font-extrabold text-sm text-purple-800">${pct}%</span>
+                            </div>
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        function votePoll(optIdx) {
+            if (votedPolls[currentPollIdx] !== undefined) return;
+            votedPolls[currentPollIdx] = optIdx;
+            classPolls[currentPollIdx].options[optIdx].votes += 1;
+            playSuccessSound();
+            addStars(1);
+            renderPoll();
+        }
+
+        function nextPoll() {
+            playClickSound();
+            currentPollIdx = (currentPollIdx + 1) % classPolls.length;
+            renderPoll();
+        }
+
+        // Shape Sorter Mini-Game
+        const sortItems = [
+            { emoji: '🍕', name: 'Pizza Slice', hint: 'Flat triangle shape', type: '2D' },
+            { emoji: '⚽', name: 'Football', hint: 'Round solid sphere', type: '3D' },
+            { emoji: '🚪', name: 'Classroom Door', hint: 'Flat rectangle shape', type: '2D' },
+            { emoji: '🍦', name: 'Ice Cream Cone', hint: 'Solid 3D cone shape', type: '3D' },
+            { emoji: '🎲', name: 'Ludo Dice', hint: 'Solid 3D cube with 6 faces', type: '3D' },
+            { emoji: '🕒', name: 'Round Clock Face', hint: 'Flat circle shape', type: '2D' }
+        ];
+        let currentSortIdx = 0;
+        let sortedCount = 0;
+
+        function renderSorter() {
+            const item = sortItems[currentSortIdx];
+            document.getElementById('sort-item-visual').textContent = item.emoji;
+            document.getElementById('sort-item-name').textContent = item.name;
+            document.getElementById('sort-item-hint').textContent = item.hint;
+            document.getElementById('sort-streak').textContent = `Sorted: ${sortedCount}/${sortItems.length}`;
+        }
+
+        function checkSort(chosenType) {
+            const item = sortItems[currentSortIdx];
+            const fb = document.getElementById('sort-feedback');
+            if (chosenType === item.type) {
+                playSuccessSound();
+                addStars(1);
+                sortedCount = Math.min(sortItems.length, sortedCount + 1);
+                fb.innerHTML = `<span class="text-emerald-700">🌟 Correct! ${item.name} is a ${item.type} shape! (+1 ⭐)</span>`;
+                currentSortIdx = (currentSortIdx + 1) % sortItems.length;
+                setTimeout(renderSorter, 450);
+            } else {
+                playErrorSound();
+                fb.innerHTML = `<span class="text-rose-600">❌ Not quite! Think: Is it flat like paper (2D) or solid you can hold (3D)?</span>`;
+            }
+        }
+
+        // ==========================================
+        // 6. GAMIFIED 8-QUESTION QUIZ
+        // ==========================================
+        const quizQuestions = [
+            {
+                q: "How many corners does Tommy Triangle have?",
+                visual: `<div class="text-5xl">🔺</div><p class="text-xs font-bold text-slate-500 mt-1">Count the pointy corners!</p>`,
+                options: ["2 corners", "3 corners", "4 corners", "0 corners"],
+                correct: 1,
+                explanation: "A triangle has 3 straight sides and 3 corners!"
+            },
+            {
+                q: "Which 3D shape looks like a birthday party hat?",
+                visual: `<div class="text-5xl">🥳🎉</div><p class="text-xs font-bold text-slate-500 mt-1">Pointed at the top, round at the bottom</p>`,
+                options: ["Cube", "Sphere", "Cone", "Cylinder"],
+                correct: 2,
+                explanation: "A Cone has 1 flat circular face and 1 pointed vertex!"
+            },
+            {
+                q: "What comes next in this pattern? 🔴 🟡 🔵 🔴 🟡 ___",
+                visual: `<div class="flex gap-2 text-3xl"><span>🔴</span><span>🟡</span><span>🔵</span><span>🔴</span><span>🟡</span><span class="border-2 border-dashed border-indigo-400 px-2 rounded-lg">?</span></div>`,
+                options: ["🔴 Red Circle", "🟡 Yellow Circle", "🔵 Blue Circle", "🟢 Green Circle"],
+                correct: 2,
+                explanation: "The pattern repeats Red, Yellow, Blue! So Blue Circle comes next."
+            },
+            {
+                q: "How many flat square faces does a Cube (Dice) have?",
+                visual: `<div class="text-5xl">🎲</div><p class="text-xs font-bold text-slate-500 mt-1">Top, bottom, and 4 sides around!</p>`,
+                options: ["4 faces", "6 faces", "2 faces", "8 faces"],
+                correct: 1,
+                explanation: "A Cube has 6 equal flat square faces!"
+            },
+            {
+                q: "Which shape has ZERO straight sides and ZERO corners?",
+                visual: `<div class="text-5xl">⭕</div><p class="text-xs font-bold text-slate-500 mt-1">Round and round it goes!</p>`,
+                options: ["Square", "Rectangle", "Triangle", "Circle"],
+                correct: 3,
+                explanation: "Charlie Circle is completely round with 0 sides and 0 corners!"
+            },
+            {
+                q: "Complete the number pattern: 2, 4, 6, 8, ___",
+                visual: `<div class="flex gap-2 font-display font-bold text-xl text-indigo-700"><span class="bg-indigo-100 px-3 py-1 rounded-xl">2</span><span class="bg-indigo-100 px-3 py-1 rounded-xl">4</span><span class="bg-indigo-100 px-3 py-1 rounded-xl">6</span><span class="bg-indigo-100 px-3 py-1 rounded-xl">8</span><span class="bg-amber-200 px-3 py-1 rounded-xl">?</span></div>`,
+                options: ["9", "10", "12", "7"],
+                correct: 1,
+                explanation: "We are skip-counting by 2s! After 8 comes 10."
+            },
+            {
+                q: "Which object is shaped like a Cylinder?",
+                visual: `<div class="text-5xl">🥫</div><p class="text-xs font-bold text-slate-500 mt-1">2 flat circles + 1 curved body</p>`,
+                options: ["A Football", "A Soda Can", "A Pizza Slice", "An Ice Cube"],
+                correct: 1,
+                explanation: "A Soda Can has 2 flat circular faces and 1 curved face, just like a Cylinder!"
+            },
+            {
+                q: "In a Rectangle, which sides are equal in length?",
+                visual: `<div class="w-28 h-14 bg-sky-400 border-4 border-sky-700 rounded-lg"></div><p class="text-xs font-bold text-slate-500 mt-1">Look at top & bottom, left & right</p>`,
+                options: ["All 4 sides are equal", "Opposite sides are equal", "Only 2 sides exist", "No sides are equal"],
+                correct: 1,
+                explanation: "A Rectangle has 4 sides, and its opposite sides are equal!"
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            const qObj = quizQuestions[currentQuizIdx];
+            document.getElementById('quiz-q-number').textContent = `Question ${currentQuizIdx + 1} of ${quizQuestions.length}`;
+            document.getElementById('quiz-score-badge').textContent = `Score: ${quizScore}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuizIdx + 1) / quizQuestions.length) * 100}%`;
+
+            document.getElementById('quiz-visual-box').innerHTML = qObj.visual;
+            document.getElementById('quiz-question-text').textContent = qObj.q;
+
+            const fbArea = document.getElementById('quiz-feedback-area');
+            fbArea.classList.add('hidden');
+
+            const optGrid = document.getElementById('quiz-options-grid');
+            optGrid.innerHTML = qObj.options.map((opt, idx) => `
+                <button onclick="selectQuizOption(${idx})" id="quiz-opt-${idx}" class="btn-press w-full bg-white hover:bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-3.5 text-left font-bold text-sm text-slate-800 shadow-sm flex items-center gap-3 transition-all">
+                    <span class="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 font-display font-bold text-xs flex items-center justify-center shrink-0">
+                        ${String.fromCharCode(65 + idx)}
+                    </span>
+                    <span>${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectQuizOption(selectedIdx) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const qObj = quizQuestions[currentQuizIdx];
+            const isCorrect = selectedIdx === qObj.correct;
+
+            const selectedBtn = document.getElementById(`quiz-opt-${selectedIdx}`);
+            const correctBtn = document.getElementById(`quiz-opt-${qObj.correct}`);
+
+            if (isCorrect) {
+                quizScore++;
+                addStars(2);
+                playSuccessSound();
+                triggerConfetti();
+                selectedBtn.className = 'w-full bg-emerald-100 border-2 border-emerald-500 rounded-2xl p-3.5 text-left font-bold text-sm text-emerald-950 shadow-md flex items-center gap-3';
+            } else {
+                playErrorSound();
+                selectedBtn.className = 'w-full bg-rose-100 border-2 border-rose-500 rounded-2xl p-3.5 text-left font-bold text-sm text-rose-950 shadow-md flex items-center gap-3';
+                correctBtn.className = 'w-full bg-emerald-100 border-2 border-emerald-500 rounded-2xl p-3.5 text-left font-bold text-sm text-emerald-950 shadow-md flex items-center gap-3';
+            }
+
+            document.getElementById('quiz-score-badge').textContent = `Score: ${quizScore}`;
+
+            const fbArea = document.getElementById('quiz-feedback-area');
+            const fbText = document.getElementById('quiz-feedback-text');
+            const nextBtn = document.getElementById('quiz-next-btn');
+
+            fbArea.className = `mt-4 p-3 rounded-2xl text-center animate-pop ${isCorrect ? 'bg-emerald-100 text-emerald-900 border border-emerald-300' : 'bg-rose-100 text-rose-900 border border-rose-300'}`;
+            fbText.innerHTML = isCorrect
+                ? `🎉 Awesome! ${qObj.explanation} (+2 ⭐)`
+                : `💡 Good try! ${qObj.explanation}`;
+
+            nextBtn.textContent = currentQuizIdx === quizQuestions.length - 1 ? 'See Final Results 🏆' : 'Next Question ➡️';
+            fbArea.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            playClickSound();
+            if (currentQuizIdx < quizQuestions.length - 1) {
+                currentQuizIdx++;
+                renderQuizQuestion();
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function showQuizResults() {
+            playSuccessSound();
+            triggerConfetti();
+            document.getElementById('quiz-active-box').classList.add('hidden');
+            const resBox = document.getElementById('quiz-result-box');
+            resBox.classList.remove('hidden');
+
+            document.getElementById('final-score-text').textContent = `${quizScore} / ${quizQuestions.length}`;
+            const starCount = Math.max(1, Math.round((quizScore / quizQuestions.length) * 5));
+            document.getElementById('final-stars-row').textContent = '⭐'.repeat(starCount);
+
+            let msg = "Keep practicing, you're doing great!";
+            if (quizScore >= 7) msg = "Superstar! You are a Shapes & Patterns Master!";
+            else if (quizScore >= 5) msg = "Great job! You know your shapes really well!";
+            document.getElementById('final-encouragement').textContent = msg;
+            speakText(`Congratulations! You scored ${quizScore} out of ${quizQuestions.length}!`);
+        }
+
+        function restartQuiz() {
+            playClickSound();
+            currentQuizIdx = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-active-box').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        // ==========================================
+        // 7. INITIALIZE APP ON LOAD
+        // ==========================================
+        window.onload = function () {
+            renderShapesGrid();
+            renderPatternLab();
+            renderPoll();
+            renderSorter();
+            renderQuizQuestion();
+        };
+    </script>
+</body>
+</html>
+```
