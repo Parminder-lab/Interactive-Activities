@@ -1,0 +1,1132 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amardeep School - Grade 4 Solar System Explorer</title>
+    <!-- Load Tailwind CSS for responsive layout & utilities -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load kid-friendly rounded Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom Fonts & Base Cosmic Styling */
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: radial-gradient(ellipse at top, #171e42 0%, #090c1d 70%, #040610 100%);
+            color: #f8fafc;
+            min-height: 100vh;
+            overflow-x: hidden;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        h1, h2, h3, .font-display {
+            font-family: 'Fredoka', sans-serif;
+        }
+
+        /* Custom Scrollbar for horizontal planet selector */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Canvas Container */
+        #solar-canvas-wrapper {
+            position: relative;
+            width: 100%;
+            height: 46vh;
+            min-height: 310px;
+            max-height: 480px;
+            border-radius: 1.5rem;
+            background: radial-gradient(circle at center, #131b3a 0%, #070a18 100%);
+            box-shadow: inset 0 0 35px rgba(56, 189, 248, 0.12), 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 2px solid rgba(148, 163, 184, 0.2);
+            overflow: hidden;
+            touch-action: manipulation;
+        }
+
+        canvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: pointer;
+        }
+
+        /* 3D Flip Card Effect */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Gentle Floating Animation for Planet Badge */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+
+        /* Active Tab Glow */
+        .tab-active {
+            background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+            color: white;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.45);
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+    <!-- ==================== SCHOOL HEADER ==================== -->
+    <header class="w-full bg-slate-900/80 backdrop-blur-md border-b border-indigo-500/30 sticky top-0 z-30 shadow-lg">
+        <div class="max-w-5xl mx-auto px-3 sm:px-6 py-2.5">
+            <!-- Top Row: School Name (Left) & Date/Day (Right) -->
+            <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm md:text-base">
+                <div class="flex items-center gap-2 bg-indigo-950/90 border border-indigo-400/30 px-3 py-1 rounded-full shadow-sm">
+                    <span class="text-base sm:text-lg">🏫</span>
+                    <span class="font-display font-bold tracking-wide text-amber-300">Amardeep School</span>
+                </div>
+
+                <div class="flex items-center gap-1.5 bg-slate-800/90 border border-slate-600/40 px-3 py-1 rounded-full text-sky-200 font-bold">
+                    <span>📅</span>
+                    <span>4 Dec 2026, Friday</span>
+                </div>
+            </div>
+
+            <!-- Sub-Header Banner: Grade & Topic -->
+            <div class="mt-2 text-center">
+                <div class="inline-flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600/30 via-purple-600/30 to-indigo-600/30 border border-indigo-400/30 px-4 py-1 rounded-2xl">
+                    <span class="text-base sm:text-xl">🚀</span>
+                    <h1 class="font-display text-sm sm:text-lg md:text-xl font-bold text-white tracking-wide">
+                        Grade 4 &bull; Science: Our Solar System
+                    </h1>
+                    <span class="text-base sm:text-xl">🪐</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN INTERACTIVE CONTAINER ==================== -->
+    <main class="flex-1 w-full max-w-5xl mx-auto px-3 sm:px-6 py-4 flex flex-col gap-4">
+
+        <!-- Navigation Mode Tabs -->
+        <nav class="grid grid-cols-3 gap-2 bg-slate-900/90 p-1.5 rounded-2xl border border-slate-700/70 shadow-md" aria-label="Activity Sections">
+            <button id="tab-explore" onclick="switchTab('explore')" class="tab-active flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-display font-semibold text-xs sm:text-base transition-all border border-transparent cursor-pointer">
+                <span>🔭</span>
+                <span>Explore Orbits</span>
+            </button>
+            <button id="tab-cards" onclick="switchTab('cards')" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-display font-semibold text-xs sm:text-base text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all border border-transparent cursor-pointer">
+                <span>🃏</span>
+                <span>Flip Cards</span>
+            </button>
+            <button id="tab-quiz" onclick="switchTab('quiz')" class="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl font-display font-semibold text-xs sm:text-base text-slate-300 hover:text-white hover:bg-slate-800/70 transition-all border border-transparent cursor-pointer">
+                <span>🏆</span>
+                <span>Quick Quiz</span>
+            </button>
+        </nav>
+
+        <!-- ================================================================
+             SECTION 1: INTERACTIVE SOLAR SYSTEM ORBIT LAB
+             ================================================================ -->
+        <section id="view-explore" class="flex flex-col gap-3.5">
+            
+            <!-- Interactive Cosmic Canvas Wrapper -->
+            <div id="solar-canvas-wrapper">
+                <canvas id="solarCanvas"></canvas>
+
+                <!-- Floating Top-Left Helper Tip -->
+                <div class="absolute top-3 left-3 bg-slate-950/75 backdrop-blur-sm border border-sky-400/30 px-3 py-1.5 rounded-full text-[11px] sm:text-xs text-sky-200 font-semibold pointer-events-none flex items-center gap-1.5">
+                    <span>👆</span>
+                    <span>Tap any planet or the Sun!</span>
+                </div>
+
+                <!-- Floating Top-Right Orbit Controls -->
+                <div class="absolute top-3 right-3 flex items-center gap-2">
+                    <button id="btn-toggle-orbit" onclick="toggleOrbitAnimation()" class="bg-indigo-600/90 hover:bg-indigo-500 active:scale-95 text-white border border-indigo-300/40 px-3 py-1.5 rounded-full text-xs sm:text-sm font-bold shadow-lg flex items-center gap-1.5 transition cursor-pointer">
+                        <span id="orbit-btn-icon">⏸️</span>
+                        <span id="orbit-btn-text">Pause Orbits</span>
+                    </button>
+                </div>
+
+                <!-- Floating Bottom Zoom Badge -->
+                <div class="absolute bottom-3 left-3 right-3 flex justify-between items-center pointer-events-none">
+                    <span id="canvas-selected-badge" class="bg-slate-900/85 border border-amber-400/40 text-amber-300 px-3 py-1 rounded-full text-xs font-bold shadow">
+                        Selected: 🌍 Earth (3rd Planet)
+                    </span>
+                    <button onclick="resetCameraFocus()" class="pointer-events-auto bg-slate-800/90 hover:bg-slate-700 text-slate-200 border border-slate-600 px-2.5 py-1 rounded-full text-[11px] font-bold shadow transition cursor-pointer">
+                        🔄 Full View
+                    </button>
+                </div>
+            </div>
+
+            <!-- Quick Planet Selector Pill Bar (Touch-friendly horizontal scroll) -->
+            <div class="bg-slate-900/80 border border-slate-700/70 rounded-2xl p-2 shadow">
+                <div id="planet-pill-bar" class="flex items-center gap-2 overflow-x-auto no-scrollbar py-0.5 px-1">
+                    <!-- Populated dynamically via JS -->
+                </div>
+            </div>
+
+            <!-- Kid-Friendly Planet Information Card -->
+            <div id="planet-info-card" class="bg-gradient-to-br from-slate-900 via-indigo-950/70 to-slate-900 border-2 border-indigo-400/40 rounded-3xl p-4 sm:p-6 shadow-xl transition-all">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-700/70 pb-4">
+                    <div class="flex items-center gap-3.5">
+                        <!-- Visual Planet Sphere Badge -->
+                        <div id="info-planet-visual" class="w-14 h-14 sm:w-16 sm:h-16 rounded-full flex items-center justify-center text-3xl sm:text-4xl shadow-lg animate-float shrink-0 border-2 border-white/30">
+                            🌍
+                        </div>
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2">
+                                <h2 id="info-planet-name" class="font-display text-2xl sm:text-3xl font-bold text-white">Earth</h2>
+                                <span id="info-planet-order" class="bg-sky-500/20 text-sky-300 border border-sky-400/40 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+                                    3rd from Sun
+                                </span>
+                            </div>
+                            <p id="info-planet-type" class="text-amber-300 font-bold text-xs sm:text-sm mt-0.5">
+                                🪨 Rocky Terrestrial Planet
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Read Aloud Button (Web Speech API) -->
+                    <button id="btn-read-aloud" onclick="speakPlanetInfo()" class="self-start sm:self-center bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-display font-semibold text-sm px-4 py-2.5 rounded-2xl shadow-md border border-emerald-300/40 flex items-center gap-2 transition cursor-pointer">
+                        <span id="speak-icon">🔊</span>
+                        <span id="speak-label">Read Aloud</span>
+                    </button>
+                </div>
+
+                <!-- 3 Short Grade-4 Friendly Facts -->
+                <div class="mt-4">
+                    <h3 class="text-xs uppercase tracking-wider text-indigo-300 font-extrabold mb-2.5">
+                        ✨ Fun Science Facts for Grade 4:
+                    </h3>
+                    <ul id="info-planet-facts" class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-sm sm:text-base text-slate-100">
+                        <!-- Populated dynamically -->
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 2: INTERACTIVE FLIP CARDS (MEMORY & CLUES)
+             ================================================================ -->
+        <section id="view-cards" class="hidden flex-col gap-4">
+            <div class="bg-slate-900/85 border border-indigo-400/30 rounded-3xl p-4 sm:p-6 shadow-xl">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                    <div>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-amber-300">🃏 Cosmic Clue Flip Cards</h2>
+                        <p class="text-xs sm:text-sm text-slate-300">Read the space clue and tap any card to reveal the planet!</p>
+                    </div>
+                    <button onclick="resetAllFlipCards()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow transition cursor-pointer">
+                        🔄 Flip All Back
+                    </button>
+                </div>
+
+                <!-- Grid of 8 Planet Flip Cards -->
+                <div id="flip-cards-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+                    <!-- Populated via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================================================================
+             SECTION 3: GRADE 4 QUICK SPACE QUIZ
+             ================================================================ -->
+        <section id="view-quiz" class="hidden flex-col gap-4">
+            <div class="bg-slate-900/90 border-2 border-indigo-400/40 rounded-3xl p-5 sm:p-7 shadow-xl max-w-2xl mx-auto w-full">
+                <!-- Quiz Header & Score -->
+                <div class="flex items-center justify-between border-b border-slate-700 pb-3.5 mb-5">
+                    <div>
+                        <span id="quiz-progress-text" class="text-xs font-extrabold uppercase tracking-wider text-sky-400">Question 1 of 5</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-white">🌟 Solar System Challenge</h2>
+                    </div>
+                    <div class="bg-amber-500/20 border border-amber-400/50 px-3.5 py-1.5 rounded-2xl text-center">
+                        <span class="block text-[10px] uppercase font-extrabold text-amber-300">Score</span>
+                        <span id="quiz-score-badge" class="font-display text-lg sm:text-xl font-bold text-white">0 / 5</span>
+                    </div>
+                </div>
+
+                <!-- Active Quiz Question Container -->
+                <div id="quiz-question-box">
+                    <p id="quiz-question-text" class="font-display text-lg sm:text-xl font-semibold text-white mb-4 leading-snug">
+                        Loading question...
+                    </p>
+
+                    <div id="quiz-options-list" class="flex flex-col gap-2.5">
+                        <!-- Options injected via JS -->
+                    </div>
+
+                    <!-- Instant Feedback Box -->
+                    <div id="quiz-feedback-box" class="hidden mt-4 p-3.5 rounded-2xl border text-sm sm:text-base font-bold">
+                    </div>
+
+                    <div class="mt-5 flex justify-end">
+                        <button id="btn-next-question" onclick="nextQuizQuestion()" class="hidden bg-indigo-600 hover:bg-indigo-500 text-white font-display font-bold px-5 py-2.5 rounded-2xl shadow-lg transition cursor-pointer">
+                            Next Question ➡️
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Final Celebration Screen -->
+                <div id="quiz-result-box" class="hidden text-center py-4">
+                    <div id="quiz-trophy-emoji" class="text-6xl mb-3 animate-bounce">🏆</div>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-amber-300 mb-1">Awesome Job, Space Explorer!</h3>
+                    <p id="quiz-final-message" class="text-slate-200 text-base sm:text-lg mb-5">
+                        You scored 5 out of 5!
+                    </p>
+                    <button onclick="restartQuiz()" class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-display font-bold text-base px-6 py-3 rounded-2xl shadow-lg transition cursor-pointer">
+                        🔁 Play Quiz Again
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="text-center text-xs text-slate-400 py-3 px-4 border-t border-slate-800/80 mt-auto">
+        Amardeep School &bull; Grade 4 Science Activity &bull; Interactive Solar System Lab
+    </footer>
+
+    <!-- ==================== JAVASCRIPT LOGIC ==================== -->
+    <script>
+        /**
+         * =================================================================
+         * 1. GRADE 4 SOLAR SYSTEM DATASET
+         * Clear, engaging, scientifically accurate facts for 9-10 year olds
+         * =================================================================
+         */
+        const SOLAR_BODIES = [
+            {
+                id: 'sun',
+                name: 'The Sun',
+                emoji: '☀️',
+                orderText: 'Center Star',
+                type: '⭐ Giant Glowing Star',
+                color: '#FDB813',
+                secondaryColor: '#F59E0B',
+                radius: 26,
+                orbitRadius: 0,
+                speed: 0,
+                angle: 0,
+                clue: 'I am a giant ball of hot glowing gas at the very center of our Solar System!',
+                facts: [
+                    'The Sun is a huge star that gives Earth heat and light.',
+                    'All 8 planets travel around the Sun in paths called orbits.',
+                    'Over 1 million Earths could fit inside the Sun!'
+                ]
+            },
+            {
+                id: 'mercury',
+                name: 'Mercury',
+                emoji: '🌑',
+                orderText: '1st from Sun',
+                type: '🪨 Small Rocky Planet',
+                color: '#A8A29E',
+                secondaryColor: '#78716C',
+                radius: 6,
+                orbitRadius: 48,
+                speed: 0.022,
+                angle: 0.8,
+                clue: 'I am the smallest planet and the closest neighbor to the Sun!',
+                facts: [
+                    'Mercury is the closest planet to the Sun and the smallest planet.',
+                    'It zooms around the Sun faster than any other planet (88 days).',
+                    'Its rocky surface is covered in round holes called craters.'
+                ]
+            },
+            {
+                id: 'venus',
+                name: 'Venus',
+                emoji: '🌕',
+                orderText: '2nd from Sun',
+                type: '🪨 Hot Rocky Planet',
+                color: '#FBBF24',
+                secondaryColor: '#D97706',
+                radius: 8.5,
+                orbitRadius: 74,
+                speed: 0.016,
+                angle: 2.4,
+                clue: 'I am the hottest planet in our Solar System and shine brightest in the night sky!',
+                facts: [
+                    'Venus is the hottest planet because thick clouds trap heat like a blanket.',
+                    'It shines so brightly that we call it the Morning or Evening Star.',
+                    'Venus spins backwards compared to most other planets!'
+                ]
+            },
+            {
+                id: 'earth',
+                name: 'Earth',
+                emoji: '🌍',
+                orderText: '3rd from Sun',
+                type: '🪨 Rocky Ocean Planet',
+                color: '#38BDF8',
+                secondaryColor: '#22C55E',
+                radius: 9.5,
+                orbitRadius: 104,
+                speed: 0.012,
+                angle: 4.1,
+                clue: 'I am our home planet—the only place known to have living things and liquid oceans!',
+                facts: [
+                    'Earth is the only planet known to have plants, animals, and people.',
+                    'About 70% of Earth is covered in liquid blue water oceans.',
+                    'Earth has 1 Moon and takes 365 days (1 year) to orbit the Sun.'
+                ]
+            },
+            {
+                id: 'mars',
+                name: 'Mars',
+                emoji: '🔴',
+                orderText: '4th from Sun',
+                type: '🪨 Dusty Rocky Planet',
+                color: '#EF4444',
+                secondaryColor: '#B91C1C',
+                radius: 7.5,
+                orbitRadius: 134,
+                speed: 0.0095,
+                angle: 5.5,
+                clue: 'People call me the Red Planet because my soil is full of rusty iron dust!',
+                facts: [
+                    'Mars is called the Red Planet because of rusty red iron dust on the ground.',
+                    'It has the tallest volcano in the Solar System, called Olympus Mons.',
+                    'Robot rovers explore Mars to look for signs of ancient water.'
+                ]
+            },
+            {
+                id: 'jupiter',
+                name: 'Jupiter',
+                emoji: '🟠',
+                orderText: '5th from Sun',
+                type: '☁️ Giant Gas Planet',
+                color: '#F97316',
+                secondaryColor: '#FDE68A',
+                radius: 17,
+                orbitRadius: 174,
+                speed: 0.006,
+                angle: 1.3,
+                clue: 'I am the biggest planet of all and have a giant swirling storm called the Great Red Spot!',
+                facts: [
+                    'Jupiter is the largest planet—bigger than all other planets combined!',
+                    'It is a Gas Giant made mostly of swirling clouds and gases.',
+                    'Its famous Great Red Spot is a giant storm bigger than Earth.'
+                ]
+            },
+            {
+                id: 'saturn',
+                name: 'Saturn',
+                emoji: '🪐',
+                orderText: '6th from Sun',
+                type: '☁️ Ringed Gas Giant',
+                color: '#FDE047',
+                secondaryColor: '#CA8A04',
+                radius: 14.5,
+                orbitRadius: 218,
+                speed: 0.0045,
+                angle: 3.7,
+                hasRings: true,
+                clue: 'I am famous for my bright, dazzling rings made of billions of ice and rock pieces!',
+                facts: [
+                    'Saturn is famous for its wide, bright rings made of ice and rocks.',
+                    'It is a huge Gas Giant that is so light it could float in a giant bathtub!',
+                    'Saturn has more than 140 moons orbiting around it.'
+                ]
+            },
+            {
+                id: 'uranus',
+                name: 'Uranus',
+                emoji: '🩵',
+                orderText: '7th from Sun',
+                type: '❄️ Cold Ice Giant',
+                color: '#22D3EE',
+                secondaryColor: '#0891B2',
+                radius: 11.5,
+                orbitRadius: 258,
+                speed: 0.0032,
+                angle: 0.4,
+                clue: 'I am a pale blue Ice Giant that rolls around the Sun tipped over on my side!',
+                facts: [
+                    'Uranus is a freezing Ice Giant with a pretty blue-green color.',
+                    'It rolls on its side like a bowling ball as it orbits the Sun.',
+                    'Uranus also has faint, thin rings around its middle.'
+                ]
+            },
+            {
+                id: 'neptune',
+                name: 'Neptune',
+                emoji: '🔵',
+                orderText: '8th from Sun',
+                type: '❄️ Windy Ice Giant',
+                color: '#3B82F6',
+                secondaryColor: '#1D4ED8',
+                radius: 11,
+                orbitRadius: 294,
+                speed: 0.0024,
+                angle: 2.9,
+                clue: 'I am the farthest planet from the Sun and have the fastest supersonic winds!',
+                facts: [
+                    'Neptune is the 8th and farthest planet from the Sun.',
+                    'It is dark, freezing cold, and has the strongest winds in the Solar System.',
+                    'One trip around the Sun takes Neptune 165 Earth years!'
+                ]
+            }
+        ];
+
+        /**
+         * =================================================================
+         * 2. GRADE 4 QUIZ QUESTIONS
+         * =================================================================
+         */
+        const QUIZ_QUESTIONS = [
+            {
+                question: '1. Which planet is known as the "Red Planet" because of rusty dust?',
+                options: ['Venus', 'Mars', 'Jupiter', 'Neptune'],
+                correctIndex: 1,
+                explanation: 'Correct! Mars looks red because its soil is full of rusty iron dust.'
+            },
+            {
+                question: '2. Which is the LARGEST planet in our Solar System?',
+                options: ['Earth', 'Saturn', 'Jupiter', 'Mercury'],
+                correctIndex: 2,
+                explanation: 'Awesome! Jupiter is a giant gas planet bigger than all other planets put together!'
+            },
+            {
+                question: '3. Which planet is famous for its bright rings made of ice and rock?',
+                options: ['Saturn', 'Mars', 'Mercury', 'Venus'],
+                correctIndex: 0,
+                explanation: 'Great job! Saturn has wide, bright rings made of billions of ice and rock pieces.'
+            },
+            {
+                question: '4. What is at the very center of our Solar System?',
+                options: ['The Moon', 'Earth', 'The Sun', 'Neptune'],
+                correctIndex: 2,
+                explanation: 'Spot on! The Sun is our star at the center, giving us heat and light.'
+            },
+            {
+                question: '5. Which planet is the 3rd from the Sun and has living things and oceans?',
+                options: ['Uranus', 'Earth', 'Mars', 'Venus'],
+                correctIndex: 1,
+                explanation: 'Yay! Earth is our home planet—3rd from the Sun and full of life and water!'
+            }
+        ];
+
+        /**
+         * =================================================================
+         * 3. WEB AUDIO API (GENTLE SPACE SOUNDS - NO EXTERNAL FILES)
+         * =================================================================
+         */
+        let audioCtx = null;
+
+        function playTone(freq, type = 'sine', duration = 0.18, volume = 0.12) {
+            try {
+                if (!audioCtx) {
+                    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+                gain.gain.setValueAtTime(volume, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch (e) {
+                // Ignore if browser blocks audio before gesture
+            }
+        }
+
+        function playPlanetSelectSound(index) {
+            // Musical pentatonic chime scale based on planet order
+            const notes = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99];
+            playTone(notes[index % notes.length], 'triangle', 0.25, 0.14);
+        }
+
+        function playSuccessSound() {
+            playTone(523.25, 'sine', 0.15, 0.15);
+            setTimeout(() => playTone(659.25, 'sine', 0.15, 0.15), 110);
+            setTimeout(() => playTone(783.99, 'sine', 0.3, 0.18), 220);
+        }
+
+        function playTryAgainSound() {
+            playTone(240, 'triangle', 0.22, 0.12);
+            setTimeout(() => playTone(200, 'triangle', 0.28, 0.12), 140);
+        }
+
+        /**
+         * =================================================================
+         * 4. STATE VARIABLES & CANVAS ORBIT SIMULATION
+         * =================================================================
+         */
+        let selectedBodyId = 'earth';
+        let isOrbitPaused = false;
+        let zoomFocusMode = false; // Subtle zoom when tapped
+        let stars = [];
+        let planetScreenPositions = []; // Stores {id, x, y, hitRadius} for click/tap detection
+
+        const canvas = document.getElementById('solarCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Generate twinkling background stars
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < 95; i++) {
+                stars.push({
+                    x: Math.random(),
+                    y: Math.random(),
+                    size: Math.random() * 1.8 + 0.5,
+                    twinkleSpeed: Math.random() * 0.04 + 0.01,
+                    phase: Math.random() * Math.PI * 2
+                });
+            }
+        }
+
+        // Responsive Canvas Resizer
+        function resizeCanvas() {
+            const wrapper = document.getElementById('solar-canvas-wrapper');
+            if (!wrapper) return;
+            const dpr = window.devicePixelRatio || 1;
+            const rect = wrapper.getBoundingClientRect();
+            canvas.width = rect.width * dpr;
+            canvas.height = rect.height * dpr;
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        }
+
+        // Main Animation Loop
+        function renderSolarSystem() {
+            const width = canvas.width / (window.devicePixelRatio || 1);
+            const height = canvas.height / (window.devicePixelRatio || 1);
+
+            ctx.clearRect(0, 0, width, height);
+
+            // 1. Draw Twinkling Stars
+            stars.forEach(star => {
+                star.phase += star.twinkleSpeed;
+                const alpha = 0.35 + Math.abs(Math.sin(star.phase)) * 0.65;
+                ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(2)})`;
+                ctx.beginPath();
+                ctx.arc(star.x * width, star.y * height, star.size, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // 2. Calculate Responsive Scale so all 8 orbits fit cleanly on mobile & desktop
+            const maxOrbit = 294;
+            const minHalfDim = Math.min(width, height) * 0.45;
+            let baseScale = minHalfDim / maxOrbit;
+            if (zoomFocusMode && selectedBodyId !== 'sun') {
+                baseScale *= 1.15;
+            }
+
+            const centerX = width / 2;
+            const centerY = height / 2;
+
+            planetScreenPositions = [];
+
+            // 3. Draw Orbits & Planets
+            SOLAR_BODIES.forEach((body, idx) => {
+                const isSelected = body.id === selectedBodyId;
+
+                if (body.id === 'sun') {
+                    // Draw Glowing Sun at Center
+                    const sunR = Math.max(18, body.radius * Math.min(1.15, baseScale * 1.1));
+                    
+                    // Outer Corona Glow
+                    const grad = ctx.createRadialGradient(centerX, centerY, sunR * 0.3, centerX, centerY, sunR * 2.1);
+                    grad.addColorStop(0, 'rgba(253, 224, 71, 0.95)');
+                    grad.addColorStop(0.5, 'rgba(245, 158, 11, 0.35)');
+                    grad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+                    ctx.fillStyle = grad;
+                    ctx.beginPath();
+                    ctx.arc(centerX, centerY, sunR * 2.1, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // Sun Body
+                    ctx.fillStyle = '#FDB813';
+                    ctx.beginPath();
+                    ctx.arc(centerX, centerY, sunR, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    if (isSelected) {
+                        ctx.strokeStyle = '#FFFFFF';
+                        ctx.lineWidth = 2.5;
+                        ctx.beginPath();
+                        ctx.arc(centerX, centerY, sunR + 5, 0, Math.PI * 2);
+                        ctx.stroke();
+                    }
+
+                    // Label
+                    ctx.fillStyle = '#FEF08A';
+                    ctx.font = 'bold 11px Nunito, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('Sun', centerX, centerY + sunR + 13);
+
+                    planetScreenPositions.push({
+                        id: body.id,
+                        x: centerX,
+                        y: centerY,
+                        hitRadius: Math.max(24, sunR + 8)
+                    });
+                    return;
+                }
+
+                // Update Orbit Angle
+                if (!isOrbitPaused) {
+                    body.angle += body.speed;
+                }
+
+                // Slightly elliptical perspective for visual depth
+                const rx = body.orbitRadius * baseScale * (width > height ? 1.18 : 1.0);
+                const ry = body.orbitRadius * baseScale * 0.88;
+
+                // Draw Orbit Ring
+                ctx.strokeStyle = isSelected ? 'rgba(56, 189, 248, 0.65)' : 'rgba(148, 163, 184, 0.22)';
+                ctx.lineWidth = isSelected ? 2 : 1;
+                ctx.beginPath();
+                ctx.ellipse(centerX, centerY, rx, ry, 0, 0, Math.PI * 2);
+                ctx.stroke();
+
+                // Calculate Planet Screen Coordinates
+                const px = centerX + Math.cos(body.angle) * rx;
+                const py = centerY + Math.sin(body.angle) * ry;
+                const pRadius = Math.max(5.5, body.radius * Math.min(1.15, baseScale * 1.15));
+
+                // Draw Selection Pulse Ring if Selected
+                if (isSelected) {
+                    ctx.strokeStyle = '#38BDF8';
+                    ctx.lineWidth = 2.5;
+                    ctx.beginPath();
+                    ctx.arc(px, py, pRadius + 6, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                // Draw Saturn's Rings (Back & Front)
+                if (body.hasRings) {
+                    ctx.strokeStyle = 'rgba(253, 224, 71, 0.75)';
+                    ctx.lineWidth = Math.max(2.5, pRadius * 0.28);
+                    ctx.beginPath();
+                    ctx.ellipse(px, py, pRadius * 2.1, pRadius * 0.65, -0.35, 0, Math.PI * 2);
+                    ctx.stroke();
+                }
+
+                // Draw Planet Sphere with Gradient Shading
+                const pGrad = ctx.createRadialGradient(
+                    px - pRadius * 0.3,
+                    py - pRadius * 0.3,
+                    pRadius * 0.1,
+                    px,
+                    py,
+                    pRadius
+                );
+                pGrad.addColorStop(0, body.color);
+                pGrad.addColorStop(1, body.secondaryColor);
+
+                ctx.fillStyle = pGrad;
+                ctx.beginPath();
+                ctx.arc(px, py, pRadius, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Planet Name Label
+                ctx.fillStyle = isSelected ? '#FFFFFF' : 'rgba(226, 232, 240, 0.85)';
+                ctx.font = isSelected ? 'bold 12px Nunito, sans-serif' : '600 10px Nunito, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText(body.name, px, py + pRadius + 13);
+
+                // Save Hitbox for Mobile/Desktop Taps
+                planetScreenPositions.push({
+                    id: body.id,
+                    x: px,
+                    y: py,
+                    hitRadius: Math.max(22, pRadius + 12)
+                });
+            });
+
+            requestAnimationFrame(renderSolarSystem);
+        }
+
+        // Handle Canvas Click / Tap to Select Planet
+        canvas.addEventListener('click', (event) => {
+            const rect = canvas.getBoundingClientRect();
+            const clickX = event.clientX - rect.left;
+            const clickY = event.clientY - rect.top;
+
+            // Find closest planet within tap radius
+            let closestId = null;
+            let closestDist = Infinity;
+
+            planetScreenPositions.forEach(item => {
+                const dx = clickX - item.x;
+                const dy = clickY - item.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist <= item.hitRadius && dist < closestDist) {
+                    closestDist = dist;
+                    closestId = item.id;
+                }
+            });
+
+            if (closestId) {
+                selectPlanet(closestId, true);
+            }
+        });
+
+        /**
+         * =================================================================
+         * 5. PLANET SELECTION, UI CARD & TEXT-TO-SPEECH
+         * =================================================================
+         */
+        function buildPlanetPillBar() {
+            const bar = document.getElementById('planet-pill-bar');
+            bar.innerHTML = '';
+
+            SOLAR_BODIES.forEach((body) => {
+                const btn = document.createElement('button');
+                btn.id = `pill-${body.id}`;
+                btn.onclick = () => selectPlanet(body.id, true);
+                btn.className = 'shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-slate-800/90 text-slate-200 border-slate-700 hover:bg-slate-700';
+                btn.innerHTML = `<span>${body.emoji}</span><span>${body.name}</span>`;
+                bar.appendChild(btn);
+            });
+        }
+
+        function selectPlanet(planetId, withSound = false) {
+            selectedBodyId = planetId;
+            zoomFocusMode = true;
+
+            // Stop any ongoing speech when switching planets
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.cancel();
+                document.getElementById('speak-icon').textContent = '🔊';
+                document.getElementById('speak-label').textContent = 'Read Aloud';
+            }
+
+            const idx = SOLAR_BODIES.findIndex(b => b.id === planetId);
+            const body = SOLAR_BODIES[idx] || SOLAR_BODIES[3];
+
+            if (withSound) {
+                playPlanetSelectSound(idx);
+            }
+
+            // Update Pill Highlight
+            SOLAR_BODIES.forEach(b => {
+                const pill = document.getElementById(`pill-${b.id}`);
+                if (!pill) return;
+                if (b.id === planetId) {
+                    pill.className = 'shrink-0 flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-extrabold border-2 transition cursor-pointer bg-indigo-600 text-white border-amber-300 shadow-md scale-105';
+                    pill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+                } else {
+                    pill.className = 'shrink-0 flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs sm:text-sm font-bold border transition cursor-pointer bg-slate-800/90 text-slate-300 border-slate-700 hover:bg-slate-700';
+                }
+            });
+
+            // Update Canvas Selected Badge
+            document.getElementById('canvas-selected-badge').textContent = `Selected: ${body.emoji} ${body.name} (${body.orderText})`;
+
+            // Update Info Card Details
+            const visualEl = document.getElementById('info-planet-visual');
+            visualEl.textContent = body.emoji;
+            visualEl.style.background = `radial-gradient(circle at 30% 30%, ${body.color}, ${body.secondaryColor})`;
+
+            document.getElementById('info-planet-name').textContent = body.name;
+            document.getElementById('info-planet-order').textContent = body.orderText;
+            document.getElementById('info-planet-type').textContent = body.type;
+
+            const factsList = document.getElementById('info-planet-facts');
+            factsList.innerHTML = body.facts.map((fact, i) => `
+                <li class="bg-slate-800/75 border border-indigo-400/20 rounded-2xl p-3 flex items-start gap-2.5 shadow-sm">
+                    <span class="bg-indigo-500/30 text-amber-300 font-display font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-0.5">${i + 1}</span>
+                    <span class="leading-relaxed">${fact}</span>
+                </li>
+            `).join('');
+        }
+
+        function toggleOrbitAnimation() {
+            isOrbitPaused = !isOrbitPaused;
+            playTone(440, 'sine', 0.12, 0.1);
+            document.getElementById('orbit-btn-icon').textContent = isOrbitPaused ? '▶️' : '⏸️';
+            document.getElementById('orbit-btn-text').textContent = isOrbitPaused ? 'Play Orbits' : 'Pause Orbits';
+        }
+
+        function resetCameraFocus() {
+            zoomFocusMode = false;
+            playTone(392, 'sine', 0.12, 0.1);
+        }
+
+        // Kid-Friendly Web Speech API Narration
+        function speakPlanetInfo() {
+            const body = SOLAR_BODIES.find(b => b.id === selectedBodyId);
+            if (!body) return;
+
+            if (!('speechSynthesis' in window)) {
+                playTone(300, 'sine', 0.2, 0.1);
+                return;
+            }
+
+            if (window.speechSynthesis.speaking) {
+                window.speechSynthesis.cancel();
+                document.getElementById('speak-icon').textContent = '🔊';
+                document.getElementById('speak-label').textContent = 'Read Aloud';
+                return;
+            }
+
+            const textToRead = `${body.name}. ${body.orderText}. ${body.facts.join(' ')}`;
+            const utterance = new SpeechSynthesisUtterance(textToRead);
+            utterance.rate = 0.94; // Slightly slower, clear pace for Grade 4 students
+            utterance.pitch = 1.08;
+
+            utterance.onstart = () => {
+                document.getElementById('speak-icon').textContent = '⏹️';
+                document.getElementById('speak-label').textContent = 'Stop Reading';
+            };
+            utterance.onend = () => {
+                document.getElementById('speak-icon').textContent = '🔊';
+                document.getElementById('speak-label').textContent = 'Read Aloud';
+            };
+
+            window.speechSynthesis.speak(utterance);
+        }
+
+        /**
+         * =================================================================
+         * 6. FLIP CARDS GENERATOR
+         * =================================================================
+         */
+        function buildFlipCards() {
+            const grid = document.getElementById('flip-cards-grid');
+            // Exclude Sun so students practice the 8 planets
+            const planetsOnly = SOLAR_BODIES.filter(b => b.id !== 'sun');
+
+            grid.innerHTML = planetsOnly.map((planet, index) => `
+                <div class="flip-card h-56 perspective-1000 cursor-pointer" onclick="toggleFlipCard(this, ${index})">
+                    <div class="flip-card-inner">
+                        <!-- Front: Clue -->
+                        <div class="flip-card-front bg-gradient-to-br from-indigo-900 to-slate-900 border-2 border-indigo-400/40 p-4 flex flex-col justify-between shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <span class="bg-amber-400/20 text-amber-300 border border-amber-400/40 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+                                    Clue #${index + 1}
+                                </span>
+                                <span class="text-xl">❓</span>
+                            </div>
+                            <p class="text-sm sm:text-base font-bold text-white text-center leading-snug my-auto">
+                                "${planet.clue}"
+                            </p>
+                            <div class="text-center text-xs text-sky-300 font-bold">
+                                👆 Tap to reveal answer
+                            </div>
+                        </div>
+
+                        <!-- Back: Answer & Fun Fact -->
+                        <div class="flip-card-back bg-gradient-to-br from-emerald-900 via-teal-900 to-slate-900 border-2 border-emerald-400/60 p-4 flex flex-col justify-between shadow-lg">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-emerald-300 uppercase">${planet.orderText}</span>
+                                <span class="text-3xl">${planet.emoji}</span>
+                            </div>
+                            <div class="text-center my-auto">
+                                <h3 class="font-display text-2xl font-bold text-white mb-1">${planet.name}</h3>
+                                <p class="text-xs sm:text-sm text-emerald-100 leading-snug">
+                                    ${planet.facts[0]}
+                                </p>
+                            </div>
+                            <div class="text-center text-[11px] text-emerald-300 font-bold">
+                                Tap to flip back 🔄
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFlipCard(cardElement, index) {
+            cardElement.classList.toggle('flipped');
+            playPlanetSelectSound(index + 1);
+        }
+
+        function resetAllFlipCards() {
+            document.querySelectorAll('.flip-card').forEach(card => card.classList.remove('flipped'));
+            playTone(392, 'sine', 0.15, 0.1);
+        }
+
+        /**
+         * =================================================================
+         * 7. INTERACTIVE GRADE 4 SPACE QUIZ
+         * =================================================================
+         */
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function renderQuizQuestion() {
+            quizAnswered = false;
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+
+            document.getElementById('quiz-progress-text').textContent = `Question ${currentQuizIdx + 1} of ${QUIZ_QUESTIONS.length}`;
+            document.getElementById('quiz-score-badge').textContent = `${quizScore} / ${QUIZ_QUESTIONS.length}`;
+            document.getElementById('quiz-question-text').textContent = q.question;
+
+            const feedbackBox = document.getElementById('quiz-feedback-box');
+            feedbackBox.classList.add('hidden');
+            document.getElementById('btn-next-question').classList.add('hidden');
+
+            const optionsList = document.getElementById('quiz-options-list');
+            const letters = ['A', 'B', 'C', 'D'];
+
+            optionsList.innerHTML = q.options.map((opt, i) => `
+                <button onclick="selectQuizOption(${i})" id="quiz-opt-${i}" class="w-full text-left bg-slate-800/90 hover:bg-slate-700/90 border-2 border-slate-600/70 rounded-2xl p-3.5 flex items-center gap-3 font-bold text-sm sm:text-base text-white transition cursor-pointer">
+                    <span class="w-8 h-8 rounded-xl bg-indigo-500/30 border border-indigo-400/40 flex items-center justify-center font-display text-amber-300 shrink-0">
+                        ${letters[i]}
+                    </span>
+                    <span>${opt}</span>
+                </button>
+            `).join('');
+        }
+
+        function selectQuizOption(selectedIndex) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = QUIZ_QUESTIONS[currentQuizIdx];
+            const isCorrect = selectedIndex === q.correctIndex;
+            const feedbackBox = document.getElementById('quiz-feedback-box');
+
+            // Highlight buttons
+            q.options.forEach((_, i) => {
+                const btn = document.getElementById(`quiz-opt-${i}`);
+                btn.disabled = true;
+                if (i === q.correctIndex) {
+                    btn.className = 'w-full text-left bg-emerald-600/40 border-2 border-emerald-400 rounded-2xl p-3.5 flex items-center gap-3 font-extrabold text-sm sm:text-base text-white';
+                } else if (i === selectedIndex && !isCorrect) {
+                    btn.className = 'w-full text-left bg-rose-600/40 border-2 border-rose-400 rounded-2xl p-3.5 flex items-center gap-3 font-bold text-sm sm:text-base text-rose-100';
+                } else {
+                    btn.classList.add('opacity-50');
+                }
+            });
+
+            if (isCorrect) {
+                quizScore++;
+                playSuccessSound();
+                feedbackBox.className = 'mt-4 p-3.5 rounded-2xl border border-emerald-400/60 bg-emerald-950/80 text-emerald-200 text-sm sm:text-base font-bold';
+                feedbackBox.innerHTML = `🎉 ${q.explanation}`;
+            } else {
+                playTryAgainSound();
+                feedbackBox.className = 'mt-4 p-3.5 rounded-2xl border border-amber-400/60 bg-amber-950/80 text-amber-200 text-sm sm:text-base font-bold';
+                feedbackBox.innerHTML = `💡 Good try! The right answer is <strong>${q.options[q.correctIndex]}</strong>. ${q.explanation}`;
+            }
+
+            document.getElementById('quiz-score-badge').textContent = `${quizScore} / ${QUIZ_QUESTIONS.length}`;
+            feedbackBox.classList.remove('hidden');
+
+            const nextBtn = document.getElementById('btn-next-question');
+            nextBtn.textContent = currentQuizIdx < QUIZ_QUESTIONS.length - 1 ? 'Next Question ➡️' : 'See My Score 🏆';
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuizQuestion() {
+            playTone(523.25, 'sine', 0.1, 0.1);
+            if (currentQuizIdx < QUIZ_QUESTIONS.length - 1) {
+                currentQuizIdx++;
+                renderQuizQuestion();
+            } else {
+                // Show Final Result
+                document.getElementById('quiz-question-box').classList.add('hidden');
+                const resultBox = document.getElementById('quiz-result-box');
+                resultBox.classList.remove('hidden');
+
+                const trophy = document.getElementById('quiz-trophy-emoji');
+                const msg = document.getElementById('quiz-final-message');
+
+                if (quizScore === 5) {
+                    trophy.textContent = '🏆';
+                    msg.textContent = `Superstar Astronaut! You got all 5 out of 5 correct!`;
+                } else if (quizScore >= 3) {
+                    trophy.textContent = '🌟';
+                    msg.textContent = `Great job! You scored ${quizScore} out of 5! Keep exploring space!`;
+                } else {
+                    trophy.textContent = '🚀';
+                    msg.textContent = `You scored ${quizScore} out of 5! Check the Explore tab and try again!`;
+                }
+                playSuccessSound();
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-question-box').classList.remove('hidden');
+            renderQuizQuestion();
+            playTone(440, 'sine', 0.12, 0.1);
+        }
+
+        /**
+         * =================================================================
+         * 8. TAB SWITCHING & INITIALIZATION
+         * =================================================================
+         */
+        function switchTab(tabName) {
+            playTone(493.88, 'sine', 0.1, 0.08);
+            const tabs = ['explore', 'cards', 'quiz'];
+
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                const view = document.getElementById(`view-${t}`);
+
+                if (t === tabName) {
+                    btn.classList.add('tab-active');
+                    btn.classList.remove('text-slate-300');
+                    view.classList.remove('hidden');
+                    view.classList.add('flex');
+                } else {
+                    btn.classList.remove('tab-active');
+                    btn.classList.add('text-slate-300');
+                    view.classList.add('hidden');
+                    view.classList.remove('flex');
+                }
+            });
+
+            if (tabName === 'explore') {
+                setTimeout(resizeCanvas, 20);
+            }
+        }
+
+        // Start Everything Safely on Window Load
+        window.onload = function () {
+            initStars();
+            resizeCanvas();
+            buildPlanetPillBar();
+            selectPlanet('earth', false);
+            buildFlipCards();
+            renderQuizQuestion();
+            renderSolarSystem();
+        };
+
+        window.addEventListener('resize', resizeCanvas);
+    </script>
+</body>
+</html>
+```
