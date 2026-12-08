@@ -1,0 +1,1238 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Amardeep School - Class LKG English: Look and Write</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Kid-Friendly Rounded Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Nunito', 'sans-serif'],
+                        display: ['Fredoka', 'cursive', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom playful animations and 3D card flip mechanics */
+        body {
+            background: linear-gradient(135deg, #FEF9C3 0%, #E0F2FE 50%, #FCE7F3 100%);
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+
+        /* 3D Flip Card Styling */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.65s cubic-bezier(0.34, 1.56, 0.64, 1);
+            transform-style: preserve-3d;
+        }
+        .flip-card-inner.is-flipped {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.75rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+
+        /* Character Animations */
+        @keyframes wiggleBounce {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            25% { transform: scale(1.12) rotate(-6deg); }
+            50% { transform: scale(1.16) rotate(6deg); }
+            75% { transform: scale(1.08) rotate(-3deg); }
+        }
+        .animate-character {
+            animation: wiggleBounce 0.65s ease-in-out;
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-float {
+            animation: floatSlow 3s ease-in-out infinite;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.7); opacity: 0; }
+            80% { transform: scale(1.05); opacity: 1; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .animate-pop {
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        @keyframes shakeWrong {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-6px); }
+            80% { transform: translateX(6px); }
+        }
+        .animate-shake {
+            animation: shakeWrong 0.45s ease-in-out;
+        }
+
+        /* Confetti particle styles */
+        .confetti-piece {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            border-radius: 3px;
+            pointer-events: none;
+            z-index: 9999;
+            animation: confettiFall 1.6s ease-out forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(-20px) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg) scale(0.5); opacity: 0; }
+        }
+
+        /* Tactile 3D Button Press Effect */
+        .btn-3d {
+            transition: all 0.12s ease;
+        }
+        .btn-3d:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 rgba(0,0,0,0.15) !important;
+        }
+    </style>
+</head>
+<body class="font-sans text-slate-800 flex justify-center items-start py-2 px-2 sm:py-4">
+
+    <!-- Main Phone Frame Container (Max-width 480px) -->
+    <div id="app-shell" class="w-full max-w-[480px] bg-white/95 backdrop-blur-md rounded-[2rem] shadow-2xl border-4 border-white overflow-hidden flex flex-col min-h-[94vh]">
+
+        <!-- 1. STRICT HEADER LAYOUT -->
+        <header class="bg-gradient-to-r from-indigo-600 via-blue-600 to-sky-500 text-white px-4 pt-3.5 pb-3 shadow-md">
+            <div class="flex justify-between items-start gap-2">
+                <!-- Top-Left: School Name & Date -->
+                <div class="text-left">
+                    <h1 class="font-display text-lg sm:text-xl font-bold tracking-wide leading-tight drop-shadow-sm">
+                        Amardeep School
+                    </h1>
+                    <p class="text-xs sm:text-sm font-bold text-amber-200 mt-0.5 flex items-center gap-1">
+                        <span>📅</span> 8 Dec 2026, Tuesday
+                    </p>
+                </div>
+
+                <!-- Top-Right: Class & Subject + Audio Mute Toggle -->
+                <div class="text-right flex flex-col items-end">
+                    <div class="bg-white/20 backdrop-blur-sm px-2.5 py-0.5 rounded-full text-xs sm:text-sm font-extrabold tracking-wide border border-white/30">
+                        Class: LKG
+                    </div>
+                    <div class="text-xs sm:text-sm font-bold text-sky-100 mt-1">
+                        Subject: English
+                    </div>
+                </div>
+            </div>
+
+            <!-- Playful Activity Banner -->
+            <div class="mt-3 bg-gradient-to-r from-amber-300 via-yellow-300 to-orange-300 text-slate-900 rounded-2xl px-3.5 py-2.5 shadow-inner border-2 border-white/80 flex items-center justify-between">
+                <div>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-xl">👀</span>
+                        <h2 class="font-display text-xl sm:text-2xl font-bold text-indigo-950 leading-none">
+                            Look and Write
+                        </h2>
+                        <span class="text-xl">✍️</span>
+                    </div>
+                    <p class="text-xs sm:text-sm font-extrabold text-amber-900 mt-0.5">
+                        Tap, Look, Listen & Spell!
+                    </p>
+                </div>
+
+                <!-- Audio Mute / Unmute Button -->
+                <button id="audio-toggle-btn" onclick="toggleAudio()" aria-label="Toggle Sound"
+                    class="btn-3d bg-white text-indigo-700 w-11 h-11 rounded-2xl shadow-[0_4px_0_#c7d2fe] border-2 border-indigo-100 flex flex-col items-center justify-center shrink-0">
+                    <span id="audio-icon" class="text-xl leading-none">🔊</span>
+                    <span id="audio-label" class="text-[9px] font-black uppercase mt-0.5">Sound</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- 2. THREE MAIN INTERACTIVE NAVIGATION TABS -->
+        <nav class="grid grid-cols-3 gap-2 px-3 pt-3 pb-2 bg-slate-50/90 border-b border-slate-200/80">
+            <button id="tab-btn-lab" onclick="switchTab('lab')"
+                class="tab-btn btn-3d py-2.5 px-1 rounded-2xl font-display font-bold text-sm sm:text-base flex flex-col items-center justify-center gap-0.5 border-2 transition-all">
+                <span class="text-xl leading-none">🎨</span>
+                <span>Visual Lab</span>
+            </button>
+
+            <button id="tab-btn-flip" onclick="switchTab('flip')"
+                class="tab-btn btn-3d py-2.5 px-1 rounded-2xl font-display font-bold text-sm sm:text-base flex flex-col items-center justify-center gap-0.5 border-2 transition-all">
+                <span class="text-xl leading-none">🃏</span>
+                <span>FlipCards</span>
+            </button>
+
+            <button id="tab-btn-quiz" onclick="switchTab('quiz')"
+                class="tab-btn btn-3d py-2.5 px-1 rounded-2xl font-display font-bold text-sm sm:text-base flex flex-col items-center justify-center gap-0.5 border-2 transition-all">
+                <span class="text-xl leading-none">🏆</span>
+                <span>Quiz</span>
+            </button>
+        </nav>
+
+        <!-- 3. DYNAMIC MAIN WORKSPACE -->
+        <main class="flex-1 p-3.5 sm:p-4 overflow-y-auto flex flex-col">
+
+            <!-- ================= TAB 1: VISUAL LAB ================= -->
+            <section id="view-lab" class="flex-1 flex flex-col gap-3">
+                <!-- Interactive Spotlight Banner (Shows active tapped word & letter buttons) -->
+                <div id="lab-spotlight" class="bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-indigo-200 rounded-3xl p-3.5 shadow-sm text-center">
+                    <div class="flex items-center justify-between gap-2">
+                        <!-- Big Animated Character Preview -->
+                        <div id="spotlight-svg" onclick="replaySpotlightWord()"
+                            class="w-24 h-24 sm:w-28 sm:h-28 bg-white rounded-2xl shadow-md border-2 border-indigo-100 flex items-center justify-center p-2 cursor-pointer shrink-0">
+                            <!-- Filled dynamically -->
+                        </div>
+
+                        <!-- Word Breakdown & Phonics -->
+                        <div class="flex-1 flex flex-col items-center justify-center">
+                            <span id="spotlight-hint" class="text-xs font-extrabold uppercase tracking-wider text-indigo-500 bg-indigo-100/80 px-2.5 py-0.5 rounded-full">
+                                Tap any picture below!
+                            </span>
+                            <div id="spotlight-word" class="font-display text-3xl sm:text-4xl font-bold text-slate-800 tracking-wider mt-1">
+                                CAT
+                            </div>
+                            <div id="spotlight-lowercase" class="text-sm font-bold text-slate-500 -mt-1">
+                                (cat)
+                            </div>
+
+                            <!-- Individual Tappable Letters -->
+                            <div id="spotlight-letters" class="flex flex-wrap justify-center gap-1.5 mt-2">
+                                <!-- Filled dynamically -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <button onclick="replaySpotlightWord()"
+                        class="btn-3d mt-2.5 w-full bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-sm py-2 rounded-xl shadow-[0_3px_0_#312e81] flex items-center justify-center gap-2">
+                        <span>🗣️</span> Hear Word & Spelling Again
+                    </button>
+                </div>
+
+                <!-- 8 Word Grid (2 Columns for Easy Kid Tapping) -->
+                <div class="flex items-center justify-between px-1">
+                    <h3 class="font-display font-bold text-base text-slate-700">Tap a Character to Look & Listen:</h3>
+                    <span class="text-xs font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-lg">8 Words</span>
+                </div>
+
+                <div id="lab-grid" class="grid grid-cols-2 gap-3 pb-2">
+                    <!-- 8 Cards injected via JS -->
+                </div>
+            </section>
+
+            <!-- ================= TAB 2: FLIPCARD CHALLENGE ================= -->
+            <section id="view-flip" class="hidden flex-1 flex flex-col justify-between gap-3">
+                <!-- Progress Bar & Dots -->
+                <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl px-3 py-2 flex items-center justify-between">
+                    <span id="flip-counter" class="font-display font-bold text-sm text-amber-900">
+                        Card 1 of 8
+                    </span>
+                    <div id="flip-dots" class="flex items-center gap-1.5">
+                        <!-- Progress dots -->
+                    </div>
+                </div>
+
+                <!-- 3D Flip Card Container -->
+                <div class="perspective-1000 w-full h-[370px] sm:h-[390px] my-auto">
+                    <div id="flip-card-inner" class="flip-card-inner">
+
+                        <!-- FRONT OF CARD: Look at the Character -->
+                        <div class="flip-card-front bg-gradient-to-b from-white to-sky-50 border-4 border-sky-300 shadow-xl p-4 flex flex-col items-center justify-between">
+                            <div class="w-full flex justify-between items-center">
+                                <span class="bg-sky-100 text-sky-800 font-extrabold text-xs px-3 py-1 rounded-full">
+                                    Step 1: LOOK 👀
+                                </span>
+                                <button onclick="speakCurrentFlipHint()" class="bg-amber-100 text-amber-800 text-xs font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1">
+                                    <span>💡</span> Clue
+                                </button>
+                            </div>
+
+                            <!-- Large Cute SVG Illustration -->
+                            <div id="flip-front-svg" onclick="flipCard(true)" class="w-44 h-44 sm:w-48 sm:h-48 flex items-center justify-center animate-float cursor-pointer">
+                                <!-- Injected SVG -->
+                            </div>
+
+                            <div class="text-center w-full">
+                                <p class="font-display text-xl font-bold text-slate-800 mb-2">
+                                    Look! What is this?
+                                </p>
+                                <button onclick="flipCard(true)"
+                                    class="btn-3d w-full bg-gradient-to-r from-sky-500 to-blue-600 text-white font-display font-bold text-lg py-3 rounded-2xl shadow-[0_4px_0_#1d4ed8] flex items-center justify-center gap-2">
+                                    <span>🔄</span> Flip to Write & Check
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- BACK OF CARD: Spell / Write & Check -->
+                        <div class="flip-card-back bg-gradient-to-b from-white to-emerald-50 border-4 border-emerald-400 shadow-xl p-3.5 flex flex-col items-center justify-between">
+                            <div class="w-full flex justify-between items-center">
+                                <span class="bg-emerald-100 text-emerald-800 font-extrabold text-xs px-2.5 py-1 rounded-full">
+                                    Step 2: WRITE ✍️
+                                </span>
+                                <button onclick="flipCard(false)" class="bg-slate-100 text-slate-700 text-xs font-extrabold px-2.5 py-1 rounded-full">
+                                    🔄 See Picture
+                                </button>
+                            </div>
+
+                            <!-- Mini Character + Word Header -->
+                            <div class="flex items-center gap-3 bg-white px-3.5 py-2 rounded-2xl border-2 border-emerald-200 w-full shadow-sm">
+                                <div id="flip-back-mini-svg" class="w-14 h-14 shrink-0"></div>
+                                <div class="flex-1 text-left">
+                                    <div class="flex items-baseline gap-2">
+                                        <span id="flip-back-word" class="font-display text-2xl font-bold text-emerald-700 tracking-wider">CAT</span>
+                                        <span id="flip-back-lower" class="text-sm font-bold text-slate-400">cat</span>
+                                    </div>
+                                    <p id="flip-back-phonics" class="text-xs font-bold text-slate-500">Starts with letter C</p>
+                                </div>
+                                <button onclick="speakCurrentFlipWord()" aria-label="Listen"
+                                    class="btn-3d bg-amber-400 text-slate-900 w-10 h-10 rounded-xl shadow-[0_3px_0_#b45309] flex items-center justify-center text-lg shrink-0">
+                                    🔊
+                                </button>
+                            </div>
+
+                            <!-- Interactive Tap-to-Write Pad -->
+                            <div class="w-full bg-emerald-100/60 rounded-2xl p-2.5 border-2 border-dashed border-emerald-300 text-center">
+                                <p class="text-xs font-extrabold text-emerald-900 mb-1.5">
+                                    Tap the letters in order to write it!
+                                </p>
+
+                                <!-- Writing Slots -->
+                                <div id="flip-write-slots" class="flex justify-center gap-2 mb-2.5">
+                                    <!-- Slots generated dynamically -->
+                                </div>
+
+                                <!-- Scrambled Letter Tiles -->
+                                <div id="flip-letter-tiles" class="flex flex-wrap justify-center gap-2">
+                                    <!-- Letter tiles generated dynamically -->
+                                </div>
+                            </div>
+
+                            <!-- Feedback / Reset Row -->
+                            <div class="w-full flex items-center justify-between gap-2">
+                                <button onclick="resetFlipSpelling()"
+                                    class="btn-3d bg-slate-200 text-slate-700 font-bold text-xs px-3 py-2 rounded-xl shadow-[0_2px_0_#94a3b8]">
+                                    ↺ Clear
+                                </button>
+                                <span id="flip-spell-status" class="text-xs font-extrabold text-emerald-700">
+                                    Tap first letter!
+                                </span>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Previous / Next Navigation Buttons -->
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <button onclick="prevFlipCard()"
+                        class="btn-3d bg-white border-2 border-slate-300 text-slate-700 font-display font-bold text-base py-2.5 rounded-2xl shadow-[0_3px_0_#cbd5e1] flex items-center justify-center gap-1.5">
+                        <span>⬅️</span> Previous
+                    </button>
+                    <button onclick="nextFlipCard()"
+                        class="btn-3d bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-display font-bold text-base py-2.5 rounded-2xl shadow-[0_3px_0_#0f766e] flex items-center justify-center gap-1.5">
+                        <span>Next Card</span> <span>➡️</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ================= TAB 3: INTERACTIVE QUIZ ================= -->
+            <section id="view-quiz" class="hidden flex-1 flex flex-col justify-between gap-3">
+                <!-- Quiz Active Container -->
+                <div id="quiz-active-box" class="flex-1 flex flex-col justify-between gap-3">
+                    <!-- Score & Progress Header -->
+                    <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl px-3.5 py-2 flex items-center justify-between">
+                        <span id="quiz-q-number" class="font-display font-bold text-sm text-purple-900">
+                            Question 1 / 6
+                        </span>
+                        <div class="flex items-center gap-1 bg-white px-2.5 py-0.5 rounded-full border border-purple-200">
+                            <span>⭐</span>
+                            <span id="quiz-score" class="font-display font-bold text-sm text-amber-600">0</span>
+                        </div>
+                    </div>
+
+                    <!-- Question Card -->
+                    <div class="bg-white border-3 border-purple-200 rounded-3xl p-4 shadow-md text-center flex flex-col items-center">
+                        <span id="quiz-prompt-badge" class="bg-purple-100 text-purple-800 text-xs font-extrabold px-3 py-1 rounded-full mb-2">
+                            Look at the picture & tap the right word!
+                        </span>
+
+                        <!-- Big Picture -->
+                        <div id="quiz-svg-box" onclick="speakQuizHint()" class="w-36 h-36 sm:w-40 sm:h-40 bg-gradient-to-b from-amber-50 to-sky-50 rounded-2xl border-2 border-slate-100 p-2 flex items-center justify-center cursor-pointer shadow-inner">
+                            <!-- SVG Injected -->
+                        </div>
+
+                        <!-- Question Text / Missing Letter Prompt -->
+                        <h3 id="quiz-question-text" class="font-display text-xl sm:text-2xl font-bold text-slate-800 mt-2.5">
+                            Which word is this?
+                        </h3>
+                    </div>
+
+                    <!-- Answer Options Grid -->
+                    <div id="quiz-options-grid" class="grid grid-cols-1 gap-2.5">
+                        <!-- Big friendly option buttons injected dynamically -->
+                    </div>
+
+                    <!-- Instant Feedback Banner -->
+                    <div id="quiz-feedback-bar" class="hidden rounded-2xl p-3 text-center font-display font-bold text-base animate-pop">
+                        <!-- Feedback message -->
+                    </div>
+                </div>
+
+                <!-- Quiz Trophy Celebration Screen -->
+                <div id="quiz-result-box" class="hidden flex-1 flex flex-col items-center justify-center text-center bg-gradient-to-b from-amber-50 via-yellow-50 to-white border-4 border-amber-300 rounded-3xl p-5 shadow-lg animate-pop">
+                    <div class="text-6xl mb-2 animate-bounce">🏆</div>
+                    <h3 class="font-display text-3xl font-bold text-indigo-900">
+                        Super Star!
+                    </h3>
+                    <p class="text-sm font-bold text-slate-600 mt-1">
+                        You completed the Look & Write Quiz!
+                    </p>
+
+                    <div class="my-4 bg-white border-2 border-amber-200 rounded-2xl px-6 py-3 shadow-sm">
+                        <div class="text-xs font-extrabold uppercase text-slate-400">Your Score</div>
+                        <div id="quiz-final-score" class="font-display text-4xl font-bold text-amber-500 mt-0.5">
+                            6 / 6 ⭐
+                        </div>
+                        <div id="quiz-final-stars" class="text-2xl mt-1 tracking-widest">
+                            ⭐⭐⭐⭐⭐⭐
+                        </div>
+                    </div>
+
+                    <button onclick="startQuiz()"
+                        class="btn-3d w-full bg-gradient-to-r from-indigo-600 to-purple-600 text-white font-display font-bold text-lg py-3.5 rounded-2xl shadow-[0_4px_0_#312e81] flex items-center justify-center gap-2">
+                        <span>🔄</span> Play Quiz Again!
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- 4. MOTIVATIONAL FOOTER -->
+        <footer class="bg-gradient-to-r from-amber-100 via-rose-100 to-indigo-100 border-t-2 border-white px-4 py-2.5 text-center">
+            <p class="text-xs sm:text-sm font-extrabold text-indigo-950 flex items-center justify-center gap-1.5">
+                <span>🌟</span>
+                <span>"Every little step leads to big learning! Keep shining!"</span>
+                <span>🌟</span>
+            </p>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC & CUSTOM VECTOR ILLUSTRATIONS -->
+    <script>
+        // ==========================================
+        // 1. RICH VECTOR SVG CHARACTERS & VOCABULARY
+        // ==========================================
+        const WORDS_DATA = [
+            {
+                id: 'cat',
+                word: 'CAT',
+                lower: 'cat',
+                phonics: 'C says /k/ as in Cat!',
+                clue: 'It says Meow and loves milk!',
+                bgClass: 'from-orange-100 to-amber-50 border-orange-200',
+                badgeColor: 'bg-orange-500',
+                svg: `
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm">
+                    <!-- Ears -->
+                    <polygon points="24,48 32,16 54,36" fill="#FB923C" stroke="#9A3412" stroke-width="3" stroke-linejoin="round"/>
+                    <polygon points="96,48 88,16 66,36" fill="#FB923C" stroke="#9A3412" stroke-width="3" stroke-linejoin="round"/>
+                    <polygon points="30,43 35,24 48,37" fill="#FDBA74"/>
+                    <polygon points="90,43 85,24 72,37" fill="#FDBA74"/>
+                    <!-- Head -->
+                    <ellipse cx="60" cy="66" rx="40" ry="34" fill="#FB923C" stroke="#9A3412" stroke-width="3"/>
+                    <!-- Stripes -->
+                    <path d="M55 33 L60 42 L65 33" fill="none" stroke="#9A3412" stroke-width="3" stroke-linecap="round"/>
+                    <!-- Eyes -->
+                    <circle cx="45" cy="60" r="6.5" fill="#1E293B"/>
+                    <circle cx="43" cy="58" r="2.2" fill="#FFFFFF"/>
+                    <circle cx="75" cy="60" r="6.5" fill="#1E293B"/>
+                    <circle cx="73" cy="58" r="2.2" fill="#FFFFFF"/>
+                    <!-- Cheeks -->
+                    <ellipse cx="34" cy="70" rx="6" ry="3.5" fill="#F43F5E" opacity="0.45"/>
+                    <ellipse cx="86" cy="70" rx="6" ry="3.5" fill="#F43F5E" opacity="0.45"/>
+                    <!-- Nose & Smile -->
+                    <polygon points="55,69 65,69 60,75" fill="#F43F5E"/>
+                    <path d="M50 78 Q55 84 60 75 Q65 84 70 78" fill="none" stroke="#9A3412" stroke-width="2.8" stroke-linecap="round"/>
+                    <!-- Whiskers -->
+                    <line x1="14" y1="64" x2="32" y2="67" stroke="#9A3412" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="14" y1="74" x2="32" y2="73" stroke="#9A3412" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="106" y1="64" x2="88" y2="67" stroke="#9A3412" stroke-width="2.2" stroke-linecap="round"/>
+                    <line x1="106" y1="74" x2="88" y2="73" stroke="#9A3412" stroke-width="2.2" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'dog',
+                word: 'DOG',
+                lower: 'dog',
+                phonics: 'D says /d/ as in Dog!',
+                clue: 'It says Woof-Woof and wags its tail!',
+                bgClass: 'from-amber-100 to-yellow-50 border-amber-300',
+                badgeColor: 'bg-amber-600',
+                svg: `
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm">
+                    <!-- Floppy Ears -->
+                    <ellipse cx="24" cy="64" rx="13" ry="25" transform="rotate(15 24 64)" fill="#78350F" stroke="#451A03" stroke-width="3"/>
+                    <ellipse cx="96" cy="64" rx="13" ry="25" transform="rotate(-15 96 64)" fill="#78350F" stroke="#451A03" stroke-width="3"/>
+                    <!-- Head -->
+                    <circle cx="60" cy="62" r="35" fill="#D97706" stroke="#451A03" stroke-width="3"/>
+                    <!-- Eye Patch -->
+                    <circle cx="75" cy="55" r="13" fill="#FEF3C7"/>
+                    <!-- Eyes -->
+                    <circle cx="45" cy="56" r="6" fill="#1E293B"/>
+                    <circle cx="43" cy="54" r="2" fill="#FFFFFF"/>
+                    <circle cx="75" cy="56" r="6" fill="#1E293B"/>
+                    <circle cx="73" cy="54" r="2" fill="#FFFFFF"/>
+                    <!-- Muzzle -->
+                    <ellipse cx="60" cy="75" rx="17" ry="13" fill="#FDE68A"/>
+                    <!-- Nose -->
+                    <ellipse cx="60" cy="69" rx="7" ry="5" fill="#1E293B"/>
+                    <!-- Tongue & Smile -->
+                    <path d="M53 81 Q60 94 67 81" fill="#FB7185" stroke="#9F1239" stroke-width="2"/>
+                    <path d="M48 78 Q54 83 60 76 Q66 83 72 78" fill="none" stroke="#451A03" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'sun',
+                word: 'SUN',
+                lower: 'sun',
+                phonics: 'S says /s/ as in Sun!',
+                clue: 'Bright and warm in the daytime sky!',
+                bgClass: 'from-yellow-100 to-orange-50 border-yellow-300',
+                badgeColor: 'bg-yellow-500',
+                svg: `
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm">
+                    <!-- Sun Rays -->
+                    <g stroke="#F59E0B" stroke-width="6" stroke-linecap="round">
+                        <line x1="60" y1="10" x2="60" y2="22"/>
+                        <line x1="60" y1="98" x2="60" y2="110"/>
+                        <line x1="10" y1="60" x2="22" y2="60"/>
+                        <line x1="98" y1="60" x2="110" y2="60"/>
+                        <line x1="25" y1="25" x2="34" y2="34"/>
+                        <line x1="86" y1="86" x2="95" y2="95"/>
+                        <line x1="95" y1="25" x2="86" y2="34"/>
+                        <line x1="34" y1="86" x2="25" y2="95"/>
+                    </g>
+                    <!-- Main Sun Circle -->
+                    <circle cx="60" cy="60" r="32" fill="#FACC15" stroke="#D97706" stroke-width="3.5"/>
+                    <!-- Happy Eyes -->
+                    <circle cx="49" cy="55" r="5" fill="#1E293B"/>
+                    <circle cx="47.5" cy="53.5" r="1.8" fill="#FFFFFF"/>
+                    <circle cx="71" cy="55" r="5" fill="#1E293B"/>
+                    <circle cx="69.5" cy="53.5" r="1.8" fill="#FFFFFF"/>
+                    <!-- Rosy Cheeks -->
+                    <circle cx="41" cy="64" r="4.5" fill="#F97316" opacity="0.45"/>
+                    <circle cx="79" cy="64" r="4.5" fill="#F97316" opacity="0.45"/>
+                    <!-- Big Smile -->
+                    <path d="M48 67 Q60 80 72 67" fill="none" stroke="#9A3412" stroke-width="3.2" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'hat',
+                word: 'HAT',
+                lower: 'hat',
+                phonics: 'H says /h/ as in Hat!',
+                clue: 'We wear it on our head!',
+                bgClass: 'from-rose-100 to-pink-50 border-rose-200',
+                badgeColor: 'bg-rose-500',
+                svg: `
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm">
+                    <!-- Hat Brim -->
+                    <ellipse cx="60" cy="82" rx="48" ry="15" fill="#F43F5E" stroke="#881337" stroke-width="3"/>
+                    <!-- Hat Crown -->
+                    <path d="M32 80 L38 36 Q60 26 82 36 L88 80 Z" fill="#FB7185" stroke="#881337" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Ribbon Band -->
+                    <path d="M34 68 Q60 75 86 68 L88 78 Q60 85 32 78 Z" fill="#FACC15" stroke="#881337" stroke-width="2.5"/>
+                    <!-- Cute Star on Ribbon -->
+                    <circle cx="60" cy="75" r="6" fill="#FFFFFF" stroke="#881337" stroke-width="2"/>
+                    <!-- Cute Face on Hat -->
+                    <circle cx="51" cy="52" r="3.5" fill="#1E293B"/>
+                    <circle cx="69" cy="52" r="3.5" fill="#1E293B"/>
+                    <path d="M55 58 Q60 63 65 58" fill="none" stroke="#881337" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'ball',
+                word: 'BALL',
+                lower: 'ball',
+                phonics: 'B says /b/ as in Ball!',
+                clue: 'Round and bouncy to play with!',
+                bgClass: 'from-sky-100 to-blue-50 border-sky-200',
+                badgeColor: 'bg-sky-500',
+                svg: `
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm">
+                    <!-- Ball Base -->
+                    <circle cx="60" cy="60" r="40" fill="#38BDF8" stroke="#0369A1" stroke-width="3.5"/>
+                    <!-- Colorful Stripes -->
+                    <path d="M35 28 Q60 60 35 92" fill="none" stroke="#FACC15" stroke-width="11"/>
+                    <path d="M85 28 Q60 60 85 92" fill="none" stroke="#FB7185" stroke-width="11"/>
+                    <!-- Re-stroke Outline -->
+                    <circle cx="60" cy="60" r="40" fill="none" stroke="#0369A1" stroke-width="3.5"/>
+                    <!-- Center Button -->
+                    <circle cx="60" cy="60" r="9" fill="#FFFFFF" stroke="#0369A1" stroke-width="3"/>
+                    <!-- Shine -->
+                    <ellipse cx="44" cy="38" rx="7" ry="4" transform="rotate(-30 44 38)" fill="#FFFFFF" opacity="0.7"/>
+                </svg>`
+            },
+            {
+                id: 'fish',
+                word: 'FISH',
+                lower: 'fish',
+                phonics: 'F says /f/ as in Fish!',
+                clue: 'It swims in water with fins!',
+                bgClass: 'from-cyan-100 to-teal-50 border-cyan-200',
+                badgeColor: 'bg-cyan-600',
+                svg: `
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm">
+                    <!-- Tail Fin -->
+                    <polygon points="82,60 110,36 105,60 110,84" fill="#F97316" stroke="#9A3412" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Top & Bottom Fins -->
+                    <path d="M45 36 Q60 16 72 38" fill="#FB923C" stroke="#9A3412" stroke-width="3"/>
+                    <path d="M48 84 Q60 102 70 82" fill="#FB923C" stroke="#9A3412" stroke-width="3"/>
+                    <!-- Body -->
+                    <ellipse cx="52" cy="60" rx="36" ry="26" fill="#22D3EE" stroke="#0E7490" stroke-width="3"/>
+                    <!-- Scales Pattern -->
+                    <path d="M52 48 Q58 60 52 72" fill="none" stroke="#0E7490" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M64 46 Q70 60 64 74" fill="none" stroke="#0E7490" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Eye -->
+                    <circle cx="32" cy="54" r="6" fill="#FFFFFF" stroke="#0E7490" stroke-width="2"/>
+                    <circle cx="30" cy="54" r="3" fill="#1E293B"/>
+                    <!-- Smile -->
+                    <path d="M20 65 Q27 71 34 66" fill="none" stroke="#0E7490" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Bubbles -->
+                    <circle cx="12" cy="44" r="3.5" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.5"/>
+                    <circle cx="8" cy="32" r="2.5" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.5"/>
+                </svg>`
+            },
+            {
+                id: 'cup',
+                word: 'CUP',
+                lower: 'cup',
+                phonics: 'C says /k/ as in Cup!',
+                clue: 'We drink warm milk or tea from it!',
+                bgClass: 'from-purple-100 to-fuchsia-50 border-purple-200',
+                badgeColor: 'bg-purple-500',
+                svg: `
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm">
+                    <!-- Handle -->
+                    <path d="M84 48 C106 48, 106 82, 84 82" fill="none" stroke="#7E22CE" stroke-width="8" stroke-linecap="round"/>
+                    <path d="M84 48 C106 48, 106 82, 84 82" fill="none" stroke="#C084FC" stroke-width="4" stroke-linecap="round"/>
+                    <!-- Saucer -->
+                    <ellipse cx="56" cy="96" rx="40" ry="9" fill="#E9D5FF" stroke="#6B21A8" stroke-width="3"/>
+                    <!-- Cup Body -->
+                    <path d="M26 42 L86 42 L80 84 Q78 94 56 94 Q34 94 32 84 Z" fill="#A855F7" stroke="#6B21A8" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Rim -->
+                    <ellipse cx="56" cy="42" rx="30" ry="6" fill="#F3E8FF" stroke="#6B21A8" stroke-width="2.5"/>
+                    <!-- Cute Face -->
+                    <circle cx="47" cy="64" r="3.5" fill="#FFFFFF"/>
+                    <circle cx="65" cy="64" r="3.5" fill="#FFFFFF"/>
+                    <path d="M51 72 Q56 77 61 72" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+                    <!-- Steam -->
+                    <path d="M46 28 Q42 20 48 14" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M64 28 Q60 20 66 14" fill="none" stroke="#94A3B8" stroke-width="2.5" stroke-linecap="round"/>
+                </svg>`
+            },
+            {
+                id: 'tree',
+                word: 'TREE',
+                lower: 'tree',
+                phonics: 'T says /t/ as in Tree!',
+                clue: 'Green leaves and a strong brown trunk!',
+                bgClass: 'from-emerald-100 to-green-50 border-emerald-200',
+                badgeColor: 'bg-emerald-600',
+                svg: `
+                <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-sm">
+                    <!-- Trunk -->
+                    <path d="M50 68 L70 68 L74 104 L46 104 Z" fill="#92400E" stroke="#451A03" stroke-width="3" stroke-linejoin="round"/>
+                    <!-- Leaf Canopy -->
+                    <circle cx="60" cy="42" r="26" fill="#22C55E" stroke="#15803D" stroke-width="3"/>
+                    <circle cx="38" cy="56" r="20" fill="#4ADE80" stroke="#15803D" stroke-width="3"/>
+                    <circle cx="82" cy="56" r="20" fill="#4ADE80" stroke="#15803D" stroke-width="3"/>
+                    <circle cx="60" cy="56" r="24" fill="#22C55E"/>
+                    <!-- Red Apples on Tree -->
+                    <circle cx="44" cy="50" r="4.5" fill="#EF4444"/>
+                    <circle cx="75" cy="46" r="4.5" fill="#EF4444"/>
+                    <circle cx="60" cy="32" r="4.5" fill="#EF4444"/>
+                </svg>`
+            }
+        ];
+
+        // ==========================================
+        // 2. SOUND ENGINE (Web Speech + Web Audio Chimes)
+        // ==========================================
+        let isSoundOn = true;
+        let audioCtx = null;
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playTone(freq, type = 'sine', duration = 0.15, delay = 0) {
+            if (!isSoundOn) return;
+            try {
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+                gain.gain.setValueAtTime(0.14, ctx.currentTime + delay);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(ctx.currentTime + delay);
+                osc.stop(ctx.currentTime + delay + duration);
+            } catch (e) {
+                // Ignore audio errors on restricted devices
+            }
+        }
+
+        function playPopSound() {
+            playTone(523.25, 'sine', 0.12, 0);    // C5
+            playTone(659.25, 'sine', 0.14, 0.06); // E5
+        }
+
+        function playSuccessChime() {
+            playTone(523.25, 'triangle', 0.15, 0);    // C5
+            playTone(659.25, 'triangle', 0.15, 0.1);  // E5
+            playTone(783.99, 'triangle', 0.18, 0.2);  // G5
+            playTone(1046.50, 'triangle', 0.35, 0.3); // C6
+        }
+
+        function playGentleOops() {
+            playTone(311.13, 'sine', 0.18, 0);   // Eb4
+            playTone(261.63, 'sine', 0.25, 0.14); // C4
+        }
+
+        function speakText(text, rate = 0.88) {
+            if (!isSoundOn || !('speechSynthesis' in window)) return;
+            try {
+                window.speechSynthesis.cancel();
+                const utter = new SpeechSynthesisUtterance(text);
+                utter.rate = rate;
+                utter.pitch = 1.15; // Friendly warm tone for young kids
+                window.speechSynthesis.speak(utter);
+            } catch (e) {
+                // Fallback silently if speechSynthesis blocked
+            }
+        }
+
+        function toggleAudio() {
+            isSoundOn = !isSoundOn;
+            const icon = document.getElementById('audio-icon');
+            const label = document.getElementById('audio-label');
+            if (isSoundOn) {
+                icon.textContent = '🔊';
+                label.textContent = 'Sound';
+                playPopSound();
+                speakText('Sound on!');
+            } else {
+                icon.textContent = '🔇';
+                label.textContent = 'Muted';
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+            }
+        }
+
+        function triggerConfetti() {
+            const colors = ['#FACC15', '#38BDF8', '#FB7185', '#4ADE80', '#A855F7', '#F97316'];
+            for (let i = 0; i < 28; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = Math.random() * 100 + 'vw';
+                piece.style.top = '-15px';
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = (1.1 + Math.random() * 0.9) + 's';
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 2100);
+            }
+        }
+
+        // ==========================================
+        // 3. TAB NAVIGATION CONTROLLER
+        // ==========================================
+        let currentTab = 'lab';
+
+        function switchTab(tabName) {
+            currentTab = tabName;
+            playPopSound();
+
+            const tabs = ['lab', 'flip', 'quiz'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-btn-${t}`);
+                const view = document.getElementById(`view-${t}`);
+                if (t === tabName) {
+                    view.classList.remove('hidden');
+                    btn.className = 'tab-btn btn-3d py-2.5 px-1 rounded-2xl font-display font-bold text-sm sm:text-base flex flex-col items-center justify-center gap-0.5 border-2 bg-indigo-600 text-white border-indigo-700 shadow-[0_4px_0_#312e81]';
+                } else {
+                    view.classList.add('hidden');
+                    btn.className = 'tab-btn btn-3d py-2.5 px-1 rounded-2xl font-display font-bold text-sm sm:text-base flex flex-col items-center justify-center gap-0.5 border-2 bg-white text-slate-600 border-slate-200 shadow-[0_3px_0_#e2e8f0]';
+                }
+            });
+
+            if (tabName === 'flip') {
+                renderFlipCard();
+            } else if (tabName === 'quiz') {
+                startQuiz();
+            }
+        }
+
+        // ==========================================
+        // 4. TAB 1: VISUAL LAB LOGIC
+        // ==========================================
+        let activeLabWord = WORDS_DATA[0];
+
+        function initVisualLab() {
+            const grid = document.getElementById('lab-grid');
+            grid.innerHTML = '';
+
+            WORDS_DATA.forEach((item) => {
+                const card = document.createElement('button');
+                card.id = `lab-card-${item.id}`;
+                card.onclick = () => selectLabWord(item);
+                card.className = `btn-3d bg-gradient-to-b ${item.bgClass} border-2 rounded-3xl p-3 shadow-sm flex flex-col items-center justify-between text-center transition-all hover:scale-[1.02]`;
+
+                card.innerHTML = `
+                    <div class="w-full flex justify-between items-center">
+                        <span class="${item.badgeColor} text-white font-display font-bold text-xs w-6 h-6 rounded-full flex items-center justify-center shadow-sm">
+                            ${item.word[0]}
+                        </span>
+                        <span class="text-sm">🔊</span>
+                    </div>
+                    <div id="lab-card-svg-${item.id}" class="w-20 h-20 sm:w-24 sm:h-24 my-1 flex items-center justify-center">
+                        ${item.svg}
+                    </div>
+                    <div class="bg-white/90 w-full py-1.5 rounded-xl border border-black/5">
+                        <span class="font-display text-xl font-bold text-slate-800 tracking-wider">
+                            <span class="text-indigo-600 underline decoration-2">${item.word[0]}</span>${item.word.slice(1)}
+                        </span>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+
+            updateSpotlight(WORDS_DATA[0], false);
+        }
+
+        function selectLabWord(item) {
+            activeLabWord = item;
+            updateSpotlight(item, true);
+
+            // Animate tapped card character
+            const cardSvg = document.getElementById(`lab-card-svg-${item.id}`);
+            if (cardSvg) {
+                cardSvg.classList.remove('animate-character');
+                void cardSvg.offsetWidth; // trigger reflow
+                cardSvg.classList.add('animate-character');
+            }
+        }
+
+        function updateSpotlight(item, shouldSpeak = true) {
+            const spotSvg = document.getElementById('spotlight-svg');
+            const spotWord = document.getElementById('spotlight-word');
+            const spotLower = document.getElementById('spotlight-lowercase');
+            const spotHint = document.getElementById('spotlight-hint');
+            const spotLetters = document.getElementById('spotlight-letters');
+
+            spotSvg.innerHTML = item.svg;
+            spotSvg.classList.remove('animate-character');
+            void spotSvg.offsetWidth;
+            spotSvg.classList.add('animate-character');
+
+            spotWord.innerHTML = `<span class="text-indigo-600">${item.word[0]}</span>${item.word.slice(1)}`;
+            spotLower.textContent = `(${item.lower})`;
+            spotHint.textContent = item.phonics;
+
+            // Create individual tappable letter buttons
+            spotLetters.innerHTML = '';
+            item.word.split('').forEach((char, idx) => {
+                const lBtn = document.createElement('button');
+                lBtn.className = 'btn-3d bg-white hover:bg-amber-100 border-2 border-indigo-300 text-indigo-900 font-display font-bold text-base w-9 h-9 rounded-xl shadow-[0_2px_0_#a5b4fc] flex items-center justify-center';
+                lBtn.textContent = char;
+                lBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    playPopSound();
+                    speakText(char.toLowerCase(), 0.8);
+                    lBtn.classList.add('bg-amber-200');
+                    setTimeout(() => lBtn.classList.remove('bg-amber-200'), 300);
+                };
+                spotLetters.appendChild(lBtn);
+            });
+
+            if (shouldSpeak) {
+                playPopSound();
+                const spelledOut = item.word.split('').join(' - ');
+                speakText(`${spelledOut}... ${item.lower}!`, 0.82);
+            }
+        }
+
+        function replaySpotlightWord() {
+            updateSpotlight(activeLabWord, true);
+        }
+
+        // ==========================================
+        // 5. TAB 2: FLIPCARD CHALLENGE LOGIC
+        // ==========================================
+        let flipIndex = 0;
+        let isCardFlipped = false;
+        let typedLetters = [];
+        let scrambledTiles = [];
+
+        function renderFlipCard() {
+            const item = WORDS_DATA[flipIndex];
+            const inner = document.getElementById('flip-card-inner');
+            isCardFlipped = false;
+            inner.classList.remove('is-flipped');
+
+            // Update Progress Counter & Dots
+            document.getElementById('flip-counter').textContent = `Card ${flipIndex + 1} of ${WORDS_DATA.length}`;
+            const dotsEl = document.getElementById('flip-dots');
+            dotsEl.innerHTML = '';
+            WORDS_DATA.forEach((_, idx) => {
+                const dot = document.createElement('span');
+                dot.className = idx === flipIndex
+                    ? 'w-3 h-3 rounded-full bg-amber-500 ring-2 ring-amber-200 transition-all'
+                    : 'w-2 h-2 rounded-full bg-amber-200 transition-all';
+                dotsEl.appendChild(dot);
+            });
+
+            // Populate Front
+            document.getElementById('flip-front-svg').innerHTML = item.svg;
+
+            // Populate Back
+            document.getElementById('flip-back-mini-svg').innerHTML = item.svg;
+            document.getElementById('flip-back-word').textContent = item.word;
+            document.getElementById('flip-back-lower').textContent = item.lower;
+            document.getElementById('flip-back-phonics').textContent = item.phonics;
+
+            // Setup Interactive Spelling Pad
+            setupFlipSpellingPad(item);
+        }
+
+        function setupFlipSpellingPad(item) {
+            typedLetters = [];
+            const letters = item.word.split('');
+            // Shuffle letters reliably
+            scrambledTiles = letters.map((char, idx) => ({ char, id: idx, used: false }));
+            for (let i = scrambledTiles.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [scrambledTiles[i], scrambledTiles[j]] = [scrambledTiles[j], scrambledTiles[i]];
+            }
+            // Ensure scrambled order differs from original if possible
+            if (scrambledTiles.map(t => t.char).join('') === item.word && scrambledTiles.length > 1) {
+                [scrambledTiles[0], scrambledTiles[1]] = [scrambledTiles[1], scrambledTiles[0]];
+            }
+
+            document.getElementById('flip-spell-status').textContent = `Tap "${item.word[0]}" first!`;
+            document.getElementById('flip-spell-status').className = 'text-xs font-extrabold text-emerald-700';
+            renderFlipSpellingUI();
+        }
+
+        function renderFlipSpellingUI() {
+            const item = WORDS_DATA[flipIndex];
+            const slotsContainer = document.getElementById('flip-write-slots');
+            const tilesContainer = document.getElementById('flip-letter-tiles');
+
+            // Render Target Slots
+            slotsContainer.innerHTML = '';
+            for (let i = 0; i < item.word.length; i++) {
+                const slot = document.createElement('div');
+                if (typedLetters[i]) {
+                    slot.className = 'w-11 h-11 rounded-xl bg-emerald-500 text-white font-display font-bold text-2xl flex items-center justify-center shadow-sm animate-pop';
+                    slot.textContent = typedLetters[i];
+                } else {
+                    slot.className = 'w-11 h-11 rounded-xl bg-white border-2 border-dashed border-emerald-400 text-emerald-300 font-display font-bold text-xl flex items-center justify-center';
+                    slot.textContent = '_';
+                }
+                slotsContainer.appendChild(slot);
+            }
+
+            // Render Scrambled Tappable Letter Tiles
+            tilesContainer.innerHTML = '';
+            scrambledTiles.forEach((tileObj) => {
+                const btn = document.createElement('button');
+                btn.disabled = tileObj.used;
+                if (tileObj.used) {
+                    btn.className = 'w-11 h-11 rounded-xl bg-slate-200 text-slate-400 font-display font-bold text-xl opacity-40 cursor-default';
+                } else {
+                    btn.className = 'btn-3d w-11 h-11 rounded-xl bg-amber-300 hover:bg-amber-400 text-slate-900 border-2 border-amber-500 font-display font-bold text-2xl shadow-[0_3px_0_#b45309] flex items-center justify-center';
+                }
+                btn.textContent = tileObj.char;
+                btn.onclick = () => handleTileTap(tileObj);
+                tilesContainer.appendChild(btn);
+            });
+        }
+
+        function handleTileTap(tileObj) {
+            const item = WORDS_DATA[flipIndex];
+            const expectedChar = item.word[typedLetters.length];
+            const statusEl = document.getElementById('flip-spell-status');
+
+            if (tileObj.char === expectedChar) {
+                tileObj.used = true;
+                typedLetters.push(tileObj.char);
+                playPopSound();
+                speakText(tileObj.char.toLowerCase(), 0.9);
+                renderFlipSpellingUI();
+
+                // Check if full word completed
+                if (typedLetters.length === item.word.length) {
+                    statusEl.textContent = `🎉 Yay! You wrote ${item.word}!`;
+                    statusEl.className = 'text-xs font-black text-emerald-700 animate-bounce';
+                    setTimeout(() => {
+                        playSuccessChime();
+                        triggerConfetti();
+                        speakText(`Great job! ${item.lower}!`, 0.9);
+                    }, 350);
+                } else {
+                    const nextExpected = item.word[typedLetters.length];
+                    statusEl.textContent = `Good! Next tap "${nextExpected}"`;
+                }
+            } else {
+                playGentleOops();
+                statusEl.textContent = `Oops! Look for "${expectedChar}"`;
+                statusEl.className = 'text-xs font-extrabold text-rose-600';
+                const slotsEl = document.getElementById('flip-write-slots');
+                slotsEl.classList.remove('animate-shake');
+                void slotsEl.offsetWidth;
+                slotsEl.classList.add('animate-shake');
+            }
+        }
+
+        function resetFlipSpelling() {
+            playPopSound();
+            setupFlipSpellingPad(WORDS_DATA[flipIndex]);
+        }
+
+        function flipCard(toBack) {
+            const inner = document.getElementById('flip-card-inner');
+            isCardFlipped = toBack;
+            playPopSound();
+            if (toBack) {
+                inner.classList.add('is-flipped');
+                speakCurrentFlipWord();
+            } else {
+                inner.classList.remove('is-flipped');
+            }
+        }
+
+        function speakCurrentFlipWord() {
+            const item = WORDS_DATA[flipIndex];
+            speakText(`${item.lower}! ${item.word.split('').join(' - ')}`, 0.85);
+        }
+
+        function speakCurrentFlipHint() {
+            const item = WORDS_DATA[flipIndex];
+            playPopSound();
+            speakText(item.clue, 0.88);
+        }
+
+        function nextFlipCard() {
+            playPopSound();
+            flipIndex = (flipIndex + 1) % WORDS_DATA.length;
+            renderFlipCard();
+        }
+
+        function prevFlipCard() {
+            playPopSound();
+            flipIndex = (flipIndex - 1 + WORDS_DATA.length) % WORDS_DATA.length;
+            renderFlipCard();
+        }
+
+        // ==========================================
+        // 6. TAB 3: INTERACTIVE QUIZ LOGIC
+        // ==========================================
+        let quizQuestions = [];
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let quizLocked = false;
+
+        function startQuiz() {
+            // Pick 6 randomized words for the quiz
+            const shuffled = [...WORDS_DATA].sort(() => Math.random() - 0.5).slice(0, 6);
+            quizQuestions = shuffled.map((target, idx) => {
+                // Alternate between Full Word Choice and Missing Starting Letter Choice
+                const isMissingLetterType = idx % 2 === 1;
+                const distractors = WORDS_DATA
+                    .filter(w => w.id !== target.id)
+                    .sort(() => Math.random() - 0.5)
+                    .slice(0, 2);
+
+                if (isMissingLetterType) {
+                    const correctLetter = target.word[0];
+                    const wrongLetters = distractors.map(d => d.word[0]).filter((v, i, a) => v !== correctLetter && a.indexOf(v) === i);
+                    while (wrongLetters.length < 2) {
+                        const fallback = ['M', 'P', 'R', 'L', 'B'].find(l => l !== correctLetter && !wrongLetters.includes(l));
+                        wrongLetters.push(fallback);
+                    }
+                    const options = [correctLetter, wrongLetters[0], wrongLetters[1]].sort(() => Math.random() - 0.5);
+                    return {
+                        type: 'missing',
+                        target,
+                        promptBadge: 'Look & Complete the Spelling! ✍️',
+                        questionText: `_ ${target.word.slice(1).split('').join(' ')}`,
+                        correctAnswer: correctLetter,
+                        options
+                    };
+                } else {
+                    const options = [target.word, distractors[0].word, distractors[1].word].sort(() => Math.random() - 0.5);
+                    return {
+                        type: 'word',
+                        target,
+                        promptBadge: 'Look at the picture & tap the word! 👀',
+                        questionText: 'What is this?',
+                        correctAnswer: target.word,
+                        options
+                    };
+                }
+            });
+
+            currentQuizIdx = 0;
+            quizScore = 0;
+            quizLocked = false;
+
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-active-box').classList.remove('hidden');
+            renderQuizQuestion();
+        }
+
+        function renderQuizQuestion() {
+            quizLocked = false;
+            const q = quizQuestions[currentQuizIdx];
+
+            document.getElementById('quiz-q-number').textContent = `Question ${currentQuizIdx + 1} / ${quizQuestions.length}`;
+            document.getElementById('quiz-score').textContent = quizScore;
+            document.getElementById('quiz-prompt-badge').textContent = q.promptBadge;
+            document.getElementById('quiz-svg-box').innerHTML = q.target.svg;
+            document.getElementById('quiz-question-text').textContent = q.questionText;
+
+            const feedbackBar = document.getElementById('quiz-feedback-bar');
+            feedbackBar.classList.add('hidden');
+
+            const optionsGrid = document.getElementById('quiz-options-grid');
+            optionsGrid.innerHTML = '';
+
+            // Use 3 columns for single-letter options, 1 column for full words
+            optionsGrid.className = q.type === 'missing'
+                ? 'grid grid-cols-3 gap-2.5'
+                : 'grid grid-cols-1 gap-2.5';
+
+            q.options.forEach((opt) => {
+                const btn = document.createElement('button');
+                btn.className = 'btn-3d bg-white hover:bg-purple-50 border-2 border-purple-300 text-slate-800 font-display font-bold text-2xl py-3.5 px-4 rounded-2xl shadow-[0_4px_0_#d8b4fe] flex items-center justify-center gap-2 transition-all';
+                btn.textContent = opt;
+                btn.onclick = () => handleQuizAnswer(opt, btn);
+                optionsGrid.appendChild(btn);
+            });
+        }
+
+        function speakQuizHint() {
+            const q = quizQuestions[currentQuizIdx];
+            playPopSound();
+            speakText(q.target.clue, 0.88);
+        }
+
+        function handleQuizAnswer(selectedOpt, btnEl) {
+            if (quizLocked) return;
+            const q = quizQuestions[currentQuizIdx];
+            const feedbackBar = document.getElementById('quiz-feedback-bar');
+
+            if (selectedOpt === q.correctAnswer) {
+                quizLocked = true;
+                quizScore++;
+                document.getElementById('quiz-score').textContent = quizScore;
+
+                btnEl.className = 'btn-3d bg-emerald-500 border-2 border-emerald-700 text-white font-display font-bold text-2xl py-3.5 px-4 rounded-2xl shadow-[0_4px_0_#065f46] flex items-center justify-center gap-2 scale-[1.02]';
+                btnEl.innerHTML = `<span>✅</span> <span>${selectedOpt}</span>`;
+
+                if (q.type === 'missing') {
+                    document.getElementById('quiz-question-text').innerHTML = `<span class="text-emerald-600 underline">${q.target.word}</span>`;
+                }
+
+                feedbackBar.className = 'rounded-2xl p-3 text-center font-display font-bold text-base bg-emerald-100 text-emerald-900 border-2 border-emerald-300 animate-pop';
+                feedbackBar.textContent = `🌟 Awesome! It is ${q.target.word}!`;
+                feedbackBar.classList.remove('hidden');
+
+                playSuccessChime();
+                triggerConfetti();
+                speakText(`Awesome job! ${q.target.lower}!`, 0.9);
+
+                setTimeout(() => {
+                    currentQuizIdx++;
+                    if (currentQuizIdx < quizQuestions.length) {
+                        renderQuizQuestion();
+                    } else {
+                        showQuizResults();
+                    }
+                }, 1700);
+            } else {
+                btnEl.className = 'btn-3d bg-rose-100 border-2 border-rose-400 text-rose-700 font-display font-bold text-2xl py-3.5 px-4 rounded-2xl flex items-center justify-center gap-2 animate-shake';
+                feedbackBar.className = 'rounded-2xl p-2.5 text-center font-display font-bold text-sm bg-rose-100 text-rose-800 border-2 border-rose-300 animate-pop';
+                feedbackBar.textContent = `💡 Try again! Hint: ${q.target.clue}`;
+                feedbackBar.classList.remove('hidden');
+
+                playGentleOops();
+                speakText('Try again! You can do it!', 0.9);
+            }
+        }
+
+        function showQuizResults() {
+            document.getElementById('quiz-active-box').classList.add('hidden');
+            const resultBox = document.getElementById('quiz-result-box');
+            resultBox.classList.remove('hidden');
+
+            document.getElementById('quiz-final-score').textContent = `${quizScore} / ${quizQuestions.length} ⭐`;
+            document.getElementById('quiz-final-stars').textContent = '⭐'.repeat(Math.max(1, quizScore));
+
+            playSuccessChime();
+            triggerConfetti();
+            speakText(`Hooray! You scored ${quizScore} out of ${quizQuestions.length}! Super star!`, 0.88);
+        }
+
+        // ==========================================
+        // 7. INITIALIZE APP ON LOAD
+        // ==========================================
+        window.onload = function () {
+            initVisualLab();
+            switchTab('lab');
+        };
+    </script>
+</body>
+</html>
+```
