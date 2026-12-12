@@ -1,0 +1,1156 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Amardeep School - Class LKG English: A to Z</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka & Nunito for playful, highly legible children's typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --font-display: 'Fredoka', cursive, sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(180deg, #FFFBEB 0%, #FEF3C7 45%, #E0F2FE 100%);
+      color: #1E293B;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    h1, h2, h3, .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Custom playful animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(2deg); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.7); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-6deg); }
+      75% { transform: rotate(6deg); }
+    }
+
+    @keyframes bubbleFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-8px) scale(1.04); }
+    }
+
+    .animate-float {
+      animation: floatSlow 3.2s ease-in-out infinite;
+    }
+
+    .animate-pop {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .animate-wiggle {
+      animation: wiggle 0.45s ease-in-out;
+    }
+
+    .bubble-item {
+      animation: bubbleFloat 2.8s ease-in-out infinite;
+    }
+
+    /* Tactile 3D Button Feel */
+    .btn-3d {
+      transition: transform 0.1s ease, box-shadow 0.1s ease;
+    }
+    .btn-3d:active {
+      transform: translateY(3px);
+    }
+
+    /* Hide scrollbars cleanly where appropriate */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Confetti canvas overlay */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+  <!-- Confetti Overlay -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- TOP INSTITUTIONAL HEADER (Left-aligned per instructions) -->
+  <header class="bg-gradient-to-r from-indigo-700 via-blue-600 to-sky-500 text-white shadow-lg border-b-4 border-amber-400 sticky top-0 z-40">
+    <div class="max-w-lg mx-auto px-4 py-3 flex items-start justify-between gap-2">
+      <!-- Top-Left School Info -->
+      <div class="text-left flex-1 min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-400 text-indigo-950 font-display font-bold text-lg shadow-sm shrink-0">
+            🏫
+          </span>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight text-white truncate drop-shadow-sm">
+            Amardeep School
+          </h1>
+        </div>
+        <div class="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs sm:text-sm font-bold text-sky-100">
+          <span class="bg-white/15 backdrop-blur-sm px-2.5 py-0.5 rounded-full border border-white/25">
+            📅 12 Dec 2026
+          </span>
+          <span class="bg-amber-400 text-indigo-950 px-2.5 py-0.5 rounded-full shadow-xs">
+            🎒 Class: LKG • English
+          </span>
+        </div>
+      </div>
+
+      <!-- Sound Toggle & Topic Badge -->
+      <div class="flex flex-col items-end gap-1.5 shrink-0">
+        <button id="sound-toggle-btn" onclick="toggleAudio()" aria-label="Toggle Sound"
+          class="btn-3d bg-white text-indigo-700 hover:bg-amber-50 font-bold text-xs px-3 py-1.5 rounded-full shadow-md border-2 border-amber-300 flex items-center gap-1">
+          <span id="sound-icon">🔊</span>
+          <span id="sound-label">Sound ON</span>
+        </button>
+        <span class="text-[11px] font-extrabold uppercase tracking-wider bg-indigo-900/50 text-amber-200 px-2.5 py-0.5 rounded-md">
+          Topic: A to Z
+        </span>
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="max-w-lg mx-auto px-3 pb-2.5 pt-1 grid grid-cols-3 gap-2" role="tablist">
+      <button id="tab-lab" onclick="switchTab('lab')" role="tab" aria-selected="true"
+        class="tab-btn btn-3d py-2.5 px-2 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-amber-400 text-indigo-950 shadow-md border-b-4 border-amber-600">
+        <span>🎨</span><span>Visual Lab</span>
+      </button>
+      <button id="tab-challenge" onclick="switchTab('challenge')" role="tab" aria-selected="false"
+        class="tab-btn btn-3d py-2.5 px-2 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-white/20 text-white hover:bg-white/30 border-b-4 border-indigo-900/40">
+        <span>📊</span><span>Challenge</span>
+      </button>
+      <button id="tab-quiz" onclick="switchTab('quiz')" role="tab" aria-selected="false"
+        class="tab-btn btn-3d py-2.5 px-2 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-white/20 text-white hover:bg-white/30 border-b-4 border-indigo-900/40">
+        <span>⭐</span><span>Quiz</span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- MAIN CONTENT CONTAINER -->
+  <main class="flex-1 max-w-lg w-full mx-auto px-3.5 py-4">
+
+    <!-- =========================================================
+         SECTION 1: VISUAL LAB (A to Z Explorer with Photos/Characters)
+         ========================================================= -->
+    <section id="section-lab" class="space-y-4">
+      <!-- Featured Active Letter Spotlight Card -->
+      <div id="spotlight-card" class="bg-white rounded-3xl p-4 sm:p-5 shadow-xl border-4 border-sky-300 relative overflow-hidden">
+        <!-- Decorative background circles -->
+        <div class="absolute -top-8 -right-8 w-28 h-28 rounded-full bg-amber-200/50 pointer-events-none"></div>
+        <div class="absolute -bottom-8 -left-8 w-24 h-24 rounded-full bg-sky-200/50 pointer-events-none"></div>
+
+        <div class="flex items-center justify-between mb-2 relative z-10">
+          <span id="spotlight-badge" class="text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-100 text-rose-700 border border-rose-200">
+            Vowel • Letter 1 of 26
+          </span>
+          <div class="flex items-center gap-1.5">
+            <button onclick="prevLetter()" aria-label="Previous Letter"
+              class="btn-3d w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center shadow-xs border border-slate-300">
+              ◀
+            </button>
+            <button onclick="nextLetter()" aria-label="Next Letter"
+              class="btn-3d w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold flex items-center justify-center shadow-xs border border-slate-300">
+              ▶
+            </button>
+          </div>
+        </div>
+
+        <!-- Main Character & Letter Display -->
+        <div class="grid grid-cols-12 items-center gap-3 my-2 relative z-10">
+          <!-- Big Uppercase & Lowercase Letter -->
+          <div class="col-span-5 flex flex-col items-center justify-center bg-gradient-to-br from-amber-100 to-orange-100 rounded-2xl py-3 px-2 border-2 border-amber-300 shadow-inner">
+            <div id="spotlight-letters" class="font-display text-5xl sm:text-6xl font-bold text-indigo-700 leading-none tracking-tight">
+              Aa
+            </div>
+            <span id="spotlight-phonics" class="mt-1.5 text-xs font-extrabold text-amber-800 bg-white/80 px-2.5 py-0.5 rounded-full">
+              Sound: /æ/
+            </span>
+          </div>
+
+          <!-- Illustrated Character / Photo Graphic -->
+          <div class="col-span-7 flex flex-col items-center justify-center bg-gradient-to-br from-sky-50 to-indigo-50 rounded-2xl p-3 border-2 border-sky-200 relative">
+            <div id="spotlight-art" class="w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center text-6xl sm:text-7xl animate-float select-none">
+              🍎
+            </div>
+            <div id="spotlight-word" class="mt-1 font-display text-2xl sm:text-3xl font-bold text-slate-800 tracking-wide">
+              <span class="text-rose-600 underline decoration-amber-400 decoration-4">A</span>pple
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons: Speak & Auto-Tour -->
+        <div class="grid grid-cols-2 gap-2.5 mt-3 relative z-10">
+          <button onclick="speakCurrentLetter()"
+            class="btn-3d py-3 px-3 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-500 text-white font-display font-bold text-base shadow-md border-b-4 border-emerald-700 flex items-center justify-center gap-2">
+            <span>🔊</span><span>Listen & Repeat</span>
+          </button>
+          <button id="auto-tour-btn" onclick="toggleAutoTour()"
+            class="btn-3d py-3 px-3 rounded-2xl bg-gradient-to-r from-violet-500 to-purple-600 text-white font-display font-bold text-base shadow-md border-b-4 border-purple-800 flex items-center justify-center gap-2">
+            <span id="tour-icon">▶️</span><span id="tour-text">Auto Tour A-Z</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Filter Pills for Visual Lab -->
+      <div class="flex items-center justify-between gap-2 bg-white/80 backdrop-blur-xs p-2 rounded-2xl shadow-xs border border-slate-200">
+        <span class="text-xs font-extrabold text-slate-600 pl-1">Filter:</span>
+        <div class="flex gap-1.5">
+          <button onclick="filterAlphabet('all')" id="filter-all"
+            class="filter-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-xs">
+            All (26)
+          </button>
+          <button onclick="filterAlphabet('vowels')" id="filter-vowels"
+            class="filter-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-rose-100">
+            Vowels (5)
+          </button>
+          <button onclick="filterAlphabet('consonants')" id="filter-consonants"
+            class="filter-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-sky-100">
+            Consonants (21)
+          </button>
+        </div>
+      </div>
+
+      <!-- Interactive A-Z Character Grid -->
+      <div id="alphabet-grid" class="grid grid-cols-3 sm:grid-cols-4 gap-2.5 pb-2">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: CHALLENGE (Classroom Polls & Letter Pool Game)
+         ========================================================= -->
+    <section id="section-challenge" class="hidden space-y-5">
+      <!-- Sub-mode Switcher inside Challenge -->
+      <div class="bg-white p-1.5 rounded-2xl shadow-sm border-2 border-indigo-100 grid grid-cols-2 gap-1.5">
+        <button id="subtab-polls" onclick="switchChallengeMode('polls')"
+          class="py-2.5 px-3 rounded-xl font-display font-bold text-sm bg-indigo-600 text-white shadow-xs flex items-center justify-center gap-1.5">
+          <span>🗳️</span><span>Classroom Polls</span>
+        </button>
+        <button id="subtab-pools" onclick="switchChallengeMode('pools')"
+          class="py-2.5 px-3 rounded-xl font-display font-bold text-sm bg-slate-100 text-slate-700 flex items-center justify-center gap-1.5">
+          <span>🫧</span><span>Letter Pool Pop</span>
+        </button>
+      </div>
+
+      <!-- MODE A: CLASSROOM POLLS ACTIVITY -->
+      <div id="challenge-polls-view" class="space-y-4">
+        <div class="bg-gradient-to-r from-amber-400 to-orange-400 text-indigo-950 rounded-3xl p-4 shadow-md border-b-4 border-orange-500">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider bg-white/80 px-2.5 py-0.5 rounded-full">
+              Class LKG Live Activity
+            </span>
+            <span id="poll-counter" class="text-xs font-extrabold bg-indigo-950 text-white px-2.5 py-0.5 rounded-full">
+              Poll 1 of 4
+            </span>
+          </div>
+          <h2 id="poll-question" class="font-display text-xl sm:text-2xl font-bold mt-2 leading-snug">
+            Which fruit starts with the letter A?
+          </h2>
+          <button onclick="speakPollQuestion()"
+            class="mt-2 inline-flex items-center gap-1.5 bg-white text-indigo-900 font-bold text-xs px-3 py-1.5 rounded-full shadow-xs">
+            <span>🔊</span><span>Read Question Aloud</span>
+          </button>
+        </div>
+
+        <!-- Poll Voting Cards -->
+        <div id="poll-options-container" class="space-y-3">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Poll Feedback & Navigation -->
+        <div id="poll-feedback" class="hidden bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3.5 text-center animate-pop">
+          <p id="poll-feedback-text" class="font-display font-bold text-emerald-800 text-base"></p>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-1">
+          <button onclick="resetCurrentPoll()"
+            class="btn-3d py-2.5 px-4 rounded-2xl bg-white text-slate-700 font-bold text-sm border-2 border-slate-300 shadow-xs">
+            🔄 Reset Votes
+          </button>
+          <button onclick="nextPoll()"
+            class="btn-3d flex-1 py-3 px-4 rounded-2xl bg-indigo-600 hover:bg-indigo-700 text-white font-display font-bold text-base shadow-md border-b-4 border-indigo-900">
+            Next Classroom Poll ➔
+          </button>
+        </div>
+      </div>
+
+      <!-- MODE B: LETTER POOL BUBBLE POP CHALLENGE -->
+      <div id="challenge-pools-view" class="hidden space-y-4">
+        <div class="bg-gradient-to-br from-sky-500 to-blue-700 text-white rounded-3xl p-4 shadow-lg border-b-4 border-blue-900">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase bg-white/20 px-2.5 py-0.5 rounded-full">
+              🫧 Magic Letter Pool
+            </span>
+            <span class="text-xs font-extrabold bg-amber-400 text-indigo-950 px-3 py-0.5 rounded-full">
+              Found: <span id="pool-found-count">0</span> / <span id="pool-target-total">4</span>
+            </span>
+          </div>
+          <div class="mt-2 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-sm font-bold text-sky-100">Tap all bubbles with letter:</p>
+              <div class="flex items-center gap-2 mt-0.5">
+                <span id="pool-target-letter" class="font-display text-4xl font-bold text-amber-300 drop-shadow">
+                  B
+                </span>
+                <span id="pool-target-hint" class="text-sm font-bold bg-white/15 px-2.5 py-1 rounded-xl">
+                  ⚽ B for Ball
+                </span>
+              </div>
+            </div>
+            <button onclick="speakPoolPrompt()"
+              class="btn-3d w-12 h-12 rounded-2xl bg-amber-400 text-indigo-950 font-bold text-xl flex items-center justify-center shadow-md border-b-4 border-amber-600">
+              🔊
+            </button>
+          </div>
+        </div>
+
+        <!-- Bubble Pool Arena -->
+        <div id="letter-pool-arena"
+          class="bg-gradient-to-b from-cyan-100 via-sky-200 to-blue-300 rounded-3xl p-4 min-h-[290px] border-4 border-white shadow-inner grid grid-cols-3 gap-3 place-items-center relative overflow-hidden">
+          <!-- Bubbles generated dynamically -->
+        </div>
+
+        <button onclick="initLetterPoolRound()"
+          class="btn-3d w-full py-3 rounded-2xl bg-emerald-500 text-white font-display font-bold text-base shadow-md border-b-4 border-emerald-700">
+          🎲 New Letter Pool
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3: QUIZ (Audio-Assisted LKG A to Z Quiz)
+         ========================================================= -->
+    <section id="section-quiz" class="hidden space-y-4">
+      <!-- Quiz Header Status Bar -->
+      <div class="bg-white rounded-2xl p-3 shadow-sm border-2 border-amber-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-xl bg-amber-100 text-amber-700 font-display font-bold flex items-center justify-center">
+            ❓
+          </span>
+          <div>
+            <div class="text-xs font-extrabold text-slate-400 uppercase">Question</div>
+            <div id="quiz-progress-text" class="font-display font-bold text-slate-800 text-sm">1 of 8</div>
+          </div>
+        </div>
+
+        <!-- Star Progress Dots -->
+        <div id="quiz-stars-bar" class="flex items-center gap-1">
+          <!-- Populated dynamically -->
+        </div>
+
+        <div class="text-right">
+          <div class="text-xs font-extrabold text-slate-400 uppercase">Stars</div>
+          <div id="quiz-score-text" class="font-display font-bold text-amber-600 text-base">⭐ 0</div>
+        </div>
+      </div>
+
+      <!-- Active Quiz Question Card -->
+      <div id="quiz-active-card" class="bg-white rounded-3xl p-5 shadow-xl border-4 border-purple-200 text-center space-y-4">
+        <span id="quiz-type-badge" class="inline-block text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-purple-100 text-purple-700">
+          Picture to Letter
+        </span>
+
+        <!-- Prompt Visual -->
+        <div id="quiz-visual-box" class="py-2 flex flex-col items-center justify-center">
+          <div id="quiz-main-visual" class="text-7xl sm:text-8xl animate-float select-none">
+            🐘
+          </div>
+          <h3 id="quiz-question-text" class="font-display text-xl sm:text-2xl font-bold text-slate-800 mt-3">
+            Which letter starts the word <span class="text-purple-600">Elephant</span>?
+          </h3>
+        </div>
+
+        <!-- Hear Question Button -->
+        <button onclick="speakQuizQuestion()"
+          class="btn-3d inline-flex items-center gap-2 px-4 py-2 rounded-full bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-sm border border-sky-300">
+          <span>🔊</span><span>Tap to Hear Question</span>
+        </button>
+
+        <!-- 4 Big Kid-Friendly Options -->
+        <div id="quiz-options-grid" class="grid grid-cols-2 gap-3 pt-1">
+          <!-- Populated dynamically -->
+        </div>
+
+        <!-- Feedback Banner -->
+        <div id="quiz-feedback-banner" class="hidden rounded-2xl p-3 font-display font-bold text-base animate-pop">
+        </div>
+      </div>
+
+      <!-- Quiz Completion Celebration Card -->
+      <div id="quiz-complete-card" class="hidden bg-gradient-to-b from-amber-100 via-white to-sky-100 rounded-3xl p-6 shadow-xl border-4 border-amber-400 text-center space-y-4 animate-pop">
+        <div class="text-6xl">🏆</div>
+        <div class="inline-block bg-indigo-700 text-white text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full">
+          Amardeep School • Class LKG Star
+        </div>
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-indigo-900">
+          Superstar Job!
+        </h2>
+        <p id="quiz-final-summary" class="text-base font-bold text-slate-700">
+          You earned 8 out of 8 stars in English A to Z!
+        </p>
+        <div id="quiz-final-stars" class="text-3xl tracking-widest py-1">
+          ⭐⭐⭐⭐⭐⭐⭐⭐
+        </div>
+        <button onclick="startNewQuiz()"
+          class="btn-3d w-full py-3.5 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-display font-bold text-lg shadow-lg border-b-4 border-emerald-800">
+          🔄 Play Quiz Again
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MOTIVATIONAL FOOTER -->
+  <footer class="bg-white/90 border-t-2 border-amber-200 py-3 px-4 mt-4">
+    <div class="max-w-lg mx-auto text-center space-y-1">
+      <p class="font-display font-semibold text-sm sm:text-base text-indigo-900">
+        🌟 "Every letter you learn opens a new world of stories!" 🌟
+      </p>
+      <p class="text-[11px] font-bold text-slate-500">
+        Amardeep School • Class LKG Interactive Learning Module
+      </p>
+    </div>
+  </footer>
+
+  <!-- =========================================================
+       JAVASCRIPT LOGIC (Alphabet Data, Audio/Speech, Polls, Quiz)
+       ========================================================= -->
+  <script>
+    // Complete A-Z Dataset tailored for Class LKG English
+    const ALPHABET_DATA = [
+      { upper: 'A', lower: 'a', word: 'Apple', emoji: '🍎', phonics: '/æ/', isVowel: true, color: 'from-rose-100 to-red-200', border: 'border-rose-300' },
+      { upper: 'B', lower: 'b', word: 'Ball', emoji: '⚽', phonics: '/b/', isVowel: false, color: 'from-sky-100 to-blue-200', border: 'border-sky-300' },
+      { upper: 'C', lower: 'c', word: 'Cat', emoji: '🐱', phonics: '/k/', isVowel: false, color: 'from-amber-100 to-orange-200', border: 'border-amber-300' },
+      { upper: 'D', lower: 'd', word: 'Dog', emoji: '🐶', phonics: '/d/', isVowel: false, color: 'from-yellow-100 to-amber-200', border: 'border-yellow-300' },
+      { upper: 'E', lower: 'e', word: 'Elephant', emoji: '🐘', phonics: '/ɛ/', isVowel: true, color: 'from-indigo-100 to-purple-200', border: 'border-indigo-300' },
+      { upper: 'F', lower: 'f', word: 'Fish', emoji: '🐠', phonics: '/f/', isVowel: false, color: 'from-cyan-100 to-teal-200', border: 'border-cyan-300' },
+      { upper: 'G', lower: 'g', word: 'Grapes', emoji: '🍇', phonics: '/g/', isVowel: false, color: 'from-purple-100 to-fuchsia-200', border: 'border-purple-300' },
+      { upper: 'H', lower: 'h', word: 'House', emoji: '🏠', phonics: '/h/', isVowel: false, color: 'from-orange-100 to-rose-200', border: 'border-orange-300' },
+      { upper: 'I', lower: 'i', word: 'Ice Cream', emoji: '🍦', phonics: '/ɪ/', isVowel: true, color: 'from-pink-100 to-rose-200', border: 'border-pink-300' },
+      { upper: 'J', lower: 'j', word: 'Joker', emoji: '🃏', phonics: '/dʒ/', isVowel: false, color: 'from-violet-100 to-indigo-200', border: 'border-violet-300' },
+      { upper: 'K', lower: 'k', word: 'Kite', emoji: '🪁', phonics: '/k/', isVowel: false, color: 'from-emerald-100 to-green-200', border: 'border-emerald-300' },
+      { upper: 'L', lower: 'l', word: 'Lion', emoji: '🦁', phonics: '/l/', isVowel: false, color: 'from-amber-100 to-yellow-200', border: 'border-amber-300' },
+      { upper: 'M', lower: 'm', word: 'Monkey', emoji: '🐵', phonics: '/m/', isVowel: false, color: 'from-orange-100 to-amber-200', border: 'border-orange-300' },
+      { upper: 'N', lower: 'n', word: 'Nest', emoji: '🪺', phonics: '/n/', isVowel: false, color: 'from-lime-100 to-emerald-200', border: 'border-lime-300' },
+      { upper: 'O', lower: 'o', word: 'Orange', emoji: '🍊', phonics: '/ɒ/', isVowel: true, color: 'from-orange-100 to-yellow-200', border: 'border-orange-300' },
+      { upper: 'P', lower: 'p', word: 'Peacock', emoji: '🦚', phonics: '/p/', isVowel: false, color: 'from-teal-100 to-cyan-200', border: 'border-teal-300' },
+      { upper: 'Q', lower: 'q', word: 'Queen', emoji: '👸', phonics: '/kw/', isVowel: false, color: 'from-fuchsia-100 to-pink-200', border: 'border-fuchsia-300' },
+      { upper: 'R', lower: 'r', word: 'Rabbit', emoji: '🐰', phonics: '/r/', isVowel: false, color: 'from-rose-100 to-pink-200', border: 'border-rose-300' },
+      { upper: 'S', lower: 's', word: 'Sun', emoji: '☀️', phonics: '/s/', isVowel: false, color: 'from-yellow-100 to-orange-200', border: 'border-yellow-300' },
+      { upper: 'T', lower: 't', word: 'Tiger', emoji: '🐯', phonics: '/t/', isVowel: false, color: 'from-amber-100 to-orange-200', border: 'border-amber-300' },
+      { upper: 'U', lower: 'u', word: 'Umbrella', emoji: '☂️', phonics: '/ʌ/', isVowel: true, color: 'from-violet-100 to-purple-200', border: 'border-violet-300' },
+      { upper: 'V', lower: 'v', word: 'Van', emoji: '🚐', phonics: '/v/', isVowel: false, color: 'from-blue-100 to-indigo-200', border: 'border-blue-300' },
+      { upper: 'W', lower: 'w', word: 'Watermelon', emoji: '🍉', phonics: '/w/', isVowel: false, color: 'from-green-100 to-emerald-200', border: 'border-green-300' },
+      { upper: 'X', lower: 'x', word: 'X-ray', emoji: '🩻', phonics: '/ks/', isVowel: false, color: 'from-slate-100 to-sky-200', border: 'border-slate-300' },
+      { upper: 'Y', lower: 'y', word: 'Yo-yo', emoji: '🪀', phonics: '/j/', isVowel: false, color: 'from-red-100 to-rose-200', border: 'border-red-300' },
+      { upper: 'Z', lower: 'z', word: 'Zebra', emoji: '🦓', phonics: '/z/', isVowel: false, color: 'from-zinc-100 to-slate-200', border: 'border-zinc-300' }
+    ];
+
+    // Classroom Polls Dataset
+    const CLASSROOM_POLLS = [
+      {
+        question: "Which yummy fruit starts with the letter A?",
+        voicePrompt: "Which yummy fruit starts with the letter A? Apple or Banana?",
+        options: [
+          { id: 'opt1', label: 'A for Apple', emoji: '🍎', isCorrect: true, votes: 4 },
+          { id: 'opt2', label: 'B for Banana', emoji: '🍌', isCorrect: false, votes: 1 }
+        ],
+        explanation: "Yay! A is for Apple 🍎!"
+      },
+      {
+        question: "Who is the King of the Jungle starting with L?",
+        voicePrompt: "Who is the King of the Jungle starting with L? Lion or Monkey?",
+        options: [
+          { id: 'opt1', label: 'L for Lion', emoji: '🦁', isCorrect: true, votes: 5 },
+          { id: 'opt2', label: 'M for Monkey', emoji: '🐵', isCorrect: false, votes: 1 }
+        ],
+        explanation: "Roar! L is for Lion 🦁!"
+      },
+      {
+        question: "Which one flies high in the sky and starts with K?",
+        voicePrompt: "Which one flies high in the sky and starts with K? Kite or Fish?",
+        options: [
+          { id: 'opt1', label: 'F for Fish', emoji: '🐠', isCorrect: false, votes: 0 },
+          { id: 'opt2', label: 'K for Kite', emoji: '🪁', isCorrect: true, votes: 3 }
+        ],
+        explanation: "Woohoo! K is for Kite 🪁!"
+      },
+      {
+        question: "Class LKG Favorite Character Poll! Tap your favorite!",
+        voicePrompt: "Class L K G Favorite Character Poll! Tap your favorite animal friend!",
+        isOpinionPoll: true,
+        options: [
+          { id: 'opt1', label: 'E for Elephant', emoji: '🐘', isCorrect: true, votes: 3 },
+          { id: 'opt2', label: 'R for Rabbit', emoji: '🐰', isCorrect: true, votes: 4 },
+          { id: 'opt3', label: 'T for Tiger', emoji: '🐯', isCorrect: true, votes: 2 }
+        ],
+        explanation: "Every LKG friend voted! All letters are awesome! 🌟"
+      }
+    ];
+
+    // App State
+    let soundEnabled = true;
+    let currentTab = 'lab';
+    let currentLetterIndex = 0;
+    let currentFilter = 'all';
+    let autoTourInterval = null;
+
+    // Challenge State
+    let currentPollIndex = 0;
+    let poolTargetObj = null;
+    let poolFound = 0;
+    let poolTotalTargets = 4;
+
+    // Quiz State
+    let quizQuestions = [];
+    let currentQuizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    // Web Audio API Synthesizer for instant playful sound effects
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+
+    function playTone(type) {
+      if (!soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new AudioCtx();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+
+        if (type === 'pop') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(420, now);
+          osc.frequency.exponentialRampToValueAtTime(760, now + 0.11);
+          gain.gain.setValueAtTime(0.2, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.12);
+          osc.start(now);
+          osc.stop(now + 0.12);
+        } else if (type === 'success') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(523.25, now); // C5
+          osc.frequency.setValueAtTime(659.25, now + 0.09); // E5
+          osc.frequency.setValueAtTime(783.99, now + 0.18); // G5
+          gain.gain.setValueAtTime(0.22, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+          osc.start(now);
+          osc.stop(now + 0.36);
+        } else if (type === 'gentle') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(280, now);
+          osc.frequency.linearRampToValueAtTime(220, now + 0.18);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+          osc.start(now);
+          osc.stop(now + 0.21);
+        }
+      } catch (e) {
+        // Ignore audio errors on restricted devices
+      }
+    }
+
+    // Web Speech API Voice Narration
+    function speakText(text) {
+      if (!soundEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.rate = 0.88; // Clear, gentle pace for LKG children
+        utterance.pitch = 1.15; // Friendly warm tone
+        window.speechSynthesis.speak(utterance);
+      } catch (e) {
+        // Fallback silently if speechSynthesis unavailable
+      }
+    }
+
+    function toggleAudio() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('sound-icon');
+      const label = document.getElementById('sound-label');
+      if (soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = 'Sound ON';
+        playTone('pop');
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Muted';
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
+
+    // Tab Navigation
+    function switchTab(tabName) {
+      playTone('pop');
+      stopAutoTour();
+      currentTab = tabName;
+
+      // Update Tab Buttons
+      ['lab', 'challenge', 'quiz'].forEach(t => {
+        const btn = document.getElementById(`tab-${t}`);
+        const sec = document.getElementById(`section-${t}`);
+        if (t === tabName) {
+          btn.className = 'tab-btn btn-3d py-2.5 px-2 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-amber-400 text-indigo-950 shadow-md border-b-4 border-amber-600';
+          btn.setAttribute('aria-selected', 'true');
+          sec.classList.remove('hidden');
+        } else {
+          btn.className = 'tab-btn btn-3d py-2.5 px-2 rounded-2xl font-display font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 bg-white/20 text-white hover:bg-white/30 border-b-4 border-indigo-900/40';
+          btn.setAttribute('aria-selected', 'false');
+          sec.classList.add('hidden');
+        }
+      });
+
+      if (tabName === 'challenge') {
+        renderPoll();
+      } else if (tabName === 'quiz') {
+        if (quizQuestions.length === 0) startNewQuiz();
+      }
+    }
+
+    // =========================================================
+    // 1. VISUAL LAB FUNCTIONS
+    // =========================================================
+    function renderAlphabetGrid() {
+      const grid = document.getElementById('alphabet-grid');
+      grid.innerHTML = '';
+
+      ALPHABET_DATA.forEach((item, index) => {
+        if (currentFilter === 'vowels' && !item.isVowel) return;
+        if (currentFilter === 'consonants' && item.isVowel) return;
+
+        const isSelected = index === currentLetterIndex;
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => selectLetter(index, true);
+        card.className = `btn-3d rounded-2xl p-2.5 bg-gradient-to-br ${item.color} border-2 ${isSelected ? 'border-indigo-600 ring-4 ring-amber-300 scale-[1.03]' : item.border} shadow-sm flex flex-col items-center justify-between text-center transition-all`;
+
+        card.innerHTML = `
+          <div class="w-full flex items-center justify-between">
+            <span class="font-display font-bold text-lg text-indigo-900 leading-none">${item.upper}${item.lower}</span>
+            ${item.isVowel ? '<span class="w-2 h-2 rounded-full bg-rose-500" title="Vowel"></span>' : ''}
+          </div>
+          <div class="text-4xl my-1.5 drop-shadow-xs">${item.emoji}</div>
+          <div class="text-xs font-extrabold text-slate-800 truncate w-full bg-white/75 rounded-lg py-0.5 px-1">
+            ${item.word}
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function updateSpotlight(shouldSpeak = false) {
+      const item = ALPHABET_DATA[currentLetterIndex];
+      const badge = document.getElementById('spotlight-badge');
+      badge.textContent = `${item.isVowel ? 'Vowel' : 'Consonant'} • Letter ${currentLetterIndex + 1} of 26`;
+      badge.className = item.isVowel
+        ? 'text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-rose-100 text-rose-700 border border-rose-200'
+        : 'text-xs font-extrabold uppercase tracking-wider px-3 py-1 rounded-full bg-sky-100 text-sky-700 border border-sky-200';
+
+      document.getElementById('spotlight-letters').textContent = `${item.upper}${item.lower}`;
+      document.getElementById('spotlight-phonics').textContent = `Phonics: ${item.phonics}`;
+
+      const artEl = document.getElementById('spotlight-art');
+      artEl.textContent = item.emoji;
+      artEl.classList.remove('animate-pop');
+      void artEl.offsetWidth;
+      artEl.classList.add('animate-pop');
+
+      const firstChar = item.word.charAt(0);
+      const restWord = item.word.slice(1);
+      document.getElementById('spotlight-word').innerHTML =
+        `<span class="text-rose-600 underline decoration-amber-400 decoration-4">${firstChar}</span>${restWord}`;
+
+      renderAlphabetGrid();
+
+      if (shouldSpeak) {
+        speakCurrentLetter();
+      }
+    }
+
+    function selectLetter(index, shouldSpeak = true) {
+      playTone('pop');
+      currentLetterIndex = index;
+      updateSpotlight(shouldSpeak);
+    }
+
+    function speakCurrentLetter() {
+      const item = ALPHABET_DATA[currentLetterIndex];
+      speakText(`${item.upper} ... ${item.upper} for ${item.word}`);
+    }
+
+    function prevLetter() {
+      playTone('pop');
+      currentLetterIndex = (currentLetterIndex - 1 + ALPHABET_DATA.length) % ALPHABET_DATA.length;
+      updateSpotlight(true);
+    }
+
+    function nextLetter() {
+      playTone('pop');
+      currentLetterIndex = (currentLetterIndex + 1) % ALPHABET_DATA.length;
+      updateSpotlight(true);
+    }
+
+    function filterAlphabet(filterType) {
+      playTone('pop');
+      currentFilter = filterType;
+      ['all', 'vowels', 'consonants'].forEach(f => {
+        const pill = document.getElementById(`filter-${f}`);
+        if (f === filterType) {
+          pill.className = 'filter-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-indigo-600 text-white shadow-xs';
+        } else {
+          pill.className = 'filter-pill px-3 py-1.5 rounded-xl text-xs font-extrabold bg-slate-100 text-slate-700 hover:bg-slate-200';
+        }
+      });
+      renderAlphabetGrid();
+    }
+
+    function toggleAutoTour() {
+      if (autoTourInterval) {
+        stopAutoTour();
+      } else {
+        playTone('success');
+        document.getElementById('tour-icon').textContent = '⏸️';
+        document.getElementById('tour-text').textContent = 'Stop Tour';
+        speakCurrentLetter();
+        autoTourInterval = setInterval(() => {
+          currentLetterIndex = (currentLetterIndex + 1) % ALPHABET_DATA.length;
+          updateSpotlight(true);
+        }, 2800);
+      }
+    }
+
+    function stopAutoTour() {
+      if (autoTourInterval) {
+        clearInterval(autoTourInterval);
+        autoTourInterval = null;
+        document.getElementById('tour-icon').textContent = '▶️';
+        document.getElementById('tour-text').textContent = 'Auto Tour A-Z';
+      }
+    }
+
+    // =========================================================
+    // 2. CHALLENGE FUNCTIONS (CLASSROOM POLLS & LETTER POOL)
+    // =========================================================
+    function switchChallengeMode(mode) {
+      playTone('pop');
+      const pollsBtn = document.getElementById('subtab-polls');
+      const poolsBtn = document.getElementById('subtab-pools');
+      const pollsView = document.getElementById('challenge-polls-view');
+      const poolsView = document.getElementById('challenge-pools-view');
+
+      if (mode === 'polls') {
+        pollsBtn.className = 'py-2.5 px-3 rounded-xl font-display font-bold text-sm bg-indigo-600 text-white shadow-xs flex items-center justify-center gap-1.5';
+        poolsBtn.className = 'py-2.5 px-3 rounded-xl font-display font-bold text-sm bg-slate-100 text-slate-700 flex items-center justify-center gap-1.5';
+        pollsView.classList.remove('hidden');
+        poolsView.classList.add('hidden');
+        renderPoll();
+      } else {
+        poolsBtn.className = 'py-2.5 px-3 rounded-xl font-display font-bold text-sm bg-indigo-600 text-white shadow-xs flex items-center justify-center gap-1.5';
+        pollsBtn.className = 'py-2.5 px-3 rounded-xl font-display font-bold text-sm bg-slate-100 text-slate-700 flex items-center justify-center gap-1.5';
+        poolsView.classList.remove('hidden');
+        pollsView.classList.add('hidden');
+        initLetterPoolRound();
+      }
+    }
+
+    function renderPoll() {
+      const poll = CLASSROOM_POLLS[currentPollIndex];
+      document.getElementById('poll-counter').textContent = `Poll ${currentPollIndex + 1} of ${CLASSROOM_POLLS.length}`;
+      document.getElementById('poll-question').textContent = poll.question;
+
+      const totalVotes = poll.options.reduce((sum, o) => sum + o.votes, 0);
+      const container = document.getElementById('poll-options-container');
+      container.innerHTML = '';
+
+      poll.options.forEach((opt, idx) => {
+        const pct = totalVotes > 0 ? Math.round((opt.votes / totalVotes) * 100) : 0;
+        const barColors = ['bg-emerald-400', 'bg-sky-400', 'bg-amber-400'];
+        const barColor = barColors[idx % barColors.length];
+
+        const card = document.createElement('button');
+        card.type = 'button';
+        card.onclick = () => voteInPoll(idx);
+        card.className = 'btn-3d w-full bg-white rounded-2xl p-3.5 shadow-md border-2 border-slate-200 hover:border-indigo-400 text-left relative overflow-hidden';
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between relative z-10">
+            <div class="flex items-center gap-3">
+              <span class="text-4xl">${opt.emoji}</span>
+              <div>
+                <div class="font-display font-bold text-lg text-slate-800">${opt.label}</div>
+                <div class="text-xs font-extrabold text-indigo-600">Tap to Cast Class Vote +1</div>
+              </div>
+            </div>
+            <div class="text-right">
+              <span class="font-display font-bold text-xl text-slate-900">${opt.votes}</span>
+              <span class="block text-[11px] font-extrabold text-slate-500">${pct}%</span>
+            </div>
+          </div>
+          <!-- Live Animated Progress Bar -->
+          <div class="mt-2.5 w-full h-3 bg-slate-100 rounded-full overflow-hidden border border-slate-200">
+            <div class="${barColor} h-full rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function voteInPoll(optionIndex) {
+      const poll = CLASSROOM_POLLS[currentPollIndex];
+      const chosen = poll.options[optionIndex];
+      chosen.votes += 1;
+      renderPoll();
+
+      const fbBox = document.getElementById('poll-feedback');
+      const fbText = document.getElementById('poll-feedback-text');
+      fbBox.classList.remove('hidden');
+
+      if (chosen.isCorrect) {
+        playTone('success');
+        fbBox.className = 'bg-emerald-50 border-2 border-emerald-400 rounded-2xl p-3.5 text-center animate-pop';
+        fbText.className = 'font-display font-bold text-emerald-800 text-base';
+        fbText.textContent = poll.explanation;
+        speakText(poll.explanation);
+        launchConfetti(28);
+      } else {
+        playTone('gentle');
+        fbBox.className = 'bg-amber-50 border-2 border-amber-400 rounded-2xl p-3.5 text-center animate-pop';
+        fbText.className = 'font-display font-bold text-amber-800 text-base';
+        fbText.textContent = `Vote counted! Let's check the starting letter again! 🤔`;
+        speakText(`Vote counted! Let's check the starting letter again!`);
+      }
+    }
+
+    function speakPollQuestion() {
+      const poll = CLASSROOM_POLLS[currentPollIndex];
+      speakText(poll.voicePrompt);
+    }
+
+    function resetCurrentPoll() {
+      playTone('pop');
+      CLASSROOM_POLLS[currentPollIndex].options.forEach(o => o.votes = 0);
+      document.getElementById('poll-feedback').classList.add('hidden');
+      renderPoll();
+    }
+
+    function nextPoll() {
+      playTone('pop');
+      currentPollIndex = (currentPollIndex + 1) % CLASSROOM_POLLS.length;
+      document.getElementById('poll-feedback').classList.add('hidden');
+      renderPoll();
+      speakPollQuestion();
+    }
+
+    // LETTER POOL MINI-GAME
+    function initLetterPoolRound() {
+      playTone('pop');
+      poolFound = 0;
+      poolTotalTargets = 4;
+
+      // Pick random target letter
+      const targetIdx = Math.floor(Math.random() * ALPHABET_DATA.length);
+      poolTargetObj = ALPHABET_DATA[targetIdx];
+
+      document.getElementById('pool-target-letter').textContent = `${poolTargetObj.upper} / ${poolTargetObj.lower}`;
+      document.getElementById('pool-target-hint').textContent = `${poolTargetObj.emoji} ${poolTargetObj.upper} for ${poolTargetObj.word}`;
+      document.getElementById('pool-found-count').textContent = '0';
+      document.getElementById('pool-target-total').textContent = poolTotalTargets;
+
+      // Build 9 bubbles: 4 matching target (mix of upper & lower), 5 distractors
+      const bubbles = [];
+      for (let i = 0; i < poolTotalTargets; i++) {
+        bubbles.push({
+          char: i % 2 === 0 ? poolTargetObj.upper : poolTargetObj.lower,
+          isMatch: true
+        });
+      }
+
+      while (bubbles.length < 9) {
+        const rand = ALPHABET_DATA[Math.floor(Math.random() * ALPHABET_DATA.length)];
+        if (rand.upper !== poolTargetObj.upper) {
+          bubbles.push({
+            char: Math.random() > 0.5 ? rand.upper : rand.lower,
+            isMatch: false
+          });
+        }
+      }
+
+      // Shuffle bubbles
+      bubbles.sort(() => Math.random() - 0.5);
+
+      const arena = document.getElementById('letter-pool-arena');
+      arena.innerHTML = '';
+
+      bubbles.forEach((b, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.style.animationDelay = `${idx * 0.15}s`;
+        btn.className = 'bubble-item w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-white/90 hover:bg-white shadow-lg border-4 border-sky-300 font-display text-3xl sm:text-4xl font-bold text-indigo-800 flex items-center justify-center transition-transform active:scale-90';
+        btn.textContent = b.char;
+
+        btn.onclick = () => {
+          if (btn.dataset.popped === 'true') return;
+          if (b.isMatch) {
+            btn.dataset.popped = 'true';
+            playTone('success');
+            btn.className = 'w-20 h-20 sm:w-22 sm:h-22 rounded-full bg-emerald-400 text-white border-4 border-emerald-600 font-display text-3xl font-bold flex items-center justify-center scale-110 shadow-md';
+            btn.textContent = '⭐';
+            poolFound++;
+            document.getElementById('pool-found-count').textContent = poolFound;
+
+            if (poolFound === poolTotalTargets) {
+              speakText(`Awesome! You found all the ${poolTargetObj.upper} bubbles!`);
+              launchConfetti(45);
+            }
+          } else {
+            playTone('gentle');
+            btn.classList.add('animate-wiggle', 'bg-rose-100', 'border-rose-400');
+            setTimeout(() => btn.classList.remove('animate-wiggle', 'bg-rose-100', 'border-rose-400'), 500);
+          }
+        };
+
+        arena.appendChild(btn);
+      });
+
+      speakPoolPrompt();
+    }
+
+    function speakPoolPrompt() {
+      if (!poolTargetObj) return;
+      speakText(`Tap all bubbles with letter ${poolTargetObj.upper}, ${poolTargetObj.upper} for ${poolTargetObj.word}`);
+    }
+
+    // =========================================================
+    // 3. QUIZ FUNCTIONS
+    // =========================================================
+    function startNewQuiz() {
+      playTone('pop');
+      currentQuizIdx = 0;
+      quizScore = 0;
+      quizAnswered = false;
+
+      // Pick 8 random distinct letters for the quiz
+      const shuffled = [...ALPHABET_DATA].sort(() => Math.random() - 0.5).slice(0, 8);
+      quizQuestions = shuffled.map((item, idx) => {
+        const mode = idx % 2 === 0 ? 'pic-to-letter' : 'letter-to-pic';
+        // Build 3 distinct distractors
+        const distractors = ALPHABET_DATA
+          .filter(d => d.upper !== item.upper)
+          .sort(() => Math.random() - 0.5)
+          .slice(0, 3);
+
+        const choices = [item, ...distractors].sort(() => Math.random() - 0.5);
+        return { target: item, mode, choices };
+      });
+
+      document.getElementById('quiz-active-card').classList.remove('hidden');
+      document.getElementById('quiz-complete-card').classList.add('hidden');
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = quizQuestions[currentQuizIdx];
+      document.getElementById('quiz-progress-text').textContent = `${currentQuizIdx + 1} of ${quizQuestions.length}`;
+      document.getElementById('quiz-score-text').textContent = `⭐ ${quizScore}`;
+
+      // Render top star dots
+      const starsBar = document.getElementById('quiz-stars-bar');
+      starsBar.innerHTML = quizQuestions.map((_, i) => {
+        if (i < currentQuizIdx) return '<span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>';
+        if (i === currentQuizIdx) return '<span class="w-3.5 h-3.5 rounded-full bg-indigo-600 ring-2 ring-indigo-200"></span>';
+        return '<span class="w-2.5 h-2.5 rounded-full bg-slate-200"></span>';
+      }).join('');
+
+      const badge = document.getElementById('quiz-type-badge');
+      const mainVisual = document.getElementById('quiz-main-visual');
+      const qText = document.getElementById('quiz-question-text');
+      const optionsGrid = document.getElementById('quiz-options-grid');
+      const feedbackBanner = document.getElementById('quiz-feedback-banner');
+
+      feedbackBanner.classList.add('hidden');
+      optionsGrid.innerHTML = '';
+
+      if (q.mode === 'pic-to-letter') {
+        badge.textContent = '🖼️ Picture to Letter';
+        mainVisual.textContent = q.target.emoji;
+        mainVisual.className = 'text-7xl sm:text-8xl animate-float select-none';
+        qText.innerHTML = `Which letter starts <span class="text-purple-600">${q.target.word}</span>?`;
+      } else {
+        badge.textContent = '🔤 Letter to Picture';
+        mainVisual.textContent = `${q.target.upper}${q.target.lower}`;
+        mainVisual.className = 'font-display text-7xl sm:text-8xl font-bold text-indigo-700 animate-float select-none';
+        qText.innerHTML = `Tap the picture that starts with <span class="text-purple-600">${q.target.upper}</span>!`;
+      }
+
+      q.choices.forEach(choice => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'btn-3d bg-gradient-to-b from-slate-50 to-slate-100 hover:from-amber-50 hover:to-amber-100 border-3 border-slate-300 rounded-2xl p-4 shadow-sm flex flex-col items-center justify-center gap-1 transition-all';
+
+        if (q.mode === 'pic-to-letter') {
+          btn.innerHTML = `
+            <span class="font-display text-4xl font-bold text-indigo-900">${choice.upper}</span>
+            <span class="text-xs font-extrabold text-slate-500">lowercase: ${choice.lower}</span>
+          `;
+        } else {
+          btn.innerHTML = `
+            <span class="text-5xl">${choice.emoji}</span>
+            <span class="font-display text-base font-bold text-slate-800">${choice.word}</span>
+          `;
+        }
+
+        btn.onclick = () => handleQuizAnswer(btn, choice.upper === q.target.upper);
+        optionsGrid.appendChild(btn);
+      });
+
+      speakQuizQuestion();
+    }
+
+    function speakQuizQuestion() {
+      const q = quizQuestions[currentQuizIdx];
+      if (!q) return;
+      if (q.mode === 'pic-to-letter') {
+        speakText(`Which letter starts the word ${q.target.word}?`);
+      } else {
+        speakText(`Tap the picture that starts with letter ${q.target.upper}!`);
+      }
+    }
+
+    function handleQuizAnswer(btnEl, isCorrect) {
+      if (quizAnswered) return;
+      const q = quizQuestions[currentQuizIdx];
+      const feedbackBanner = document.getElementById('quiz-feedback-banner');
+
+      if (isCorrect) {
+        quizAnswered = true;
+        quizScore++;
+        document.getElementById('quiz-score-text').textContent = `⭐ ${quizScore}`;
+        playTone('success');
+
+        btnEl.className = 'btn-3d bg-emerald-400 text-white border-4 border-emerald-600 rounded-2xl p-4 shadow-md flex flex-col items-center justify-center gap-1 scale-105';
+        feedbackBanner.classList.remove('hidden');
+        feedbackBanner.className = 'rounded-2xl p-3 font-display font-bold text-base bg-emerald-100 text-emerald-800 border-2 border-emerald-400 animate-pop';
+        feedbackBanner.textContent = `🎉 Correct! ${q.target.upper} is for ${q.target.word} ${q.target.emoji}`;
+
+        speakText(`Great job! ${q.target.upper} is for ${q.target.word}!`);
+        launchConfetti(35);
+
+        setTimeout(() => {
+          currentQuizIdx++;
+          if (currentQuizIdx < quizQuestions.length) {
+            renderQuizQuestion();
+          } else {
+            showQuizComplete();
+          }
+        }, 1600);
+      } else {
+        playTone('gentle');
+        btnEl.classList.add('animate-wiggle', 'bg-rose-100', 'border-rose-400');
+        feedbackBanner.classList.remove('hidden');
+        feedbackBanner.className = 'rounded-2xl p-3 font-display font-bold text-sm bg-amber-100 text-amber-900 border-2 border-amber-300 animate-pop';
+        feedbackBanner.textContent = `Almost! Try again — listen for "${q.target.upper} for ${q.target.word}"! 💪`;
+        speakText(`Try again! ${q.target.upper} for ${q.target.word}`);
+        setTimeout(() => btnEl.classList.remove('animate-wiggle'), 500);
+      }
+    }
+
+    function showQuizComplete() {
+      playTone('success');
+      document.getElementById('quiz-active-card').classList.add('hidden');
+      const completeCard = document.getElementById('quiz-complete-card');
+      completeCard.classList.remove('hidden');
+
+      document.getElementById('quiz-final-summary').textContent =
+        `Amazing work! You earned ${quizScore} out of ${quizQuestions.length} stars in Class LKG English!`;
+      document.getElementById('quiz-final-stars').textContent = '⭐'.repeat(quizScore);
+
+      speakText(`Congratulations! You completed the A to Z quiz with ${quizScore} stars!`);
+      launchConfetti(80);
+    }
+
+    // =========================================================
+    // CELEBRATION CONFETTI ENGINE
+    // =========================================================
+    function launchConfetti(count = 40) {
+      const canvas = document.getElementById('confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const colors = ['#F43F5E', '#F59E0B', '#10B981', '#3B82F6', '#8B5CF6', '#EC4899'];
+      const particles = Array.from({ length: count }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 100,
+        size: 7 + Math.random() * 7,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        vx: (Math.random() - 0.5) * 4,
+        vy: 3 + Math.random() * 4,
+        rot: Math.random() * 360,
+        vRot: (Math.random() - 0.5) * 10
+      }));
+
+      let frames = 0;
+      function animateConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+        });
+        frames++;
+        if (frames < 95) {
+          requestAnimationFrame(animateConfetti);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      requestAnimationFrame(animateConfetti);
+    }
+
+    // Initialize Application on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      updateSpotlight(false);
+    });
+  </script>
+</body>
+</html>
+```
